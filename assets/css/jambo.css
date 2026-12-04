@@ -149,6 +149,153 @@
 
   --ls-heading:  -0.01em;
   --ls-nav:      0.02em;
+
+  /* ================================================================
+     Phase 2 — Design token additions
+     All new tokens below. Existing tokens above are unchanged.
+     ================================================================ */
+
+  /* ---- Colour palette — primary (deep forest green) ---- */
+  --color-primary:        #1E4D2B;
+  --color-primary-dark:   #153821;
+  --color-primary-light:  #2A6B3C;
+  --color-primary-tint:   rgba(30,77,43,0.08);
+  --color-primary-tint-14: rgba(30,77,43,0.14);
+  --color-primary-rgb:    30, 77, 43;
+
+  /* ---- Colour palette — secondary (natural olive green) ---- */
+  --color-secondary:       #5C6B2E;
+  --color-secondary-dark:  #3F4A1F;
+  --color-secondary-light: #7A8E3A;
+
+  /* ---- Colour palette — accent (warm amber/terracotta CTA) ---- */
+  --color-accent:       #B05C14;
+  --color-accent-dark:  #8C4810;
+  --color-accent-bright: #E07820;
+
+  /* ---- Background surfaces ---- */
+  --color-bg-main:        #FAF6EE;
+  --color-bg-secondary:   #F0E9D6;
+  --color-bg-dark:        #1A2E1E;
+  --color-surface-raised: #FDF9F3;
+  --color-surface-overlay: rgba(26,46,30,0.72);
+
+  /* ---- Text ---- */
+  --color-text-heading:   #1A2410;
+  --color-text-body:      #3E4A32;
+  --color-text-muted:     #6B7560;
+
+  /* ---- Interactive states ---- */
+  --color-border-focus:   #1E4D2B;
+  --color-state-hover:    rgba(30,77,43,0.08);
+  --color-state-disabled: #E8E4DC;
+  --color-disabled-bg:    #E8E4DC;
+  --color-disabled-text:  #9A9790;
+  --color-hover:          #2A6B3C;
+  --color-active:         #153821;
+
+  /* ---- Overlay colours ---- */
+  --color-overlay-dark:   rgba(26,46,30,0.72);
+  --color-overlay-mid:    rgba(26,46,30,0.45);
+
+  /* ---- WhatsApp ---- */
+  --color-whatsapp:       #25D366;
+  --color-whatsapp-dark:  #128C7E;
+
+  /* ---- Semantic aliases updated for Phase 2 ---- */
+  --color-gold:            #C49A2A;
+
+  /* ---- Spacing tokens ---- */
+  --space-xs:    4px;
+  --space-sm:    8px;
+  --space-md:    16px;
+  --space-lg:    24px;
+  --space-xl:    32px;
+  --space-2xl:   48px;
+  --space-3xl:   64px;
+
+  --section-spacing-sm:  80px;
+  --section-spacing-md:  100px;
+  --section-spacing-lg:  120px;
+
+  --space-section-y:        120px;
+  --space-section-y-sm:     80px;
+  --space-section-title:    60px;
+  --space-card-gap:         30px;
+  --space-card-gap-sm:      20px;
+  --space-card-pad:         28px;
+  --space-card-pad-sm:      20px;
+  --space-section-label:    10px;
+
+  --content-max-width:        1300px;
+  --content-max-width-narrow: 860px;
+  --content-max-width-wide:   1600px;
+  --max-container:        1300px;
+  --max-container-narrow: 860px;
+  --max-container-wide:   1600px;
+
+  /* ---- Border radius additions ---- */
+  --radius-xs:     4px;
+  --radius-pill:   999px;
+  --radius-circle: 50%;
+
+  /* ---- Shadow tokens ---- */
+  --shadow-subtle:    0 1px 3px rgba(30,77,43,0.08), 0 4px 12px rgba(30,77,43,0.06);
+  --shadow-md:        0 4px 16px rgba(30,77,43,0.10), 0 8px 24px rgba(30,77,43,0.08);
+  --shadow-elevated:  0 12px 40px rgba(30,77,43,0.14), 0 2px 8px rgba(30,77,43,0.08);
+  --shadow-inset:     inset 0 2px 6px rgba(30,77,43,0.07);
+  --shadow-card-hover: 0 16px 48px rgba(30,77,43,0.16), 0 4px 12px rgba(30,77,43,0.10);
+
+  /* ---- Typography additions ---- */
+  --font-size-xs:   0.75rem;
+  --font-size-sm:   0.875rem;
+  --font-size-md:   1rem;
+  --font-size-lg:   1.125rem;
+  --font-size-xl:   1.25rem;
+  --font-size-2xl:  1.5rem;
+  --font-size-3xl:  1.875rem;
+  --font-size-4xl:  2.25rem;
+
+  --text-xs:    0.75rem;
+  --text-label: 0.6875rem;
+
+  --font-weight-regular:  400;
+  --font-weight-medium:   500;
+  --font-weight-semibold: 600;
+  --font-weight-bold:     700;
+
+  --line-height-tight:   1.15;
+  --line-height-normal:  1.5;
+  --line-height-relaxed: 1.75;
+  --lh-tight:    1.15;
+  --lh-nav:      1.0;
+
+  --letter-spacing-tight:  -0.02em;
+  --letter-spacing-normal:  0em;
+  --letter-spacing-wide:    0.06em;
+  --ls-subtitle: 0.12em;
+  --ls-btn:      0.04em;
+  --ls-badge:    0.06em;
+
+  /* ---- Transition tokens ---- */
+  --transition-fast: 150ms ease;
+  --transition-base: 250ms ease;
+  --transition-slow: 400ms ease;
+  --easing-default: cubic-bezier(0.4, 0, 0.2, 1);
+  --easing-bounce:  cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  /* ---- Aspect ratio tokens ---- */
+  --aspect-hero:     16 / 9;
+  --aspect-card:     4 / 3;
+  --aspect-portrait: 3 / 4;
+  --aspect-square:   1 / 1;
+
+  /* ---- Z-index tokens ---- */
+  --z-sticky:   10;
+  --z-dropdown: 20;
+  --z-overlay:  30;
+  --z-modal:    50;
+  --z-toast:    60;
 }
 
 /* Solid buttons: white on the bright sun is 2.3:1, which is why the poster
@@ -1177,4 +1324,1644 @@ label,
 .jts-advantage {
   font-family: var(--font-heading);
   font-size: 0.9375rem;
+}
+
+/* ==========================================================================
+   Phase 2 — Design System & Visual Direction
+   All new component classes are prefixed jt- (public site) or jts- (plan prefix).
+   No existing rules are modified below. All additions are appended here.
+   ========================================================================== */
+
+
+/* ==========================================================================
+   Phase 2 — Section 3: Navigation component classes
+   ========================================================================== */
+
+/* Transparent overlay header (homepage hero) */
+.jts-nav-transparent.vs-header.layout1 .header-bottom {
+  background: transparent;
+  position: absolute;
+  left: 0; right: 0; top: 0;
+}
+
+/* Scrolled / sticky state applied by GSAP */
+#navbars.jts-nav-scrolled {
+  background: var(--color-surface, #fdf8f0);
+  box-shadow: var(--shadow-elevated);
+}
+
+/* Desktop nav link with green hover (placed after Phase 1 to win cascade) */
+.vs-header .main-menu a:hover,
+.vs-header .main-menu ul li.vs-active > a {
+  color: var(--color-primary);
+}
+
+/* Sub-menu dropdown animation */
+.main-menu .menu-item-has-children .sub-menu {
+  opacity: 0;
+  transform: translateY(-8px);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  visibility: hidden;
+}
+
+.main-menu .menu-item-has-children:hover .sub-menu,
+.main-menu .menu-item-has-children.vs-active .sub-menu {
+  opacity: 1;
+  transform: translateY(0);
+  visibility: visible;
+}
+
+/* Sub-menu item hover — left border highlight */
+.main-menu .sub-menu li a:hover {
+  border-left: 2px solid var(--color-primary);
+  padding-left: calc(1em + 2px);
+  color: var(--color-primary);
+}
+
+/* Focus ring on nav interactive elements */
+.main-menu a:focus-visible,
+.vs-menu-toggle:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 3px;
+}
+
+/* Nav active page indicator */
+.jt-nav__link--active,
+.main-menu ul li.current-menu-item > a {
+  color: var(--color-active, #153821);
+  font-weight: var(--fw-nav);
+}
+
+/* Header CTA button */
+.jts-header-cta,
+.jt-nav__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 22px;
+  background: var(--color-primary);
+  color: #fff;
+  border-radius: var(--radius-md);
+  font-family: var(--font-heading);
+  font-size: var(--text-btn);
+  font-weight: var(--fw-button);
+  letter-spacing: var(--ls-btn);
+  border: none;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.jts-header-cta:hover,
+.jt-nav__cta:hover {
+  background: var(--color-primary-light);
+  color: #fff;
+  transform: translateY(-1px);
+  text-decoration: none;
+}
+
+/* Mobile sticky CTA bar (WhatsApp + Enquire) */
+.jts-mobile-cta,
+.jt-nav__mobile-toggle {
+  display: none;
+}
+
+@media (max-width: 991px) {
+  .jts-mobile-cta {
+    display: flex;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: var(--z-sticky, 10);
+    overflow: hidden;
+  }
+
+  .jts-mobile-cta__btn {
+    flex: 1 1 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 14px 10px;
+    font-family: var(--font-heading);
+    font-size: 0.9375rem;
+    font-weight: var(--fw-button);
+    border: none;
+    cursor: pointer;
+    text-decoration: none;
+    transition: filter 0.15s ease;
+  }
+
+  .jts-mobile-cta__btn--whatsapp {
+    background: var(--color-whatsapp);
+    color: #fff;
+  }
+
+  .jts-mobile-cta__btn--enquire {
+    background: var(--color-primary);
+    color: #fff;
+  }
+
+  .jts-mobile-cta__btn:hover { filter: brightness(1.08); text-decoration: none; color: #fff; }
+}
+
+/* Nav wrapper base class */
+.jt-nav {
+  display: flex;
+  align-items: center;
+}
+
+/* Nav dropdown */
+.jt-nav__dropdown {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  min-width: 200px;
+  background: var(--color-surface, #fdf8f0);
+  border-radius: 0 0 var(--radius-sm) var(--radius-sm);
+  border-top: 3px solid var(--color-primary);
+  box-shadow: var(--shadow-md);
+  opacity: 0;
+  transform: translateY(-8px);
+  visibility: hidden;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.jt-nav__dropdown-item {
+  display: block;
+  padding: 10px 18px;
+  color: var(--color-text-heading, #1A2410);
+  font-size: var(--text-nav);
+  transition: background 0.15s ease, color 0.15s ease;
+  text-decoration: none;
+}
+
+.jt-nav__dropdown-item:hover {
+  background: var(--color-state-hover);
+  color: var(--color-primary);
+  text-decoration: none;
+}
+
+/* Sticky nav state */
+.jt-nav--sticky {
+  background: var(--color-surface, #fdf8f0);
+  box-shadow: var(--shadow-elevated);
+}
+
+
+/* ==========================================================================
+   Phase 2 — Section 4: Button component classes
+   Independent of .vs-btn — no pseudo-element flip conflicts.
+   ========================================================================== */
+
+/* Shared button base */
+.btn-jt-primary,
+.btn-jt-secondary,
+.btn-jt-outline,
+.btn-jt-whatsapp,
+.jts-btn-whatsapp,
+.btn-jt-booking,
+.jts-btn-booking,
+.btn-jt-text {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-family: var(--font-heading);
+  font-size: var(--text-btn);
+  font-weight: var(--fw-button);
+  letter-spacing: var(--ls-btn);
+  border: none;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background-color 0.2s ease, color 0.2s ease,
+              transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+}
+
+/* Primary filled (forest green) */
+.btn-jt-primary {
+  background: var(--color-primary);
+  color: #fff;
+  border-radius: var(--radius-md);
+  padding: 12px 28px;
+}
+
+.btn-jt-primary:hover {
+  background: var(--color-primary-light);
+  color: #fff;
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+  text-decoration: none;
+}
+
+.btn-jt-primary:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 3px;
+}
+
+.btn-jt-primary:active {
+  transform: translateY(0);
+  filter: brightness(0.95);
+}
+
+.btn-jt-primary:disabled,
+.btn-jt-primary[disabled] {
+  opacity: 0.5;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+/* Secondary filled (olive green) */
+.btn-jt-secondary {
+  background: var(--color-secondary);
+  color: #fff;
+  border-radius: var(--radius-md);
+  padding: 12px 28px;
+}
+
+.btn-jt-secondary:hover {
+  background: var(--color-secondary-dark);
+  color: #fff;
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+  text-decoration: none;
+}
+
+.btn-jt-secondary:focus-visible {
+  outline: 2px solid var(--color-secondary);
+  outline-offset: 3px;
+}
+
+.btn-jt-secondary:active { transform: translateY(0); filter: brightness(0.95); }
+
+.btn-jt-secondary:disabled,
+.btn-jt-secondary[disabled] { opacity: 0.5; cursor: not-allowed; pointer-events: none; }
+
+/* Outline / ghost */
+.btn-jt-outline,
+.jts-btn-ghost-dark {
+  background: transparent;
+  color: var(--color-primary);
+  border: 2px solid var(--color-primary);
+  border-radius: var(--radius-md);
+  padding: 10px 26px;
+}
+
+.btn-jt-outline:hover,
+.jts-btn-ghost-dark:hover {
+  background: var(--color-primary);
+  color: #fff;
+  transform: translateY(-2px);
+  text-decoration: none;
+}
+
+.btn-jt-outline:focus-visible,
+.jts-btn-ghost-dark:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 3px;
+}
+
+.btn-jt-outline:active,
+.jts-btn-ghost-dark:active { transform: translateY(0); filter: brightness(0.95); }
+
+.btn-jt-outline:disabled,
+.btn-jt-outline[disabled] { opacity: 0.5; cursor: not-allowed; pointer-events: none; }
+
+/* WhatsApp button */
+.btn-jt-whatsapp,
+.jts-btn-whatsapp {
+  background: var(--color-whatsapp);
+  color: #fff;
+  border-radius: var(--radius-pill);
+  padding: 12px 22px;
+}
+
+.btn-jt-whatsapp:hover,
+.jts-btn-whatsapp:hover {
+  background: var(--color-whatsapp-dark);
+  color: #fff;
+  transform: translateY(-2px);
+  text-decoration: none;
+}
+
+.btn-jt-whatsapp:focus-visible,
+.jts-btn-whatsapp:focus-visible {
+  outline: 2px solid var(--color-whatsapp-dark);
+  outline-offset: 3px;
+}
+
+.btn-jt-whatsapp:active,
+.jts-btn-whatsapp:active { transform: translateY(0); filter: brightness(0.95); }
+
+.btn-jt-whatsapp:disabled,
+.btn-jt-whatsapp[disabled] { opacity: 0.5; cursor: not-allowed; pointer-events: none; }
+
+/* Booking CTA (larger, elevated, forest green) */
+.btn-jt-booking,
+.jts-btn-booking {
+  background: var(--color-primary);
+  color: #fff;
+  border-radius: var(--radius-md);
+  padding: 16px 36px;
+  font-size: 1.0625rem;
+  box-shadow: var(--shadow-md);
+}
+
+.btn-jt-booking:hover,
+.jts-btn-booking:hover {
+  background: var(--color-primary-light);
+  color: #fff;
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-elevated);
+  text-decoration: none;
+}
+
+.btn-jt-booking:focus-visible,
+.jts-btn-booking:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 3px;
+}
+
+.btn-jt-booking:active,
+.jts-btn-booking:active { transform: translateY(0); filter: brightness(0.95); }
+
+.btn-jt-booking:disabled,
+.btn-jt-booking[disabled] { opacity: 0.5; cursor: not-allowed; pointer-events: none; }
+
+/* Booking large variant */
+.btn-jt-booking.btn-jt-lg,
+.jts-btn-booking--lg,
+.jts-btn-booking.jts-btn-booking--lg {
+  padding: 20px 48px;
+  font-size: 1.125rem;
+}
+
+/* Text link style */
+.btn-jt-text {
+  background: transparent;
+  color: var(--color-primary);
+  padding: 4px 0;
+  border-radius: 0;
+  border-bottom: 1px solid transparent;
+}
+
+.btn-jt-text:hover {
+  color: var(--color-primary-dark);
+  border-bottom-color: var(--color-primary);
+  text-decoration: none;
+  transform: translateY(-1px);
+}
+
+.btn-jt-text:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 3px;
+}
+
+/* Circular icon button */
+.jts-btn-icon-round {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  border-radius: var(--radius-circle, 50%);
+  background: var(--color-whatsapp);
+  color: #fff;
+  font-size: 24px;
+  border: none;
+  cursor: pointer;
+  box-shadow: var(--shadow-md);
+  transition: transform 0.2s ease, background-color 0.2s ease;
+  text-decoration: none;
+}
+
+.jts-btn-icon-round:hover {
+  transform: scale(1.1);
+  background: var(--color-whatsapp-dark);
+  color: #fff;
+  text-decoration: none;
+}
+
+.jts-btn-icon-round:focus-visible {
+  outline: 2px solid var(--color-whatsapp-dark);
+  outline-offset: 3px;
+}
+
+/* Size modifiers */
+.btn-jt-sm {
+  padding: 8px 18px;
+  font-size: var(--text-small);
+}
+
+.btn-jt-lg {
+  padding: 18px 44px;
+  font-size: 1.0625rem;
+}
+
+
+/* ==========================================================================
+   Phase 2 — Section 5: Card component classes
+   ========================================================================== */
+
+/* Base card */
+.jt-card {
+  background: var(--color-surface, #fdf8f0);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 1px solid var(--color-border, #e4d9c8);
+  box-shadow: var(--shadow-subtle);
+  transition: box-shadow 0.3s ease, transform 0.3s ease;
+}
+
+.jt-card:hover {
+  box-shadow: var(--shadow-card-hover);
+  transform: translateY(-4px);
+}
+
+/* Card image wrapper */
+.jt-card__image {
+  overflow: hidden;
+  position: relative;
+  aspect-ratio: var(--aspect-card, 4/3);
+}
+
+.jt-card__image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.45s ease;
+}
+
+.jt-card:hover .jt-card__image img {
+  transform: scale(1.07);
+}
+
+/* Card body */
+.jt-card__body {
+  padding: var(--space-card-pad, 28px);
+}
+
+/* Card tag/badge */
+.jt-card__tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border-radius: var(--radius-pill);
+  background: rgba(30,77,43,0.1);
+  color: var(--color-primary);
+  font-family: var(--font-heading);
+  font-size: var(--text-xs, 0.75rem);
+  font-weight: var(--fw-nav);
+  letter-spacing: var(--ls-badge, 0.06em);
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+
+/* Price display */
+.jt-card__price {
+  font-family: var(--font-heading);
+  font-size: var(--text-h4);
+  font-weight: var(--fw-heading-bold);
+  color: var(--color-text-heading, #1A2410);
+  line-height: 1.2;
+}
+
+/* Meta info row (duration, location) */
+.jt-card__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  font-size: var(--text-small);
+  color: var(--color-text-muted, #6B7560);
+  margin-top: 8px;
+}
+
+.jt-card__meta i {
+  color: var(--color-primary);
+  font-size: 0.875em;
+}
+
+/* Gradient overlay on image */
+.jt-card__overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top,
+    rgba(26,46,30,0.72) 0%,
+    rgba(26,46,30,0.20) 50%,
+    transparent 100%);
+  pointer-events: none;
+}
+
+/* Destination card variant */
+.jt-card--destination {
+  border: none;
+}
+
+.jt-card--destination .jt-card__image {
+  aspect-ratio: 4 / 3;
+}
+
+/* Package card variant */
+.jt-card--package .jt-card__image {
+  aspect-ratio: 4 / 3;
+}
+
+/* Activity card variant */
+.jt-card--activity .jt-card__image {
+  aspect-ratio: 3 / 2;
+}
+
+/* Blog card variant */
+.jt-card--blog .jt-card__image {
+  aspect-ratio: 16 / 9;
+}
+
+/* Testimonial card variant */
+.jt-card--testimonial {
+  background: var(--color-surface, #fdf8f0);
+  overflow: visible;
+}
+
+/* ---- Existing card additions from plan B3 ---- */
+
+/* Testimonial card (new, standalone) */
+.jts-testimonial-card {
+  background: var(--color-surface, #fdf8f0);
+  border-radius: var(--radius-lg);
+  padding: 32px 28px;
+  box-shadow: var(--shadow-subtle);
+  border: 1px solid var(--color-border, #e4d9c8);
+  transition: box-shadow 0.3s ease, transform 0.3s ease;
+}
+
+.jts-testimonial-card:hover {
+  box-shadow: var(--shadow-md);
+  transform: translateY(-3px);
+}
+
+.jts-testimonial-card .jts-testimonial-quote {
+  font-size: 1.125rem;
+  line-height: 1.65;
+  color: var(--color-text-body, #3E4A32);
+  margin-bottom: 24px;
+}
+
+.jts-testimonial-card .jts-testimonial-author {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.jts-testimonial-card .jts-testimonial-avatar {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex: 0 0 auto;
+}
+
+.jts-testimonial-card .jts-testimonial-name {
+  font-family: var(--font-heading);
+  font-weight: var(--fw-heading-normal);
+  font-size: 1rem;
+  color: var(--color-text-heading, #1A2410);
+  margin-bottom: 2px;
+}
+
+.jts-testimonial-card .jts-testimonial-role {
+  font-size: var(--text-small);
+  color: var(--color-text-muted, #6B7560);
+}
+
+.jts-testimonial-card .jts-testimonial-stars {
+  margin-bottom: 18px;
+}
+
+.jts-testimonial-card .jts-testimonial-stars i {
+  color: var(--color-gold, #C49A2A);
+  font-size: 14px;
+}
+
+/* Package card additions */
+.tour-package-box .jts-pkg-rating {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 6px;
+}
+
+.tour-package-box .jts-pkg-highlights {
+  display: flex;
+  gap: 14px;
+  font-size: var(--text-small);
+  color: var(--color-text-muted, #6B7560);
+  margin: 8px 0;
+}
+
+.tour-package-box .jts-pkg-highlights i {
+  color: var(--color-primary);
+  font-size: 0.875em;
+}
+
+.tour-package-box .jts-pkg-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border-radius: var(--radius-pill);
+  background: rgba(30,77,43,0.1);
+  color: var(--color-primary);
+  font-size: var(--text-xs, 0.75rem);
+  font-weight: var(--fw-nav);
+  letter-spacing: var(--ls-badge, 0.06em);
+  text-transform: uppercase;
+}
+
+/* Blog card additions */
+.vs-blog-box .jts-blog-category {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: var(--radius-pill);
+  background: var(--color-primary);
+  color: #fff;
+  font-size: var(--text-xs, 0.75rem);
+  font-weight: var(--fw-nav);
+  margin-bottom: 8px;
+  text-transform: uppercase;
+  letter-spacing: var(--ls-badge, 0.06em);
+}
+
+.vs-blog-box .jts-blog-read-time {
+  font-size: var(--text-small);
+  color: var(--color-text-muted, #6B7560);
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+/* Featured destination card */
+.destination-box-2--featured .destination-thumb img {
+  height: 420px;
+}
+
+/* Destination badge overlay */
+.destination-box-2 .dest-badge {
+  position: absolute;
+  bottom: 12px;
+  left: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px 12px;
+  border-radius: var(--radius-pill);
+  background: rgba(255,255,255,0.92);
+  color: var(--color-text-heading, #1A2410);
+  font-size: var(--text-small);
+  font-weight: var(--fw-body-medium);
+  backdrop-filter: blur(4px);
+}
+
+
+/* ==========================================================================
+   Phase 2 — Section 6: Form component classes
+   ========================================================================== */
+
+/* Form wrapper */
+.jt-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* Field group */
+.jt-form-group,
+.jts-form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+/* Form label */
+.jt-form-label,
+.jts-form-label {
+  font-family: var(--font-heading);
+  font-size: 0.9375rem;
+  font-weight: var(--fw-body-medium);
+  color: var(--color-text-heading, #1A2410);
+}
+
+/* Styled form controls */
+.jt-input,
+.jt-textarea,
+.jt-select {
+  display: block;
+  width: 100%;
+  padding: 12px 16px;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  color: var(--color-text-heading, #1A2410);
+  background: var(--color-surface, #fdf8f0);
+  border: 1px solid var(--color-border, #e4d9c8);
+  border-radius: var(--radius-sm);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+  appearance: none;
+}
+
+.jt-input:focus,
+.jt-textarea:focus,
+.jt-select:focus {
+  outline: none;
+  border-color: var(--color-border-focus, #1E4D2B);
+  box-shadow: 0 0 0 3px rgba(30,77,43,0.15);
+  background: var(--color-surface-raised, #FDF9F3);
+}
+
+.jt-textarea {
+  min-height: 120px;
+  resize: vertical;
+  line-height: 1.6;
+}
+
+/* Input validation states */
+.jt-input--error,
+.jts-input--error {
+  border-color: var(--color-error, #dc3545);
+  box-shadow: 0 0 0 3px rgba(220,53,69,0.15);
+}
+
+.jt-input--success,
+.jts-input--success {
+  border-color: var(--color-success, #28a745);
+  box-shadow: 0 0 0 3px rgba(40,167,69,0.12);
+}
+
+/* Error message text */
+.jt-form-error-msg,
+.jts-form-error-msg {
+  font-size: var(--text-small);
+  color: var(--color-error, #dc3545);
+  margin-top: 4px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+/* Global focus ring override for all public site inputs */
+.vs-header select:focus,
+.vs-header .form-control:focus,
+.vs-header .form-select:focus,
+.vs-header textarea:focus,
+.vs-header input:focus {
+  border-color: var(--color-border-focus, #1E4D2B);
+  box-shadow: 0 0 0 3px rgba(30,77,43,0.15);
+  background: var(--color-surface-raised, #FDF9F3);
+}
+
+/* Search/filter bar */
+.jt-search-bar,
+.jts-search-filter-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 16px 20px;
+  background: var(--color-surface, #fdf8f0);
+  border-radius: var(--radius-xl);
+  border: 1px solid var(--color-border, #e4d9c8);
+  box-shadow: var(--shadow-subtle);
+}
+
+@media (max-width: 767px) {
+  .jt-search-bar,
+  .jts-search-filter-bar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
+
+/* Filter group wrapper */
+.jt-filter-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+/* Filter chip */
+.jts-filter-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--color-border, #e4d9c8);
+  background: var(--color-surface, #fdf8f0);
+  color: var(--color-text-body, #3E4A32);
+  font-family: var(--font-heading);
+  font-size: var(--text-small);
+  font-weight: var(--fw-body-medium);
+  cursor: pointer;
+  transition: all 0.15s ease;
+  text-decoration: none;
+}
+
+.jts-filter-chip:hover {
+  background: var(--color-state-hover);
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+  text-decoration: none;
+}
+
+.jts-filter-chip.is-active,
+.jts-filter-chip[aria-selected="true"] {
+  background: var(--color-primary);
+  color: #fff;
+  border-color: var(--color-primary);
+}
+
+/* Number-of-travellers stepper */
+.jts-qty-control,
+.jt-number-selector {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  border: 1px solid var(--color-border, #e4d9c8);
+  border-radius: var(--radius-sm);
+  height: 48px;
+  overflow: hidden;
+  background: var(--color-surface, #fdf8f0);
+}
+
+.jts-qty-btn {
+  width: 44px;
+  height: 100%;
+  border: none;
+  background: var(--color-bg-secondary, #F0E9D6);
+  color: var(--color-text-heading, #1A2410);
+  font-size: 18px;
+  font-family: var(--font-heading);
+  font-weight: var(--fw-heading-bold);
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+}
+
+.jts-qty-btn:hover {
+  background: var(--color-primary);
+  color: #fff;
+}
+
+/* Form card wrapper */
+.jts-form-card,
+.jt-form-card {
+  background: var(--color-surface, #fdf8f0);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-elevated);
+  border: 1px solid var(--color-border, #e4d9c8);
+  overflow: hidden;
+}
+
+.jts-form-card .jts-form-section,
+.jt-form-card .jt-form-section {
+  padding: 24px 28px;
+}
+
+.jts-form-card .jts-form-section + .jts-form-section,
+.jt-form-card .jt-form-section + .jt-form-section {
+  border-top: 1px solid var(--color-border, #e4d9c8);
+}
+
+/* Date trigger input */
+.jts-date-trigger {
+  cursor: pointer;
+  caret-color: transparent;
+}
+
+/* Form label with icon */
+.jts-form-label-icon {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-heading);
+  font-size: 0.9375rem;
+  font-weight: var(--fw-body-medium);
+  color: var(--color-text-heading, #1A2410);
+  margin-bottom: 6px;
+}
+
+.jts-form-label-icon i {
+  color: var(--color-primary);
+  font-size: 1em;
+}
+
+
+/* ==========================================================================
+   Phase 2 — Section 7: Media component classes
+   ========================================================================== */
+
+/* Hero section wrapper */
+.jt-hero {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+}
+
+/* Video background hero variant */
+.jts-hero-video,
+.jt-hero--video {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+}
+
+.jts-hero-video video,
+.jt-hero--video video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Hero overlay */
+.jts-hero-overlay,
+.jt-hero__overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(
+    160deg,
+    var(--color-overlay-dark, rgba(26,46,30,0.72)) 0%,
+    var(--color-overlay-mid, rgba(26,46,30,0.45)) 100%
+  );
+  pointer-events: none;
+}
+
+/* Hero content (sits above overlay) */
+.jt-hero__content {
+  position: relative;
+  z-index: 2;
+}
+
+/* Gallery grid */
+.jts-gallery-grid,
+.jt-gallery {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-auto-rows: 240px;
+  gap: 12px;
+}
+
+@media (max-width: 767px) {
+  .jts-gallery-grid,
+  .jt-gallery {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 479px) {
+  .jts-gallery-grid,
+  .jt-gallery {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Gallery item */
+.jts-gallery-item,
+.jt-gallery__item {
+  overflow: hidden;
+  border-radius: var(--radius-md);
+  position: relative;
+}
+
+.jts-gallery-item img,
+.jt-gallery__item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.45s ease;
+}
+
+.jts-gallery-item:hover img,
+.jt-gallery__item:hover img {
+  transform: scale(1.07);
+}
+
+/* Wide gallery item (2 columns) */
+.jts-gallery-item--wide {
+  grid-column: span 2;
+}
+
+/* Tall gallery item (2 rows) */
+.jts-gallery-item--tall {
+  grid-row: span 2;
+}
+
+/* Video card */
+.jts-video-card,
+.jt-video-card {
+  position: relative;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  cursor: pointer;
+  transition: box-shadow 0.3s ease, transform 0.3s ease;
+}
+
+.jts-video-card:hover,
+.jt-video-card:hover {
+  box-shadow: var(--shadow-md);
+  transform: translateY(-4px);
+}
+
+.jts-video-card__thumb {
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+}
+
+.jts-video-card__thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.45s ease;
+}
+
+.jts-video-card:hover .jts-video-card__thumb img {
+  transform: scale(1.05);
+}
+
+/* Play button overlay */
+.jts-video-card__play,
+.jt-video-card__play {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.92);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  color: var(--color-primary);
+  transition: transform 0.2s ease, background 0.2s ease;
+  box-shadow: var(--shadow-elevated);
+  pointer-events: none;
+}
+
+.jts-video-card:hover .jts-video-card__play,
+.jt-video-card:hover .jt-video-card__play {
+  transform: translate(-50%, -50%) scale(1.1);
+  background: #fff;
+}
+
+/* Promotional banner */
+.jts-promo-banner,
+.jt-promo-banner {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  transition: box-shadow 0.3s ease;
+}
+
+.jts-promo-banner:hover,
+.jt-promo-banner:hover {
+  box-shadow: var(--shadow-elevated);
+}
+
+.jts-promo-banner__content {
+  position: relative;
+  z-index: 2;
+  max-width: var(--content-max-width, 1300px);
+  margin: 0 auto;
+}
+
+/* Image hover zoom effect */
+.jts-img-hover,
+.jt-img-hover {
+  overflow: hidden;
+  position: relative;
+}
+
+.jts-img-hover img,
+.jt-img-hover img {
+  transition: transform 0.45s ease;
+  transform: scale(1.001);
+  display: block;
+  width: 100%;
+}
+
+.jts-img-hover:hover img,
+.jt-img-hover:hover img {
+  transform: scale(1.07);
+}
+
+/* Image hover with overlay */
+.jts-img-hover--overlay {
+  overflow: hidden;
+  position: relative;
+}
+
+.jts-img-hover--overlay::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(26,46,30,0.6), transparent 60%);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+}
+
+.jts-img-hover--overlay:hover::after {
+  opacity: 1;
+}
+
+/* Aspect ratio utility wrappers */
+.jts-ratio-hero  { aspect-ratio: 16 / 9; overflow: hidden; }
+.jts-ratio-card  { aspect-ratio: 4 / 3;  overflow: hidden; }
+.jts-ratio-portrait { aspect-ratio: 3 / 4; overflow: hidden; }
+.jts-ratio-square { aspect-ratio: 1 / 1;  overflow: hidden; }
+.jts-ratio-banner { aspect-ratio: 21 / 9; overflow: hidden; }
+
+.jts-ratio-hero img,
+.jts-ratio-card img,
+.jts-ratio-portrait img,
+.jts-ratio-square img,
+.jts-ratio-banner img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+
+/* ==========================================================================
+   Phase 2 — Section 8: Content component classes
+   ========================================================================== */
+
+/* Section header block */
+.jt-section-header {
+  margin-bottom: var(--space-section-title, 60px);
+}
+
+/* Small label above section heading */
+.jt-section-label,
+.jts-section-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--color-primary);
+  font-family: var(--font-heading);
+  font-size: var(--text-label, 0.6875rem);
+  font-weight: var(--fw-nav);
+  letter-spacing: var(--ls-subtitle, 0.12em);
+  text-transform: uppercase;
+  margin-bottom: var(--space-section-label, 10px);
+}
+
+.jt-section-label::before,
+.jts-section-label::before {
+  content: "";
+  display: block;
+  width: 32px;
+  height: 2px;
+  background: var(--color-primary);
+  border-radius: 2px;
+  flex: 0 0 auto;
+}
+
+/* Section title (H2) */
+.jt-section-title {
+  font-family: var(--font-heading);
+  font-size: var(--text-h2);
+  font-weight: var(--fw-heading-bold);
+  color: var(--color-text-heading, #1A2410);
+  line-height: var(--lh-heading, 1.2);
+  letter-spacing: var(--ls-heading, -0.01em);
+  margin-bottom: 16px;
+}
+
+/* Section description text */
+.jt-section-subtitle {
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+  color: var(--color-text-muted, #6B7560);
+  line-height: var(--lh-body, 1.65);
+  max-width: 60ch;
+}
+
+/* Statistics row */
+.jt-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Single statistic */
+.jt-stat-item,
+.jts-stat-block {
+  text-align: center;
+  padding: 28px 20px;
+}
+
+/* Large number */
+.jt-stat-item__number,
+.jts-stat-block__number {
+  display: block;
+  font-family: var(--font-heading);
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  font-weight: var(--fw-heading-bold);
+  color: var(--color-primary);
+  line-height: 1;
+  margin-bottom: 8px;
+}
+
+/* Stat label */
+.jt-stat-item__label,
+.jts-stat-block__label {
+  font-size: var(--text-small);
+  color: var(--color-text-muted, #6B7560);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  font-family: var(--font-heading);
+  font-weight: var(--fw-body-medium);
+}
+
+/* Testimonial block */
+.jt-testimonial {
+  background: var(--color-surface, #fdf8f0);
+  border-radius: var(--radius-lg);
+  padding: 32px 28px;
+  border: 1px solid var(--color-border, #e4d9c8);
+}
+
+/* Pricing card */
+.jt-pricing-card,
+.jts-pricing-badge {
+  background: var(--color-surface, #fdf8f0);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border, #e4d9c8);
+  padding: 6px 14px;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 4px;
+}
+
+.jts-pricing-badge--large {
+  font-family: var(--font-heading);
+  font-size: clamp(1.5rem, 4vw, 2rem);
+  font-weight: var(--fw-heading-bold);
+  color: var(--color-text-heading, #1A2410);
+  padding: 10px 18px;
+}
+
+/* Package itinerary wrapper */
+.jt-itinerary {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* Single itinerary day */
+.jt-itinerary__item,
+.jts-itinerary-day {
+  border: 1px solid var(--color-border, #e4d9c8);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+
+/* Day header */
+.jts-itinerary-day__header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 18px;
+  background: var(--color-surface, #fdf8f0);
+  cursor: pointer;
+  font-family: var(--font-heading);
+  font-weight: var(--fw-heading-normal);
+  color: var(--color-text-heading, #1A2410);
+  transition: background 0.15s ease;
+}
+
+.jts-itinerary-day__header:hover {
+  background: var(--color-state-hover);
+}
+
+/* Breadcrumb navigation */
+.jt-breadcrumb,
+.jts-breadcrumb {
+  /* wrapper — no extra styles needed; targets Bootstrap .breadcrumb inside */
+}
+
+.jts-breadcrumb .breadcrumb-item a,
+.jt-breadcrumb .breadcrumb-item a {
+  color: var(--color-text-muted, #6B7560);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.jts-breadcrumb .breadcrumb-item a:hover,
+.jt-breadcrumb .breadcrumb-item a:hover {
+  color: var(--color-primary);
+  text-decoration: underline;
+}
+
+.jts-breadcrumb .breadcrumb-item.active,
+.jt-breadcrumb .breadcrumb-item.active {
+  color: var(--color-text-heading, #1A2410);
+}
+
+.jts-breadcrumb .breadcrumb-item + .breadcrumb-item::before,
+.jt-breadcrumb .breadcrumb-item + .breadcrumb-item::before {
+  color: var(--color-border, #e4d9c8);
+}
+
+/* Floating WhatsApp button */
+.jts-floating-whatsapp,
+.jt-whatsapp-float {
+  position: fixed;
+  bottom: 28px;
+  right: 24px;
+  z-index: var(--z-overlay, 95);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
+}
+
+.jts-floating-whatsapp__btn,
+.jt-whatsapp-float__btn {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: var(--color-whatsapp);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 26px;
+  border: none;
+  cursor: pointer;
+  box-shadow: var(--shadow-elevated);
+  transition: transform 0.2s ease, background-color 0.2s ease;
+  animation: jts-wa-pulse 2.5s ease-in-out infinite;
+  text-decoration: none;
+}
+
+.jts-floating-whatsapp__btn:hover,
+.jt-whatsapp-float__btn:hover {
+  transform: scale(1.1);
+  background: var(--color-whatsapp-dark);
+  color: #fff;
+  animation: none;
+  text-decoration: none;
+}
+
+.jts-floating-whatsapp__btn:focus-visible,
+.jt-whatsapp-float__btn:focus-visible {
+  outline: 2px solid var(--color-whatsapp-dark);
+  outline-offset: 3px;
+}
+
+/* Trust bar */
+.jts-trust-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 32px;
+  padding: 20px 24px;
+}
+
+.jts-trust-bar__item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: var(--text-small);
+  color: var(--color-text-muted, #6B7560);
+}
+
+.jts-trust-bar__item i {
+  color: var(--color-primary);
+  font-size: 1.25em;
+}
+
+/* Bootstrap Accordion overrides (colour only) */
+.accordion-item {
+  border-color: var(--color-border, #e4d9c8);
+  border-radius: var(--radius-sm) !important;
+  margin-bottom: 8px;
+  overflow: hidden;
+}
+
+.accordion-button {
+  font-family: var(--font-heading);
+  font-weight: var(--fw-heading-normal);
+  color: var(--color-text-heading, #1A2410);
+  background: var(--color-surface, #fdf8f0);
+}
+
+.accordion-button:not(.collapsed) {
+  background: var(--color-primary-tint, rgba(30,77,43,0.08));
+  color: var(--color-primary);
+  box-shadow: none;
+}
+
+.accordion-button::after {
+  filter: invert(26%) sepia(50%) saturate(400%) hue-rotate(90deg);
+}
+
+.accordion-button:focus {
+  box-shadow: 0 0 0 3px rgba(30,77,43,0.15);
+  border-color: var(--color-border-focus, #1E4D2B);
+}
+
+
+/* ==========================================================================
+   Phase 2 — Section 9: Layout utility classes
+   ========================================================================== */
+
+/* Max-width content container */
+.jt-container {
+  width: 100%;
+  max-width: var(--content-max-width, 1300px);
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 24px;
+  padding-right: 24px;
+}
+
+@media (max-width: 575px) {
+  .jt-container { padding-left: 16px; padding-right: 16px; }
+}
+
+/* Section with standard vertical padding */
+.jt-section {
+  padding-top: var(--section-spacing-lg, 120px);
+  padding-bottom: var(--section-spacing-lg, 120px);
+}
+
+@media (max-width: 991px) {
+  .jt-section {
+    padding-top: var(--section-spacing-md, 100px);
+    padding-bottom: var(--section-spacing-md, 100px);
+  }
+}
+
+@media (max-width: 767px) {
+  .jt-section {
+    padding-top: var(--section-spacing-sm, 80px);
+    padding-bottom: var(--section-spacing-sm, 80px);
+  }
+}
+
+/* Section with alternate background */
+.jt-section--alt {
+  background-color: var(--color-bg-secondary, #F0E9D6);
+}
+
+/* Responsive card grid */
+.jt-grid-cards {
+  display: grid;
+  gap: var(--space-card-gap, 30px);
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+}
+
+@media (max-width: 575px) {
+  .jt-grid-cards {
+    grid-template-columns: 1fr;
+    gap: var(--space-card-gap-sm, 20px);
+  }
+}
+
+/* Section divider */
+.jt-divider {
+  height: 1px;
+  background: var(--color-border, #e4d9c8);
+  border: none;
+  margin: 0;
+}
+
+
+/* ==========================================================================
+   Phase 2 — Section 10: Animation classes
+   ========================================================================== */
+
+/* Fade-up entrance */
+.jts-fade-up,
+.jt-fade-up {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.jts-fade-up.is-inview,
+.jts-fade-up.is-visible,
+.jt-fade-up.is-inview,
+.jt-fade-up.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* Fade-in entrance */
+.jts-fade-in,
+.jt-fade-in {
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+
+.jts-fade-in.is-inview,
+.jts-fade-in.is-visible,
+.jt-fade-in.is-inview,
+.jt-fade-in.is-visible {
+  opacity: 1;
+}
+
+/* Stagger children animation */
+.jts-stagger > * {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+.jts-stagger.is-inview > *:nth-child(1),
+.jts-stagger.is-visible > *:nth-child(1) { opacity: 1; transform: none; transition-delay: 0s; }
+
+.jts-stagger.is-inview > *:nth-child(2),
+.jts-stagger.is-visible > *:nth-child(2) { opacity: 1; transform: none; transition-delay: 0.1s; }
+
+.jts-stagger.is-inview > *:nth-child(3),
+.jts-stagger.is-visible > *:nth-child(3) { opacity: 1; transform: none; transition-delay: 0.2s; }
+
+.jts-stagger.is-inview > *:nth-child(4),
+.jts-stagger.is-visible > *:nth-child(4) { opacity: 1; transform: none; transition-delay: 0.3s; }
+
+.jts-stagger.is-inview > *:nth-child(5),
+.jts-stagger.is-visible > *:nth-child(5) { opacity: 1; transform: none; transition-delay: 0.4s; }
+
+.jts-stagger.is-inview > *:nth-child(6),
+.jts-stagger.is-visible > *:nth-child(6) { opacity: 1; transform: none; transition-delay: 0.5s; }
+
+/* WhatsApp float pulse keyframe */
+@keyframes jts-wa-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(37,211,102,0.5); }
+  50%       { box-shadow: 0 0 0 12px rgba(37,211,102,0); }
+}
+
+
+/* ==========================================================================
+   Phase 2 — Section 11: prefers-reduced-motion
+   Must be last — overrides all transition/animation rules above.
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .jts-fade-up,
+  .jt-fade-up,
+  .jts-fade-in,
+  .jt-fade-in,
+  .jts-stagger > *,
+  .jts-img-hover img,
+  .jt-img-hover img,
+  .jts-img-hover--overlay::after,
+  .jts-floating-whatsapp__btn,
+  .jt-whatsapp-float__btn,
+  .tour-package-box,
+  .destination-box-2,
+  .vs-blog-box,
+  .jts-testimonial-card,
+  .jt-card,
+  .jts-video-card,
+  .jt-video-card,
+  .btn-jt-primary,
+  .btn-jt-secondary,
+  .btn-jt-outline,
+  .btn-jt-whatsapp,
+  .btn-jt-booking,
+  .jts-btn-booking,
+  .jts-btn-whatsapp,
+  .jts-filter-chip,
+  .jts-gallery-item img,
+  .jt-gallery__item img {
+    transition: none !important;
+    animation: none !important;
+    transform: none !important;
+  }
+
+  .jts-fade-up,
+  .jt-fade-up,
+  .jts-fade-in,
+  .jt-fade-in { opacity: 1; }
+
+  .jts-stagger > * { opacity: 1; transform: none; }
 }

@@ -23,10 +23,10 @@
   --admin-sidebar: 248px;
   --admin-radius: 12px;
   --admin-surface: var(--white-color);
-  --admin-page: var(--bg-color-11, #fbefdf);   /* aligned with public cream */
-  --admin-line: var(--vs-border-color);
-  --admin-shadow: 0 1px 2px rgba(var(--second-theme-color-rgb), 0.06),
-                  0 8px 24px rgba(var(--second-theme-color-rgb), 0.06);
+  --admin-page: var(--color-bg-main, var(--bg-color-11, #FAF6EE));   /* Phase 2: aligned with public --color-bg-main */
+  --admin-line: var(--color-border, var(--vs-border-color, #D6CCBA)); /* Phase 2: aligned with --color-border */
+  --admin-shadow: var(--shadow-subtle, 0 1px 2px rgba(var(--second-theme-color-rgb), 0.06),
+                  0 8px 24px rgba(var(--second-theme-color-rgb), 0.06)); /* Phase 2: uses --shadow-subtle */
 
   /* Error colour companions — allows rgba() references without hardcoding */
   --bg-color-13-rgb: 216, 8, 8;
