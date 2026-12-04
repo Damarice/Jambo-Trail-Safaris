@@ -127,8 +127,8 @@ Version: 1.0.0
   --bg-color-13: #d80808;
   --bg-color-13-rgb: 217, 8, 8;
   --vs-border-color: #e0e0e0;
-  --title-font: "Abril Fatface", serif;
-  --body-font: "Rubik", serif;
+  --title-font: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --body-font: "Inter", system-ui, -apple-system, sans-serif;
   --bricolage-font: "Bricolage Grotesque", serif;
   --poppins-font: "Poppins", serif;
   --icon-font: "Font Awesome 6 Pro";
@@ -305,7 +305,7 @@ h6 {
   font-family: var(--title-font);
   color: var(--title-color);
   text-transform: none;
-  font-weight: 400;
+  font-weight: 600;
   line-height: 1.5;
   margin: 0 0 0 0;
 }

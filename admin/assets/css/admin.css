@@ -17,7 +17,8 @@
   --white-color-rgb: 255, 255, 255;
   --black-color: #000000;
   --black-color-rgb: 0, 0, 0;
-  --admin-font: "Rubik", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --admin-font: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --admin-heading-font: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
 
   --admin-sidebar: 248px;
   --admin-radius: 12px;
@@ -42,6 +43,7 @@ body.jts-admin {
 
 h1, h2, h3, h4, h5 {
   margin: 0 0 4px;
+  font-family: var(--admin-heading-font);
   color: var(--title-color);
   font-weight: 600;
   line-height: 1.25;
