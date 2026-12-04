@@ -1252,8 +1252,12 @@
     });
   }
 
-  $("#select-division").selectmenu();
-  $("#guest-dropdown").selectmenu();
+  /* select-division is still present on the page; guest-dropdown was
+     replaced by search-budget and search-duration in Phase 3, so the
+     old selectmenu calls are guarded to avoid a jQuery-UI error. */
+  if ($("#select-division").length) { $("#select-division").selectmenu(); }
+  /* #guest-dropdown no longer exists on index.html after Phase 3 — skip */
+  if ($("#guest-dropdown").length) { $("#guest-dropdown").selectmenu(); }
 
   $(function () {
     $('input[name="searchDate"]').daterangepicker(

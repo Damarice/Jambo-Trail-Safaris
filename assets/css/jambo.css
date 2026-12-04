@@ -2969,3 +2969,116 @@ label,
 
   .jts-stagger > * { opacity: 1; transform: none; }
 }
+
+/* ==========================================================================
+   Phase 3 — Homepage additions
+   Appended after Phase 2 block. No existing rules modified.
+   ========================================================================== */
+
+/* B. Hero Swiper carousel
+   Fills the hero-layout1 section container absolutely so the existing
+   height, overlay pseudo-element and z-index stack are unchanged.
+   ------------------------------------------------------------------ */
+.hero-swiper {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.hero-swiper .swiper-slide {
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+/* Pagination dots — sit above the overlay */
+.hero-swiper-pagination {
+  position: absolute;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 4;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.hero-swiper-pagination .swiper-pagination-bullet {
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.5);
+  opacity: 1;
+  transition: width 0.3s ease, background 0.3s ease;
+}
+
+.hero-swiper-pagination .swiper-pagination-bullet-active {
+  width: 28px;
+  background: #fbefdf;
+}
+
+/* C. Package filter — hidden slides */
+.tour-package-slider .swiper-slide[data-hidden="true"] {
+  display: none;
+}
+
+/* I. Gallery caption text overlay */
+.jts-gallery-caption {
+  position: absolute;
+  bottom: 12px;
+  left: 16px;
+  color: #fff;
+  font-size: 0.875rem;
+  font-weight: 500;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  z-index: 3;
+  pointer-events: none;
+}
+
+/* J. CTA section — 3-step booking process */
+.jts-cta-step {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.jts-cta-step__icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: rgba(30, 77, 43, 0.14);
+  color: #f7921e;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  flex: 0 0 auto;
+}
+
+.jts-cta-step__text {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-weight: 500;
+  color: #fff;
+  font-size: 1rem;
+  line-height: 1.65;
+}
+
+/* J. Floating WhatsApp button — mobile offset above the mobile CTA bar */
+@media (max-width: 991px) {
+  .jts-floating-whatsapp {
+    bottom: calc(52px + 20px);
+  }
+}
+
+/* Phase 3 reduced-motion additions — extend existing block */
+@media (prefers-reduced-motion: reduce) {
+  .hero-swiper {
+    transition: none !important;
+    animation: none !important;
+  }
+}

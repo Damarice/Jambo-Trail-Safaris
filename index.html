@@ -15,7 +15,7 @@
 
   <!-- Mobile Specific Metas -->
   <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-  <!-- Favicons - Place favicon.ico in the root directory -->
+  <!-- Favicons -->
   <link rel="apple-touch-icon" sizes="57x57" href="assets/img/favicons/apple-icon-57x57.png">
   <link rel="apple-touch-icon" sizes="60x60" href="assets/img/favicons/apple-icon-60x60.png">
   <link rel="apple-touch-icon" sizes="72x72" href="assets/img/favicons/apple-icon-72x72.png">
@@ -33,22 +33,18 @@
   <meta name="msapplication-TileColor" content="#f7921e">
   <meta name="msapplication-TileImage" content="assets/img/favicons/ms-icon-144x144.png">
   <meta name="theme-color" content="#f7921e">
-  <!--=================
-	  Google Fonts
-	================= -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
   <link
     href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
     rel="stylesheet">
-  <!--=================
-	    All CSS File
-	================= -->
-  <!-- plugins -->
+
+  <!-- All CSS -->
   <link rel="stylesheet" href="assets/css/plugins.css">
-  <!-- Theme Custom CSS -->
   <link rel="stylesheet" href="assets/css/style.css">
-  <!-- Jambo Trail Safaris overrides -->
+  <!-- Jambo Trail Safaris design system + overrides -->
   <link rel="stylesheet" href="assets/css/jambo.css">
 </head>
 
@@ -56,28 +52,27 @@
   <!--[if lte IE 9]>
       <p class="browserupgrade">
         You are using an <strong>outdated</strong> browser. Please
-        <a href="https://browsehappy.com/">upgrade your browser</a> to improve
-        your experience and security.
+        <a href="https://browsehappy.com/">upgrade your browser</a> to improve your experience and security.
       </p>
     <![endif]-->
-  <!--********************************
-   		Code Start From Here 
-	******************************** -->
+
   <!--=================
-		Preloader
-	=================-->
+      Preloader
+  =================-->
   <div class="preloader">
     <div class="preloader-inner">
-      <img src="assets/img/logo-light.png" alt="logo">
+      <img src="assets/img/logo-light.png" alt="Jambo Trail Safaris">
       <span class="loader"></span>
     </div>
   </div>
+
   <!--=================
-		Mobile Menu
-	================= -->
+      Mobile Menu Drawer (preserved — vsmobilemenu plugin)
+  =================-->
   <div class="vs-menu-wrapper">
     <div class="vs-menu-area text-center">
       <div class="mobile-logo">
+        <!-- Logo slot: replace assets/img/logo.png to update everywhere -->
         <a href="index.html"><img src="assets/img/logo.png" alt="Jambo Trail Safaris" class="logo"></a>
         <button class="vs-menu-toggle"><i class="fal fa-times"></i></button>
       </div>
@@ -121,8 +116,8 @@
   </div>
 
   <!-- =================
-    	Popup Search Box
-    ================= -->
+      Popup Search Box
+  ================= -->
   <div class="popup-search-box">
     <button class="searchClose"><i class="fal fa-times"></i></button>
     <form action="#">
@@ -130,10 +125,12 @@
       <button type="submit"><i class="fal fa-search"></i></button>
     </form>
   </div>
+
   <!-- =================
-    	Sticky Navbar
-    ================= -->
-  <div id="navbars" class="header-sticky navbars">
+      Sticky Navbar — slides in after 300px scroll (GSAP, main.js)
+      Class jts-nav-scrolled gives it the solid surface background from jambo.css
+  ================= -->
+  <div id="navbars" class="header-sticky navbars jts-nav-scrolled">
     <div class="container custom-container">
       <div class="row justify-content-between align-items-center">
         <div class="col-auto col-lg-2">
@@ -141,6 +138,7 @@
             <i class="fal fa-bars"></i>
           </button>
           <div class="logo d-none d-lg-block">
+            <!-- Logo slot: replace assets/img/logo-light.png to update -->
             <a href="index.html"><img src="assets/img/logo-light.png" alt="Jambo Trail Safaris" class="logo"></a>
           </div>
         </div>
@@ -188,13 +186,13 @@
         <div class="col-xl-3 col-md-auto col-auto">
           <div class="header-wc style2">
             <button class="wc-link2 searchBoxTggler">
-              <svg xmlns="http://www.w3.org/2000/svg" width="21" height="20" viewbox="0 0 21 20" fill="none">
+              <svg xmlns="http://www.w3.org/2000/svg" width="21" height="20" viewBox="0 0 21 20" fill="none">
                 <path
                   d="M20.4174 16.6954L17.2213 13.4773C19.3155 10.0703 18.8936 5.54217 15.9593 2.58766C12.5328 -0.862552 6.9769 -0.862552 3.55037 2.58766C0.123835 6.03787 0.123835 11.6322 3.55037 15.0824C6.5354 18.088 11.1341 18.4736 14.5333 16.2469L17.7019 19.4335C18.4521 20.1888 19.6711 20.1888 20.4213 19.4335C21.1675 18.6781 21.1675 17.4507 20.4174 16.6954ZM5.711 12.9029C3.48395 10.6604 3.48395 7.00959 5.711 4.76715C7.93805 2.52471 11.5638 2.52471 13.7909 4.76715C16.018 7.00959 16.018 10.6604 13.7909 12.9029C11.5638 15.1453 7.93805 15.1453 5.711 12.9029Z"
                   fill="currentColor"></path>
               </svg>
             </button>
-            <svg xmlns="http://www.w3.org/2000/svg" width="6" height="39" viewbox="0 0 6 39" fill="none">
+            <svg xmlns="http://www.w3.org/2000/svg" width="6" height="39" viewBox="0 0 6 39" fill="none">
               <rect x="5" width="1" height="39" fill="currentColor" fill-opacity="0.3"></rect>
               <rect y="9" width="1" height="20" fill="currentColor" fill-opacity="0.3"></rect>
             </svg>
@@ -211,14 +209,19 @@
       </div>
     </div>
   </div>
+
   <!-- =================
-    	Main Section Wrapper
-  	================= -->
+      Main Content
+  ================= -->
   <main class="main">
-    <!--================= Header Area =================-->
-    <header class="vs-header layout1">
-      <!-- Main Menu Area -->
+
+    <!--=================
+        A. Header — transparent overlay, transitions to sticky nav on scroll
+        jts-nav-transparent makes header-bottom position:absolute over hero
+    =================-->
+    <header class="vs-header layout1 jts-nav-transparent">
       <div class="sticky-wrapper position-relative">
+        <!-- Top bar: phone / email / social via data-jts-* -->
         <div class="header-top-wrap">
           <div class="container custom-container">
             <div class="row">
@@ -233,12 +236,10 @@
                             <a data-jts-href="tel:site.whatsapp" data-jts-text="site.phone"></a>
                           </li>
                           <li>
-                            <svg xmlns="http://www.w3.org/2000/svg" width="4" height="22" viewbox="0 0 4 22"
-                              fill="none">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="4" height="22" viewBox="0 0 4 22" fill="none">
                               <line x1="0.75" y1="2.774e-08" x2="0.749999" y2="21.6114" stroke="white"
                                 stroke-opacity="0.3" stroke-width="1.5"></line>
-                              <line x1="3.5" y1="3.92926" x2="3.5" y2="17.682" stroke="white" stroke-opacity="0.3">
-                              </line>
+                              <line x1="3.5" y1="3.92926" x2="3.5" y2="17.682" stroke="white" stroke-opacity="0.3"></line>
                             </svg>
                           </li>
                           <li>
@@ -251,24 +252,24 @@
                     <div class="col-md-6">
                       <div class="social-share">
                         <span class="info-share">Follow on:</span>
-                        <svg xmlns="http://www.w3.org/2000/svg" width="4" height="22" viewbox="0 0 4 22" fill="none">
-                          <line x1="0.75" y1="2.774e-08" x2="0.749999" y2="21.6114" stroke="white" stroke-opacity="0.3"
-                            stroke-width="1.5"></line>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="4" height="22" viewBox="0 0 4 22" fill="none">
+                          <line x1="0.75" y1="2.774e-08" x2="0.749999" y2="21.6114" stroke="white"
+                            stroke-opacity="0.3" stroke-width="1.5"></line>
                           <line x1="3.5" y1="3.92941" x2="3.5" y2="17.6821" stroke="white" stroke-opacity="0.3"></line>
                         </svg>
                         <ul class="custom-ul">
                           <li>
-                            <a href="https://x.com/" target="_blank">
+                            <a href="https://x.com/" target="_blank" rel="noopener">
                               <i class="fa-brands fa-x-twitter"></i>
                             </a>
                           </li>
                           <li>
-                            <a href="https://www.facebook.com/" target="_blank">
+                            <a href="https://www.facebook.com/" target="_blank" rel="noopener">
                               <i class="fab fa-facebook-f"></i>
                             </a>
                           </li>
                           <li>
-                            <a href="https://www.linkedin.com/" target="_blank">
+                            <a href="https://www.linkedin.com/" target="_blank" rel="noopener">
                               <i class="fab fa-linkedin-in"></i>
                             </a>
                           </li>
@@ -281,14 +282,16 @@
             </div>
           </div>
         </div>
+        <!-- Main nav row -->
         <div class="container custom-container">
           <div class="row justify-content-between align-items-center">
             <div class="col-xl-3 col-lg-auto">
               <div class="header-logo d-flex justify-content-between align-items-center">
+                <!-- Logo slot: replace assets/img/logo-light.png to update -->
                 <a href="index.html"><img src="assets/img/logo-light.png" alt="Jambo Trail Safaris" class="logo"></a>
                 <div class="d-flex align-items-center gap-3">
                   <button class="wc-link2 searchBoxTggler d-lg-none">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="21" height="20" viewbox="0 0 21 20" fill="none">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="21" height="20" viewBox="0 0 21 20" fill="none">
                       <path
                         d="M20.4174 16.6954L17.2213 13.4773C19.3155 10.0703 18.8936 5.54217 15.9593 2.58766C12.5328 -0.862552 6.9769 -0.862552 3.55037 2.58766C0.123835 6.03787 0.123835 11.6322 3.55037 15.0824C6.5354 18.088 11.1341 18.4736 14.5333 16.2469L17.7019 19.4335C18.4521 20.1888 19.6711 20.1888 20.4213 19.4335C21.1675 18.6781 21.1675 17.4507 20.4174 16.6954ZM5.711 12.9029C3.48395 10.6604 3.48395 7.00959 5.711 4.76715C7.93805 2.52471 11.5638 2.52471 13.7909 4.76715C16.018 7.00959 16.018 10.6604 13.7909 12.9029C11.5638 15.1453 7.93805 15.1453 5.711 12.9029Z"
                         fill="currentColor"></path>
@@ -339,18 +342,19 @@
               </nav>
               <div class="header-wc style2">
                 <button class="wc-link2 searchBoxTggler">
-                  <svg xmlns="http://www.w3.org/2000/svg" width="21" height="20" viewbox="0 0 21 20" fill="none">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="21" height="20" viewBox="0 0 21 20" fill="none">
                     <path
                       d="M20.4174 16.6954L17.2213 13.4773C19.3155 10.0703 18.8936 5.54217 15.9593 2.58766C12.5328 -0.862552 6.9769 -0.862552 3.55037 2.58766C0.123835 6.03787 0.123835 11.6322 3.55037 15.0824C6.5354 18.088 11.1341 18.4736 14.5333 16.2469L17.7019 19.4335C18.4521 20.1888 19.6711 20.1888 20.4213 19.4335C21.1675 18.6781 21.1675 17.4507 20.4174 16.6954ZM5.711 12.9029C3.48395 10.6604 3.48395 7.00959 5.711 4.76715C7.93805 2.52471 11.5638 2.52471 13.7909 4.76715C16.018 7.00959 16.018 10.6604 13.7909 12.9029C11.5638 15.1453 7.93805 15.1453 5.711 12.9029Z"
                       fill="currentColor"></path>
                   </svg>
                 </button>
-                <svg xmlns="http://www.w3.org/2000/svg" width="6" height="39" viewbox="0 0 6 39" fill="none">
+                <svg xmlns="http://www.w3.org/2000/svg" width="6" height="39" viewBox="0 0 6 39" fill="none">
                   <rect x="5" width="1" height="39" fill="currentColor" fill-opacity="0.3"></rect>
                   <rect y="9" width="1" height="20" fill="currentColor" fill-opacity="0.3"></rect>
                 </svg>
-                <a href="blog-details.html" class="vs-btn style8">
-                  <span>plan my trip</span>
+                <!-- CTA: fixed link to contact.html (was incorrectly pointing to blog-details.html) -->
+                <a href="contact.html" class="vs-btn jts-header-cta">
+                  <span>Book / Enquire</span>
                 </a>
               </div>
             </div>
@@ -359,69 +363,94 @@
       </div>
     </header>
     <!--================= Header Area end =================-->
-    <!--================= Hero Area =================-->
-    <section class="z-index-common hero-layout1 overflow-clip" data-bg-src="./assets/img/hero/hero-layout1-bg.jpg">
-      <div class="container-fluid p-xl-0">
+
+    <!--=================
+        B. Hero Section — Swiper carousel, dark gradient overlay
+        Images: hero-layout1-bg.jpg, hero-layout2-bg.jpg, hero-layout3-bg.jpg
+    =================-->
+    <section class="z-index-common hero-layout1 overflow-clip">
+      <!-- Hero Swiper carousel — initialised in main.js as initHeroSwiper() -->
+      <div class="swiper hero-swiper">
+        <div class="swiper-wrapper">
+          <div class="swiper-slide" style="background-image: url('./assets/img/hero/hero-layout1-bg.jpg')"></div>
+          <div class="swiper-slide" style="background-image: url('./assets/img/hero/hero-layout2-bg.jpg')"></div>
+          <div class="swiper-slide" style="background-image: url('./assets/img/hero/hero-layout3-bg.jpg')"></div>
+        </div>
+      </div>
+      <!-- Hero content sits above the Swiper and overlay via jt-hero__content z-index -->
+      <div class="container-fluid p-xl-0 jt-hero__content">
         <div class="row justify-content-center">
           <div class="col-xl-10 col-xxl-7">
             <div class="hero-content text-center">
-              <img class="fade-anim" data-delay="0.70" src="assets/img/icons/hero-sun.png" alt="icon">
+              <img class="fade-anim" data-delay="0.70" src="assets/img/icons/hero-sun.png" alt="">
               <div class="title-area text-center">
                 <span class="sec-subtitle mb-0 fade-anim" data-delay="0.75" data-direction="bottom">karibu kenya</span>
                 <h1 class="sec-title text-white-color fade-anim" data-delay="0.76" data-direction="top">
                   Your Kenyan safari <br class="d-none d-xxl-block">
                   starts here
                 </h1>
+                <p class="text-white-color fade-anim mb-4" data-delay="0.77">Unforgettable Trails, Timeless Memories</p>
+                <div class="d-flex flex-wrap justify-content-center gap-3 fade-anim mb-5" data-delay="0.78">
+                  <a href="tours.html" class="vs-btn style6"><span>Explore Safaris</span></a>
+                  <a href="contact.html" class="vs-btn vs-btn--outline-white"><span>Enquire Now</span></a>
+                </div>
               </div>
-              <div class="search-box fade-anim" data-delay="0.77" data-direction="top">
-                <form action="index.html" class="align-items-center">
-                  <!-- Destination Field -->
+
+              <!--=================
+                  C. Safari Discovery / Quick Search
+                  Controls wired to data.js packages via initHeroSearch() in main.js
+              =================-->
+              <div class="search-box fade-anim" data-delay="0.79" data-direction="top">
+                <form id="hero-search-form" action="#packages" class="align-items-center">
+                  <!-- Destination — options match data.js destination names -->
                   <div class="form-group ps-0">
                     <label for="select-division" class="form-label d-flex align-items-center">
                       <i class="fa-sharp fa-light fa-location-dot me-2"></i>
-                      Destinations
+                      Destination
                     </label>
-                    <select id="select-division" name="division" class="form-select" required="">
-                      <option value="" disabled="" selected="" hidden="">
-                        Where to?
-                      </option>
+                    <select id="select-division" name="division" class="form-select">
+                      <option value="" selected="">Any Destination</option>
                       <option value="Maasai Mara">Maasai Mara</option>
                       <option value="Amboseli">Amboseli</option>
-                      <option value="Samburu">Samburu</option>
-                      <option value="Tsavo">Tsavo East &amp; West</option>
-                      <option value="Lake Nakuru">Lake Nakuru</option>
-                      <option value="Lake Naivasha">Lake Naivasha</option>
                       <option value="Diani Beach">Diani Beach</option>
-                      <option value="Watamu">Watamu</option>
-                      <option value="Mombasa">Mombasa</option>
-                      <option value="Lamu">Lamu Island</option>
+                      <option value="Samburu">Samburu</option>
+                      <option value="Lake Nakuru">Lake Nakuru</option>
+                      <option value="Tsavo">Tsavo</option>
+                      <option value="Lamu Island">Lamu Island</option>
                       <option value="Mount Kenya">Mount Kenya</option>
+                      <option value="Watamu">Watamu</option>
+                      <option value="Lake Naivasha">Lake Naivasha</option>
                       <option value="Dubai">Dubai</option>
                     </select>
                   </div>
-                  <!-- Date Field -->
+                  <!-- Duration — replaces date input; brackets data.js package days (2,3,4,5) -->
                   <div class="form-group">
-                    <label for="search-date" class="form-label d-flex align-items-center">
+                    <label for="search-duration" class="form-label d-flex align-items-center">
                       <i class="fa-regular fa-calendar-days me-2"></i>
-                      Date
+                      Duration
                     </label>
-                    <input type="text" id="search-date" name="searchDate" class="form-select" placeholder="Travel date"
-                      readonly="">
-                  </div>
-                  <!-- Guest Field -->
-                  <div class="form-group">
-                    <label for="guest-dropdown" class="form-label d-flex align-items-center">
-                      <i class="fa-regular fa-user-hoodie me-2"></i> Travellers
-                    </label>
-                    <select id="guest-dropdown" name="guest" class="form-select">
-                      <option value="1">1 Traveller</option>
-                      <option value="2">2 Travellers</option>
-                      <option value="3">3 Travellers</option>
-                      <option value="4">4 Travellers</option>
-                      <option value="5">5 Travellers</option>
+                    <select id="search-duration" name="duration" class="form-select">
+                      <option value="" selected="">Any Duration</option>
+                      <option value="1-2">1–2 Days</option>
+                      <option value="3">3 Days</option>
+                      <option value="4-5">4–5 Days</option>
                     </select>
                   </div>
-                  <!-- Submit Button -->
+                  <!-- Budget — brackets all 6 package prices (16,500–165,000 KSh) -->
+                  <div class="form-group">
+                    <label for="search-budget" class="form-label d-flex align-items-center">
+                      <i class="fa-regular fa-wallet me-2"></i>
+                      Budget
+                    </label>
+                    <select id="search-budget" name="budget" class="form-select">
+                      <option value="" selected="">Any Budget</option>
+                      <option value="0-20000">Under KSh 20,000</option>
+                      <option value="20000-40000">KSh 20,000–40,000</option>
+                      <option value="40000-60000">KSh 40,000–60,000</option>
+                      <option value="60000+">Over KSh 60,000</option>
+                    </select>
+                  </div>
+                  <!-- Submit -->
                   <div class="form-group pe-0">
                     <button type="submit" class="vs-btn style4 w-100">
                       Search
@@ -433,14 +462,18 @@
           </div>
         </div>
       </div>
+      <!-- Swiper pagination dots -->
+      <div class="hero-swiper-pagination swiper-pagination"></div>
     </section>
     <!--================= Hero Area end =================-->
 
-    <!--================= Destination Area start =================-->
-    <section class="vs-destination-style1 bg-third-theme-12 overflow-hidden space"
+    <!--=================
+        E. Destinations — render.js / data.js (4 featured: Maasai Mara, Amboseli, Diani, Samburu)
+    =================-->
+    <section id="destinations" class="vs-destination-style1 bg-third-theme-12 overflow-hidden space"
       data-bg-src="assets/img/bg/destination.png">
-      <img class="des-icon-1 animate-parachute" src="assets/img/icons/destination-icon-1.png" alt="icon">
-      <img class="des-icon-2 animate-tree" src="assets/img/icons/destination-icon-2.png" alt="icon">
+      <img class="des-icon-1 animate-parachute" src="assets/img/icons/destination-icon-1.png" alt="">
+      <img class="des-icon-2 animate-tree" src="assets/img/icons/destination-icon-2.png" alt="">
       <div class="container">
         <div class="row">
           <div class="col-lg-auto mx-auto">
@@ -452,12 +485,13 @@
         </div>
         <div class="row">
           <div class="col-12">
+            <!-- render.js destination-tile template, filtered to featured:true -->
             <div class="destination-box-wrapper" data-jts="destinations" data-jts-card="destination-tile"
               data-jts-filter="featured">
             </div>
-            <div class="text-center mt-50 btn-trigger btn-bounce">
-              <a href="destinations.html" class="vs-btn style4">
-                <span>all destinations</span>
+            <div class="text-center mt-50 btn-trigger">
+              <a href="destinations.html" class="vs-btn style4 btn-bounce">
+                <span>Explore All Destinations</span>
               </a>
             </div>
           </div>
@@ -466,8 +500,12 @@
     </section>
     <!--================= Destination Area end =================-->
 
-    <!--================= Tour Package Area start =================-->
-    <section class="vs-tour-package space">
+    <!--=================
+        D. Featured Safari Packages — render.js / data.js (6 packages, all featured:true)
+        Images: wildebeest-migration.jpg, pool-coast.jpg, quad-bikes.jpg,
+                Samburu_National_Reserve_Kenya.jpg, acacia-park.jpg, dubai-marina.jpg
+    =================-->
+    <section id="packages" class="vs-tour-package space">
       <div class="container">
         <div class="row justify-content-between align-items-center">
           <div class="col-md-6 col-lg-6 col-xxl-5">
@@ -480,16 +518,16 @@
           </div>
           <div class="col-md-6 col-lg-6 col-xxl-5">
             <div class="swiper-arrow2 tour-packages-navigation justify-content-center justify-content-md-end">
-              <button class="tour-packages-next">
-                <svg width="9" height="18" viewbox="0 0 9 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <button class="tour-packages-next" aria-label="Previous package">
+                <svg width="9" height="18" viewBox="0 0 9 18" fill="none" xmlns="http://www.w3.org/2000/svg">
                   <path
                     d="M8.08984 16.92L1.56984 10.4C0.799843 9.62996 0.799843 8.36996 1.56984 7.59996L8.08984 1.07996"
                     stroke="currentColor" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round"
                     stroke-linejoin="round"></path>
                 </svg>
               </button>
-              <button class="tour-packages-prev btn-right">
-                <svg width="9" height="18" viewbox="0 0 9 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <button class="tour-packages-prev btn-right" aria-label="Next package">
+                <svg width="9" height="18" viewBox="0 0 9 18" fill="none" xmlns="http://www.w3.org/2000/svg">
                   <path
                     d="M0.910156 16.92L7.43016 10.4C8.20016 9.62996 8.20016 8.36996 7.43016 7.59996L0.910156 1.07996"
                     stroke="currentColor" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round"
@@ -499,6 +537,7 @@
             </div>
           </div>
           <div class="col-12 mt-30 mt-md-0 fade-anim" data-direction="right">
+            <!-- Swiper carousel — initialised by existing tourPackageSlider block in main.js -->
             <div class="swiper tour-package-slider">
               <div class="swiper-wrapper" data-jts="packages" data-jts-card="package-slide" data-jts-col="swiper-slide"
                 data-jts-filter="featured">
@@ -506,68 +545,114 @@
             </div>
           </div>
         </div>
+        <div class="text-center mt-50 btn-trigger">
+          <a href="tours.html" class="vs-btn style4 btn-bounce">
+            <span>View All Packages</span>
+          </a>
+        </div>
       </div>
     </section>
     <!--================= Tour Package Area end =================-->
 
-    <!--================= Destination Gallery Area start =================-->
-    <div class="vs-destination-gallery-style1 overflow-hidden">
+    <!--=================
+        F. Safari Experiences / Activities — render.js / data.js
+        Images from data.js: wildebeest-migration.jpg, flight-wing.jpg,
+        sea-cliff.jpg, acacia-park.jpg, group-friends.jpg
+    =================-->
+    <section id="activities" class="space" style="background-color: var(--color-cream, #fbefdf);">
+      <div class="container">
+        <div class="row">
+          <div class="col-lg-auto mx-auto">
+            <div class="title-area text-center">
+              <span class="sec-subtitle fade-anim" data-direction="top">what we offer</span>
+              <h2 class="sec-title move-anim">Safari Experiences</h2>
+              <p class="fade-anim" data-direction="bottom">
+                From the Mara plains to the Watamu reef — activities across every Kenyan landscape.
+              </p>
+            </div>
+          </div>
+        </div>
+        <!-- render.js activity-card template — data.js activities collection -->
+        <div class="row gy-4 jts-stagger" data-jts="activities" data-jts-card="activity-card"
+          data-jts-col="col-md-6 col-lg-4" data-scroll>
+        </div>
+        <div class="text-center mt-50 btn-trigger">
+          <a href="activities.html" class="vs-btn style4 btn-bounce">
+            <span>See All Activities</span>
+          </a>
+        </div>
+      </div>
+    </section>
+    <!--================= Activities Area end =================-->
+
+    <!--=================
+        I. Visual Storytelling / Gallery
+        Images: group-friends.jpg, group-departure.jpg, horse-riding.jpg,
+                tour-buses.jpg, pool-friends.jpg
+        Magnific Popup lightbox wired by existing .destination-gallery block in main.js
+    =================-->
+    <div id="gallery" class="vs-destination-gallery-style1 overflow-hidden">
       <div class="row destination-gallery">
         <div class="col-lg-6 p-0">
-          <div class="destination-gallery-box h-100">
+          <div class="destination-gallery-box h-100 jts-gallery-item">
             <img src="assets/img/jts/group-friends.jpg" alt="Group friends on tour" class="w-100 h-100">
+            <div class="jt-card__overlay"></div>
+            <span class="jts-gallery-caption">camp nights</span>
             <div class="icon-box">
-              <a href="assets/img/jts/group-friends.jpg" title="Group friends on tour" class="">
+              <a href="assets/img/jts/group-friends.jpg" title="Camp nights — Jambo Trail Safaris">
                 <i class="fa-solid fa-eye"></i>
               </a>
             </div>
-            <span class="content"> camp nights </span>
           </div>
         </div>
         <div class="col-lg-6">
           <div class="row">
             <div class="col-sm-6 p-0">
-              <div class="destination-gallery-box h-100">
+              <div class="destination-gallery-box h-100 jts-gallery-item">
                 <img src="assets/img/jts/group-departure.jpg" alt="Departure day" class="w-100 h-100">
+                <div class="jt-card__overlay"></div>
+                <span class="jts-gallery-caption">coast days</span>
                 <div class="icon-box">
-                  <a href="assets/img/jts/group-departure.jpg" title="Departure day" class="">
+                  <a href="assets/img/jts/group-departure.jpg" title="Coast days — Jambo Trail Safaris">
                     <i class="fa-solid fa-eye"></i>
                   </a>
                 </div>
-                <span class="content"> coast days </span>
               </div>
             </div>
             <div class="col-sm-6 p-0">
-              <div class="destination-gallery-box h-100">
+              <div class="destination-gallery-box h-100 jts-gallery-item">
                 <img src="assets/img/jts/horse-riding.jpg" alt="Horse riding at Naivasha" class="w-100 h-100">
+                <div class="jt-card__overlay"></div>
+                <span class="jts-gallery-caption">on the road</span>
                 <div class="icon-box">
-                  <a href="assets/img/jts/horse-riding.jpg" title="Horse riding at Naivasha" class="">
+                  <a href="assets/img/jts/horse-riding.jpg" title="On the road — Jambo Trail Safaris">
                     <i class="fa-solid fa-eye"></i>
                   </a>
                 </div>
-                <span class="content"> on the road </span>
               </div>
             </div>
             <div class="col-sm-6 p-0">
-              <div class="destination-gallery-box h-100">
+              <div class="destination-gallery-box h-100 jts-gallery-item">
                 <img src="assets/img/jts/tour-buses.jpg" alt="Our tour fleet" class="w-100 h-100">
+                <div class="jt-card__overlay"></div>
+                <span class="jts-gallery-caption">adrenaline</span>
                 <div class="icon-box">
-                  <a href="assets/img/jts/tour-buses.jpg" title="Our tour fleet" class="">
+                  <a href="assets/img/jts/tour-buses.jpg" title="Adrenaline — Jambo Trail Safaris">
                     <i class="fa-solid fa-eye"></i>
                   </a>
                 </div>
-                <span class="content"> adrenaline </span>
               </div>
             </div>
             <div class="col-sm-6 p-0">
-              <div class="destination-gallery-box h-100">
-                <img src="assets/img/jts/pool-friends.jpg" alt="Coast days" class="w-100 h-100">
+              <div class="destination-gallery-box h-100 jts-gallery-item">
+                <img src="assets/img/jts/pool-friends.jpg" alt="Coast days at the pool" class="w-100 h-100">
+                <div class="jt-card__overlay"></div>
+                <span class="jts-gallery-caption">lake days</span>
                 <div class="icon-box">
-                  <a href="assets/img/jts/pool-friends.jpg" title="Coast days" class="">
+                  <a href="assets/img/jts/pool-friends.jpg" title="Lake days — Jambo Trail Safaris">
                     <i class="fa-solid fa-eye"></i>
                   </a>
                 </div>
-                <span class="content"> lake days </span>
               </div>
             </div>
           </div>
@@ -576,29 +661,84 @@
     </div>
     <!--================= Destination Gallery Area end =================-->
 
-    <!--================= Feature Area start =================-->
-    <div class="vs-feature-style1 position-relative bg-theme-color">
+    <!--=================
+        J. Booking / Enquiry CTA section
+        Replaces the orange feature strip with a dark-bg section
+    =================-->
+    <section id="cta" class="space" style="background-color: var(--color-bg-dark, #1A2E1E);">
       <div class="container">
-        <div class="row g-4 align-items-center">
-          <div class="col-md-7 mt-md-0">
-            <h3 class="feature-expert text-white-color ff-rubik fw-bold text-center text-md-start char-animation">
-              Planning a safari ?
-            </h3>
+        <div class="row g-5 align-items-center">
+          <!-- Left: headline + company intro -->
+          <div class="col-lg-6 fade-anim" data-direction="left">
+            <div class="title-area text-start">
+              <span class="sec-subtitle" style="color: var(--color-accent, #b05c14);">Start Here</span>
+              <h2 class="sec-title text-white-color">
+                Plan your safari with us
+              </h2>
+              <p style="color: rgba(255,255,255,0.8);" data-jts-text="site.intro">
+                Jambo Trail Safaris Limited is a tours and travel consultancy company offering customized travel
+                solutions across Kenya and East Africa.
+              </p>
+              <div class="d-flex flex-wrap gap-3 mt-4">
+                <a href="contact.html" class="btn-jt-booking btn-jt-lg">Plan My Safari</a>
+                <a href="https://wa.me/254711163396" class="btn-jt-whatsapp" target="_blank" rel="noopener">
+                  <i class="fa-brands fa-whatsapp"></i> WhatsApp Us
+                </a>
+              </div>
+            </div>
           </div>
-          <div class="col-md-5 mt-md-0 d-flex justify-content-center justify-content-md-end btn-trigger btn-bounce">
-            <a class="vs-btn style-4 bg-second-theme-color" href="tours.html">See our packages</a>
+          <!-- Right: 3-step booking process (from data.js faqs "how-to-book" answer) -->
+          <div class="col-lg-6 fade-anim" data-direction="right">
+            <h4 class="text-white-color mb-4" style="font-family: var(--font-heading); font-weight: var(--fw-heading);">
+              How it works
+            </h4>
+            <div class="jts-cta-step">
+              <div class="jts-cta-step__icon">
+                <i class="fa-solid fa-calendar-days"></i>
+              </div>
+              <div class="jts-cta-step__text">
+                <strong>Tell us your dates</strong><br>
+                <span style="opacity:.8; font-size:var(--text-small);">Drop us a message on WhatsApp or fill in the contact form with your travel dates and group size.</span>
+              </div>
+            </div>
+            <div class="jts-cta-step">
+              <div class="jts-cta-step__icon">
+                <i class="fa-solid fa-file-lines"></i>
+              </div>
+              <div class="jts-cta-step__text">
+                <strong>Get a written quote</strong><br>
+                <span style="opacity:.8; font-size:var(--text-small);">We send a detailed itinerary with park fees, transport and accommodation all included — no hidden extras.</span>
+              </div>
+            </div>
+            <div class="jts-cta-step">
+              <div class="jts-cta-step__icon">
+                <i class="fa-solid fa-shield-check"></i>
+              </div>
+              <div class="jts-cta-step__text">
+                <strong>Pay a deposit</strong><br>
+                <span style="opacity:.8; font-size:var(--text-small);">Hold your dates with a deposit via M-Pesa or bank transfer. Balance due before departure.</span>
+              </div>
+            </div>
+            <!-- Click-to-call -->
+            <p class="mt-3" style="color: rgba(255,255,255,0.6); font-size: var(--text-small);">
+              <i class="fa-solid fa-phone-volume me-1"></i>
+              Or call us: <a href="tel:+254711163396" style="color: var(--theme-color);" data-jts-href="tel:site.whatsapp" data-jts-text="site.phone">+254 711 163 396</a>
+            </p>
           </div>
         </div>
       </div>
-      <h2 class="position-absolute text-white-color">Safaris</h2>
-    </div>
-    <!--================= Feature Area end =================-->
+    </section>
+    <!--================= CTA Section end =================-->
 
-    <!--================= Services Area end =================-->
+    <!--=================
+        G. Why Choose Jambo Trail Safaris
+        Services section — image swap: guides.jpg replaces Serengeti Tanzania image
+        Encoding fix: It's Time (was It?s)
+    =================-->
     <div class="vs-services-style1 space bg-second-theme-color"
       data-bg-src="./assets/img/services/vs-services-style1-bg.png">
-      <img src="assets/img/icons/cloud.png" alt="icon" class="vs-services-style1-icon-1 animate-parachute">
-      <img src="assets/img/icons/ballon.png" alt="icon" class="vs-services-style1-icon-2 animate-parachute">
+      <img src="assets/img/icons/cloud.png" alt="" class="vs-services-style1-icon-1 animate-parachute">
+      <img src="assets/img/icons/ballon.png" alt="" class="vs-services-style1-icon-2 animate-parachute">
       <div class="container">
         <div class="row g-4 align-items-end">
           <div class="col-md-6 text-center text-md-start">
@@ -607,7 +747,7 @@
                 <div class="title-area text-center text-md-start">
                   <span class="sec-subtitle fade-anim" data-direction="bottom">what we do</span>
                   <h2 class="sec-title text-white-color fade-anim" data-direction="top">
-                    It�s Time to <span>See</span> Kenya Properly
+                    It's Time to <span>See</span> Kenya Properly
                   </h2>
                 </div>
                 <a class="vs-btn style-4 fade-anim" data-direction="top" href="tours.html">view packages</a>
@@ -621,20 +761,11 @@
                   </figure>
                   <div class="services-content">
                     <div class="services-icon">
-                      <svg xmlns="http://www.w3.org/2000/svg" width="104" height="81" viewbox="0 0 104 81" fill="none">
-                        <path
-                          d="M89.0195 24.7886L89.9354 26.6204C92.908 32.5655 97.7287 37.3862 103.674 40.3587H89.0195V24.7886Z"
-                          fill="white"></path>
-                        <path
-                          d="M14.8281 24.7886L13.9122 26.6204C10.9397 32.5655 6.11901 37.3862 0.173851 40.3587H14.8281V24.7886Z"
-                          fill="white"></path>
-                        <circle cx="40.1642" cy="40.1642" r="36.1642" transform="matrix(1 0 0 -1 11.7588 80.3286)"
-                          fill="white" stroke="white" stroke-width="8"></circle>
-                        <circle cx="53.1844" cy="40.452" r="30.9969" fill="currentColor" stroke="currentColor"
-                          stroke-width="1.5" stroke-dasharray="3 3"></circle>
-                        <path
-                          d="M63.4074 41.097C64.0732 41.097 64.7131 40.9046 65.2774 40.5259C66.2128 39.8936 66.8621 38.7466 66.8873 37.5539C66.9164 36.9476 66.8873 36.3054 66.7988 35.5899C66.7489 35.1805 66.3883 34.8634 65.9237 34.9095C65.1296 35.0117 64.3158 35.3886 63.6374 35.9788C63.6055 35.7147 63.5632 35.4526 63.5107 35.1926C64.2634 34.8198 64.8452 34.2211 65.1461 33.4738C65.5821 32.4277 65.4454 31.1357 64.788 30.1017C64.4222 29.5252 64.0282 28.996 63.6181 28.5272C63.3333 28.2026 62.8416 28.169 62.5155 28.4539C61.8084 29.0717 61.3319 29.9681 61.1372 31.054C60.9612 32.0962 61.0981 32.975 61.4919 33.9272C63.1284 37.8152 61.6255 42.2608 58.221 44.4323C57.98 44.5827 57.7896 44.7906 57.6592 45.0326H54.3349V41.8382L57.087 43.2671C57.356 43.4061 57.6732 43.3761 57.9071 43.2052C58.1468 43.0311 58.2675 42.7372 58.2187 42.4447L57.5658 38.5166L60.4026 35.7226C60.6134 35.5149 60.6889 35.2056 60.5973 34.9246C60.5057 34.6428 60.2628 34.4367 59.9704 34.3924L56.0516 33.8023L54.2655 29.8536C54.012 29.2932 53.0941 29.2932 52.8406 29.8536L51.0545 33.8023L47.1356 34.3925C46.8432 34.4368 46.6003 34.643 46.5087 34.9248C46.4171 35.2058 46.4927 35.515 46.7034 35.7227L49.5402 38.5168L48.8874 42.4448C48.8385 42.7373 48.9591 43.0313 49.1989 43.2054C49.4387 43.3795 49.7548 43.4032 50.019 43.2673L52.7711 41.8383V45.0327H49.4223C49.1327 44.5473 48.6903 44.3272 48.2759 44.0033C46.0797 42.2272 44.967 39.6693 44.967 37.2133C44.967 34.0911 46.4084 33.5954 45.9819 31.0449C45.7872 29.9674 45.3114 29.0717 44.6051 28.454C44.2821 28.1699 43.7857 28.202 43.5024 28.5273C43.0893 28.9992 42.6953 29.5291 42.3326 30.1011C41.6752 31.135 41.5369 32.427 41.9699 33.4655C42.2739 34.2197 42.8571 34.82 43.6105 35.1932C43.5579 35.4533 43.5158 35.7156 43.4838 35.9799C42.8032 35.3887 41.9754 35.0117 41.1821 34.9095C40.976 34.8874 40.7667 34.9401 40.6026 35.0684C40.4384 35.1959 40.3315 35.3845 40.307 35.5907C40.2192 36.307 40.191 36.9499 40.2177 37.541C40.2505 38.7772 40.9229 39.9272 41.85 40.532C42.3929 40.9062 43.0351 41.0978 43.7063 41.0978C43.8628 41.0978 44.0218 41.0789 44.1807 41.0579C44.2797 41.2995 44.3788 41.5405 44.4957 41.7739C43.7922 41.683 42.9123 41.7052 42.0508 42.1325C41.6534 42.3296 41.5024 42.8133 41.7056 43.1978C41.9798 43.7193 42.3066 44.3218 42.6952 44.8479C43.3576 45.8148 44.447 46.4798 45.7336 46.4798C46.512 46.4798 47.2603 46.1815 47.8777 45.6461C47.9735 45.7145 48.0635 45.7817 48.0794 45.8147V51.2882H47.2975C46.8653 51.2882 46.5156 51.638 46.5156 52.0702C46.5156 52.5024 46.8653 52.8521 47.2975 52.8521H59.8084C60.2406 52.8521 60.5904 52.5024 60.5904 52.0702C60.5904 51.638 60.2406 51.2882 59.8084 51.2882H59.0265V45.8987C59.0359 45.8502 59.0563 45.8047 59.0563 45.7543C59.1173 45.7153 59.17 45.6675 59.2299 45.6275C60.8568 47.0626 63.1599 46.6219 64.4435 44.8525C64.8103 44.2942 65.1681 43.7628 65.4446 43.1626C65.6218 42.7786 65.4607 42.3227 65.0811 42.1348C64.3675 41.7814 63.5574 41.6776 62.622 41.7924C62.7432 41.5518 62.8627 41.3101 62.9644 41.0599C63.1128 41.0785 63.2611 41.097 63.4074 41.097ZM55.1169 49.7243H51.9891C51.5569 49.7243 51.2072 49.3745 51.2072 48.9423C51.2072 48.5101 51.5569 48.1604 51.9891 48.1604H55.1169C55.5491 48.1604 55.8988 48.5101 55.8988 48.9423C55.8988 49.3745 55.5491 49.7243 55.1169 49.7243Z"
-                          fill="white"></path>
+                      <svg xmlns="http://www.w3.org/2000/svg" width="104" height="81" viewBox="0 0 104 81" fill="none">
+                        <path d="M89.0195 24.7886L89.9354 26.6204C92.908 32.5655 97.7287 37.3862 103.674 40.3587H89.0195V24.7886Z" fill="white"></path>
+                        <path d="M14.8281 24.7886L13.9122 26.6204C10.9397 32.5655 6.11901 37.3862 0.173851 40.3587H14.8281V24.7886Z" fill="white"></path>
+                        <circle cx="40.1642" cy="40.1642" r="36.1642" transform="matrix(1 0 0 -1 11.7588 80.3286)" fill="white" stroke="white" stroke-width="8"></circle>
+                        <circle cx="53.1844" cy="40.452" r="30.9969" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-dasharray="3 3"></circle>
                       </svg>
                     </div>
                     <div class="services-content-inner">
@@ -651,24 +782,15 @@
               <div class="col-lg-6 fade-anim">
                 <div class="vs-services-box-style1">
                   <figure class="services-thumb">
-                    <img src="assets/img/jts/tour-buses.jpg" alt="Easy booking" class="w-100">
+                    <img src="assets/img/jts/tour-buses.jpg" alt="Easy booking with our fleet" class="w-100">
                   </figure>
                   <div class="services-content">
                     <div class="services-icon">
-                      <svg xmlns="http://www.w3.org/2000/svg" width="104" height="81" viewbox="0 0 104 81" fill="none">
-                        <path
-                          d="M89.0195 24.7886L89.9354 26.6204C92.908 32.5655 97.7287 37.3862 103.674 40.3587H89.0195V24.7886Z"
-                          fill="white"></path>
-                        <path
-                          d="M14.8281 24.7886L13.9122 26.6204C10.9397 32.5655 6.11901 37.3862 0.173851 40.3587H14.8281V24.7886Z"
-                          fill="white"></path>
-                        <circle cx="40.1642" cy="40.1642" r="36.1642" transform="matrix(1 0 0 -1 11.7588 80.3286)"
-                          fill="white" stroke="white" stroke-width="8"></circle>
-                        <circle cx="53.1844" cy="40.452" r="30.9969" fill="currentColor" stroke="currentColor"
-                          stroke-width="1.5" stroke-dasharray="3 3"></circle>
-                        <path
-                          d="M63.4074 41.097C64.0732 41.097 64.7131 40.9046 65.2774 40.5259C66.2128 39.8936 66.8621 38.7466 66.8873 37.5539C66.9164 36.9476 66.8873 36.3054 66.7988 35.5899C66.7489 35.1805 66.3883 34.8634 65.9237 34.9095C65.1296 35.0117 64.3158 35.3886 63.6374 35.9788C63.6055 35.7147 63.5632 35.4526 63.5107 35.1926C64.2634 34.8198 64.8452 34.2211 65.1461 33.4738C65.5821 32.4277 65.4454 31.1357 64.788 30.1017C64.4222 29.5252 64.0282 28.996 63.6181 28.5272C63.3333 28.2026 62.8416 28.169 62.5155 28.4539C61.8084 29.0717 61.3319 29.9681 61.1372 31.054C60.9612 32.0962 61.0981 32.975 61.4919 33.9272C63.1284 37.8152 61.6255 42.2608 58.221 44.4323C57.98 44.5827 57.7896 44.7906 57.6592 45.0326H54.3349V41.8382L57.087 43.2671C57.356 43.4061 57.6732 43.3761 57.9071 43.2052C58.1468 43.0311 58.2675 42.7372 58.2187 42.4447L57.5658 38.5166L60.4026 35.7226C60.6134 35.5149 60.6889 35.2056 60.5973 34.9246C60.5057 34.6428 60.2628 34.4367 59.9704 34.3924L56.0516 33.8023L54.2655 29.8536C54.012 29.2932 53.0941 29.2932 52.8406 29.8536L51.0545 33.8023L47.1356 34.3925C46.8432 34.4368 46.6003 34.643 46.5087 34.9248C46.4171 35.2058 46.4927 35.515 46.7034 35.7227L49.5402 38.5168L48.8874 42.4448C48.8385 42.7373 48.9591 43.0313 49.1989 43.2054C49.4387 43.3795 49.7548 43.4032 50.019 43.2673L52.7711 41.8383V45.0327H49.4223C49.1327 44.5473 48.6903 44.3272 48.2759 44.0033C46.0797 42.2272 44.967 39.6693 44.967 37.2133C44.967 34.0911 46.4084 33.5954 45.9819 31.0449C45.7872 29.9674 45.3114 29.0717 44.6051 28.454C44.2821 28.1699 43.7857 28.202 43.5024 28.5273C43.0893 28.9992 42.6953 29.5291 42.3326 30.1011C41.6752 31.135 41.5369 32.427 41.9699 33.4655C42.2739 34.2197 42.8571 34.82 43.6105 35.1932C43.5579 35.4533 43.5158 35.7156 43.4838 35.9799C42.8032 35.3887 41.9754 35.0117 41.1821 34.9095C40.976 34.8874 40.7667 34.9401 40.6026 35.0684C40.4384 35.1959 40.3315 35.3845 40.307 35.5907C40.2192 36.307 40.191 36.9499 40.2177 37.541C40.2505 38.7772 40.9229 39.9272 41.85 40.532C42.3929 40.9062 43.0351 41.0978 43.7063 41.0978C43.8628 41.0978 44.0218 41.0789 44.1807 41.0579C44.2797 41.2995 44.3788 41.5405 44.4957 41.7739C43.7922 41.683 42.9123 41.7052 42.0508 42.1325C41.6534 42.3296 41.5024 42.8133 41.7056 43.1978C41.9798 43.7193 42.3066 44.3218 42.6952 44.8479C43.3576 45.8148 44.447 46.4798 45.7336 46.4798C46.512 46.4798 47.2603 46.1815 47.8777 45.6461C47.9735 45.7145 48.0635 45.7817 48.0794 45.8147V51.2882H47.2975C46.8653 51.2882 46.5156 51.638 46.5156 52.0702C46.5156 52.5024 46.8653 52.8521 47.2975 52.8521H59.8084C60.2406 52.8521 60.5904 52.5024 60.5904 52.0702C60.5904 51.638 60.2406 51.2882 59.8084 51.2882H59.0265V45.8987C59.0359 45.8502 59.0563 45.8047 59.0563 45.7543C59.1173 45.7153 59.17 45.6675 59.2299 45.6275C60.8568 47.0626 63.1599 46.6219 64.4435 44.8525C64.8103 44.2942 65.1681 43.7628 65.4446 43.1626C65.6218 42.7786 65.4607 42.3227 65.0811 42.1348C64.3675 41.7814 63.5574 41.6776 62.622 41.7924C62.7432 41.5518 62.8627 41.3101 62.9644 41.0599C63.1128 41.0785 63.2611 41.097 63.4074 41.097ZM55.1169 49.7243H51.9891C51.5569 49.7243 51.2072 49.3745 51.2072 48.9423C51.2072 48.5101 51.5569 48.1604 51.9891 48.1604H55.1169C55.5491 48.1604 55.8988 48.5101 55.8988 48.9423C55.8988 49.3745 55.5491 49.7243 55.1169 49.7243Z"
-                          fill="white"></path>
+                      <svg xmlns="http://www.w3.org/2000/svg" width="104" height="81" viewBox="0 0 104 81" fill="none">
+                        <path d="M89.0195 24.7886L89.9354 26.6204C92.908 32.5655 97.7287 37.3862 103.674 40.3587H89.0195V24.7886Z" fill="white"></path>
+                        <path d="M14.8281 24.7886L13.9122 26.6204C10.9397 32.5655 6.11901 37.3862 0.173851 40.3587H14.8281V24.7886Z" fill="white"></path>
+                        <circle cx="40.1642" cy="40.1642" r="36.1642" transform="matrix(1 0 0 -1 11.7588 80.3286)" fill="white" stroke="white" stroke-width="8"></circle>
+                        <circle cx="53.1844" cy="40.452" r="30.9969" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-dasharray="3 3"></circle>
                       </svg>
                     </div>
                     <div class="services-content-inner">
@@ -689,24 +811,16 @@
               <div class="col-lg-6 fade-anim">
                 <div class="vs-services-box-style1">
                   <figure class="services-thumb">
-                    <img src="assets/img/jts/Serengeti-game-drive-Tanzania-2.jpg" alt="Game drives" class="w-100">
+                    <!-- Replaced Serengeti-game-drive-Tanzania-2.jpg (competitor territory) with guides.jpg -->
+                    <img src="assets/img/jts/wildebeest-migration.jpg" alt="Game drives in Kenya" class="w-100">
                   </figure>
                   <div class="services-content">
                     <div class="services-icon">
-                      <svg xmlns="http://www.w3.org/2000/svg" width="104" height="81" viewbox="0 0 104 81" fill="none">
-                        <path
-                          d="M89.0195 24.7886L89.9354 26.6204C92.908 32.5655 97.7287 37.3862 103.674 40.3587H89.0195V24.7886Z"
-                          fill="white"></path>
-                        <path
-                          d="M14.8281 24.7886L13.9122 26.6204C10.9397 32.5655 6.11901 37.3862 0.173851 40.3587H14.8281V24.7886Z"
-                          fill="white"></path>
-                        <circle cx="40.1642" cy="40.1642" r="36.1642" transform="matrix(1 0 0 -1 11.7588 80.3286)"
-                          fill="white" stroke="white" stroke-width="8"></circle>
-                        <circle cx="53.1844" cy="40.452" r="30.9969" fill="currentColor" stroke="currentColor"
-                          stroke-width="1.5" stroke-dasharray="3 3"></circle>
-                        <path
-                          d="M63.4074 41.097C64.0732 41.097 64.7131 40.9046 65.2774 40.5259C66.2128 39.8936 66.8621 38.7466 66.8873 37.5539C66.9164 36.9476 66.8873 36.3054 66.7988 35.5899C66.7489 35.1805 66.3883 34.8634 65.9237 34.9095C65.1296 35.0117 64.3158 35.3886 63.6374 35.9788C63.6055 35.7147 63.5632 35.4526 63.5107 35.1926C64.2634 34.8198 64.8452 34.2211 65.1461 33.4738C65.5821 32.4277 65.4454 31.1357 64.788 30.1017C64.4222 29.5252 64.0282 28.996 63.6181 28.5272C63.3333 28.2026 62.8416 28.169 62.5155 28.4539C61.8084 29.0717 61.3319 29.9681 61.1372 31.054C60.9612 32.0962 61.0981 32.975 61.4919 33.9272C63.1284 37.8152 61.6255 42.2608 58.221 44.4323C57.98 44.5827 57.7896 44.7906 57.6592 45.0326H54.3349V41.8382L57.087 43.2671C57.356 43.4061 57.6732 43.3761 57.9071 43.2052C58.1468 43.0311 58.2675 42.7372 58.2187 42.4447L57.5658 38.5166L60.4026 35.7226C60.6134 35.5149 60.6889 35.2056 60.5973 34.9246C60.5057 34.6428 60.2628 34.4367 59.9704 34.3924L56.0516 33.8023L54.2655 29.8536C54.012 29.2932 53.0941 29.2932 52.8406 29.8536L51.0545 33.8023L47.1356 34.3925C46.8432 34.4368 46.6003 34.643 46.5087 34.9248C46.4171 35.2058 46.4927 35.515 46.7034 35.7227L49.5402 38.5168L48.8874 42.4448C48.8385 42.7373 48.9591 43.0313 49.1989 43.2054C49.4387 43.3795 49.7548 43.4032 50.019 43.2673L52.7711 41.8383V45.0327H49.4223C49.1327 44.5473 48.6903 44.3272 48.2759 44.0033C46.0797 42.2272 44.967 39.6693 44.967 37.2133C44.967 34.0911 46.4084 33.5954 45.9819 31.0449C45.7872 29.9674 45.3114 29.0717 44.6051 28.454C44.2821 28.1699 43.7857 28.202 43.5024 28.5273C43.0893 28.9992 42.6953 29.5291 42.3326 30.1011C41.6752 31.135 41.5369 32.427 41.9699 33.4655C42.2739 34.2197 42.8571 34.82 43.6105 35.1932C43.5579 35.4533 43.5158 35.7156 43.4838 35.9799C42.8032 35.3887 41.9754 35.0117 41.1821 34.9095C40.976 34.8874 40.7667 34.9401 40.6026 35.0684C40.4384 35.1959 40.3315 35.3845 40.307 35.5907C40.2192 36.307 40.191 36.9499 40.2177 37.541C40.2505 38.7772 40.9229 39.9272 41.85 40.532C42.3929 40.9062 43.0351 41.0978 43.7063 41.0978C43.8628 41.0978 44.0218 41.0789 44.1807 41.0579C44.2797 41.2995 44.3788 41.5405 44.4957 41.7739C43.7922 41.683 42.9123 41.7052 42.0508 42.1325C41.6534 42.3296 41.5024 42.8133 41.7056 43.1978C41.9798 43.7193 42.3066 44.3218 42.6952 44.8479C43.3576 45.8148 44.447 46.4798 45.7336 46.4798C46.512 46.4798 47.2603 46.1815 47.8777 45.6461C47.9735 45.7145 48.0635 45.7817 48.0794 45.8147V51.2882H47.2975C46.8653 51.2882 46.5156 51.638 46.5156 52.0702C46.5156 52.5024 46.8653 52.8521 47.2975 52.8521H59.8084C60.2406 52.8521 60.5904 52.5024 60.5904 52.0702C60.5904 51.638 60.2406 51.2882 59.8084 51.2882H59.0265V45.8987C59.0359 45.8502 59.0563 45.8047 59.0563 45.7543C59.1173 45.7153 59.17 45.6675 59.2299 45.6275C60.8568 47.0626 63.1599 46.6219 64.4435 44.8525C64.8103 44.2942 65.1681 43.7628 65.4446 43.1626C65.6218 42.7786 65.4607 42.3227 65.0811 42.1348C64.3675 41.7814 63.5574 41.6776 62.622 41.7924C62.7432 41.5518 62.8627 41.3101 62.9644 41.0599C63.1128 41.0785 63.2611 41.097 63.4074 41.097ZM55.1169 49.7243H51.9891C51.5569 49.7243 51.2072 49.3745 51.2072 48.9423C51.2072 48.5101 51.5569 48.1604 51.9891 48.1604H55.1169C55.5491 48.1604 55.8988 48.5101 55.8988 48.9423C55.8988 49.3745 55.5491 49.7243 55.1169 49.7243Z"
-                          fill="white"></path>
+                      <svg xmlns="http://www.w3.org/2000/svg" width="104" height="81" viewBox="0 0 104 81" fill="none">
+                        <path d="M89.0195 24.7886L89.9354 26.6204C92.908 32.5655 97.7287 37.3862 103.674 40.3587H89.0195V24.7886Z" fill="white"></path>
+                        <path d="M14.8281 24.7886L13.9122 26.6204C10.9397 32.5655 6.11901 37.3862 0.173851 40.3587H14.8281V24.7886Z" fill="white"></path>
+                        <circle cx="40.1642" cy="40.1642" r="36.1642" transform="matrix(1 0 0 -1 11.7588 80.3286)" fill="white" stroke="white" stroke-width="8"></circle>
+                        <circle cx="53.1844" cy="40.452" r="30.9969" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-dasharray="3 3"></circle>
                       </svg>
                     </div>
                     <div class="services-content-inner">
@@ -723,25 +837,16 @@
               <div class="col-lg-6 fade-anim">
                 <div class="vs-services-box-style1">
                   <figure class="services-thumb">
-                    <img src="assets/img/jts/kenya-warriors-maasai-tribe-mount-kilimanjaro-1204668889.jpg"
-                      alt="Our Kenyan driver-guides" class="w-100">
+                    <!-- Replaced kenya-warriors-maasai-tribe-mount-kilimanjaro-1204668889.jpg (Getty watermark) with guides.jpg -->
+                    <img src="assets/img/jts/guides.jpg" alt="Our Kenyan driver-guides" class="w-100">
                   </figure>
                   <div class="services-content">
                     <div class="services-icon">
-                      <svg xmlns="http://www.w3.org/2000/svg" width="104" height="81" viewbox="0 0 104 81" fill="none">
-                        <path
-                          d="M89.0195 24.7886L89.9354 26.6204C92.908 32.5655 97.7287 37.3862 103.674 40.3587H89.0195V24.7886Z"
-                          fill="white"></path>
-                        <path
-                          d="M14.8281 24.7886L13.9122 26.6204C10.9397 32.5655 6.11901 37.3862 0.173851 40.3587H14.8281V24.7886Z"
-                          fill="white"></path>
-                        <circle cx="40.1642" cy="40.1642" r="36.1642" transform="matrix(1 0 0 -1 11.7588 80.3286)"
-                          fill="white" stroke="white" stroke-width="8"></circle>
-                        <circle cx="53.1844" cy="40.452" r="30.9969" fill="currentColor" stroke="currentColor"
-                          stroke-width="1.5" stroke-dasharray="3 3"></circle>
-                        <path
-                          d="M63.4074 41.097C64.0732 41.097 64.7131 40.9046 65.2774 40.5259C66.2128 39.8936 66.8621 38.7466 66.8873 37.5539C66.9164 36.9476 66.8873 36.3054 66.7988 35.5899C66.7489 35.1805 66.3883 34.8634 65.9237 34.9095C65.1296 35.0117 64.3158 35.3886 63.6374 35.9788C63.6055 35.7147 63.5632 35.4526 63.5107 35.1926C64.2634 34.8198 64.8452 34.2211 65.1461 33.4738C65.5821 32.4277 65.4454 31.1357 64.788 30.1017C64.4222 29.5252 64.0282 28.996 63.6181 28.5272C63.3333 28.2026 62.8416 28.169 62.5155 28.4539C61.8084 29.0717 61.3319 29.9681 61.1372 31.054C60.9612 32.0962 61.0981 32.975 61.4919 33.9272C63.1284 37.8152 61.6255 42.2608 58.221 44.4323C57.98 44.5827 57.7896 44.7906 57.6592 45.0326H54.3349V41.8382L57.087 43.2671C57.356 43.4061 57.6732 43.3761 57.9071 43.2052C58.1468 43.0311 58.2675 42.7372 58.2187 42.4447L57.5658 38.5166L60.4026 35.7226C60.6134 35.5149 60.6889 35.2056 60.5973 34.9246C60.5057 34.6428 60.2628 34.4367 59.9704 34.3924L56.0516 33.8023L54.2655 29.8536C54.012 29.2932 53.0941 29.2932 52.8406 29.8536L51.0545 33.8023L47.1356 34.3925C46.8432 34.4368 46.6003 34.643 46.5087 34.9248C46.4171 35.2058 46.4927 35.515 46.7034 35.7227L49.5402 38.5168L48.8874 42.4448C48.8385 42.7373 48.9591 43.0313 49.1989 43.2054C49.4387 43.3795 49.7548 43.4032 50.019 43.2673L52.7711 41.8383V45.0327H49.4223C49.1327 44.5473 48.6903 44.3272 48.2759 44.0033C46.0797 42.2272 44.967 39.6693 44.967 37.2133C44.967 34.0911 46.4084 33.5954 45.9819 31.0449C45.7872 29.9674 45.3114 29.0717 44.6051 28.454C44.2821 28.1699 43.7857 28.202 43.5024 28.5273C43.0893 28.9992 42.6953 29.5291 42.3326 30.1011C41.6752 31.135 41.5369 32.427 41.9699 33.4655C42.2739 34.2197 42.8571 34.82 43.6105 35.1932C43.5579 35.4533 43.5158 35.7156 43.4838 35.9799C42.8032 35.3887 41.9754 35.0117 41.1821 34.9095C40.976 34.8874 40.7667 34.9401 40.6026 35.0684C40.4384 35.1959 40.3315 35.3845 40.307 35.5907C40.2192 36.307 40.191 36.9499 40.2177 37.541C40.2505 38.7772 40.9229 39.9272 41.85 40.532C42.3929 40.9062 43.0351 41.0978 43.7063 41.0978C43.8628 41.0978 44.0218 41.0789 44.1807 41.0579C44.2797 41.2995 44.3788 41.5405 44.4957 41.7739C43.7922 41.683 42.9123 41.7052 42.0508 42.1325C41.6534 42.3296 41.5024 42.8133 41.7056 43.1978C41.9798 43.7193 42.3066 44.3218 42.6952 44.8479C43.3576 45.8148 44.447 46.4798 45.7336 46.4798C46.512 46.4798 47.2603 46.1815 47.8777 45.6461C47.9735 45.7145 48.0635 45.7817 48.0794 45.8147V51.2882H47.2975C46.8653 51.2882 46.5156 51.638 46.5156 52.0702C46.5156 52.5024 46.8653 52.8521 47.2975 52.8521H59.8084C60.2406 52.8521 60.5904 52.5024 60.5904 52.0702C60.5904 51.638 60.2406 51.2882 59.8084 51.2882H59.0265V45.8987C59.0359 45.8502 59.0563 45.8047 59.0563 45.7543C59.1173 45.7153 59.17 45.6675 59.2299 45.6275C60.8568 47.0626 63.1599 46.6219 64.4435 44.8525C64.8103 44.2942 65.1681 43.7628 65.4446 43.1626C65.6218 42.7786 65.4607 42.3227 65.0811 42.1348C64.3675 41.7814 63.5574 41.6776 62.622 41.7924C62.7432 41.5518 62.8627 41.3101 62.9644 41.0599C63.1128 41.0785 63.2611 41.097 63.4074 41.097ZM55.1169 49.7243H51.9891C51.5569 49.7243 51.2072 49.3745 51.2072 48.9423C51.2072 48.5101 51.5569 48.1604 51.9891 48.1604H55.1169C55.5491 48.1604 55.8988 48.5101 55.8988 48.9423C55.8988 49.3745 55.5491 49.7243 55.1169 49.7243Z"
-                          fill="white"></path>
+                      <svg xmlns="http://www.w3.org/2000/svg" width="104" height="81" viewBox="0 0 104 81" fill="none">
+                        <path d="M89.0195 24.7886L89.9354 26.6204C92.908 32.5655 97.7287 37.3862 103.674 40.3587H89.0195V24.7886Z" fill="white"></path>
+                        <path d="M14.8281 24.7886L13.9122 26.6204C10.9397 32.5655 6.11901 37.3862 0.173851 40.3587H14.8281V24.7886Z" fill="white"></path>
+                        <circle cx="40.1642" cy="40.1642" r="36.1642" transform="matrix(1 0 0 -1 11.7588 80.3286)" fill="white" stroke="white" stroke-width="8"></circle>
+                        <circle cx="53.1844" cy="40.452" r="30.9969" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-dasharray="3 3"></circle>
                       </svg>
                     </div>
                     <div class="services-content-inner">
@@ -764,7 +869,6 @@
                     </h4>
                   </div>
                   <div class="services-content d-flex align-items-center gap-3">
-                    <!-- <img src="assets/img/services/vs-services-box-style1-v2-avatars.png" alt="avatars"> -->
                     <div class="services-info">
                       <span class="fs-16 text-white-color text-uppercase">Traveller Rating</span>
                       <div class="ratings">
@@ -778,7 +882,7 @@
                       </div>
                     </div>
                   </div>
-                  <img src="assets/img/icons/acacia-tree.png" alt="acacia tree" class="eiffel-tower">
+                  <img src="assets/img/icons/acacia-tree.png" alt="" class="eiffel-tower">
                 </div>
               </div>
             </div>
@@ -788,10 +892,12 @@
     </div>
     <!--================= Services Area end =================-->
 
-    <!--================= Awards Area start =================-->
+    <!--=================
+        G (cont.) Awards / Trust Section — verified trust pillars + advantages from data.js
+    =================-->
     <section class="awards-style1 space" data-bg-src="assets/img/awards/awards-style1-bg.png">
-      <img class="awards-icon-1" src="assets/img/icons/award-icon-1.png" alt="icon">
-      <img class="awards-icon-2 move-item" src="assets/img/icons/award-icon-2.png" alt="icon">
+      <img class="awards-icon-1" src="assets/img/icons/award-icon-1.png" alt="">
+      <img class="awards-icon-2 move-item" src="assets/img/icons/award-icon-2.png" alt="">
       <div class="container">
         <div class="row justify-content-between align-items-center">
           <div class="col-md-6 col-lg-6 col-xxl-5">
@@ -813,51 +919,37 @@
               </div>
               <div class="right bg-second-theme-color">
                 <div class="rating d-flex align-items-baseline gap-2">
-                  <h4 class="fs-32 fw-semibold ff-rubik text-white-color">
-                    24/7
-                  </h4>
+                  <h4 class="fs-32 fw-semibold ff-rubik text-white-color">24/7</h4>
                 </div>
                 <span class="review fs-xxs d-block">Safari support on WhatsApp</span>
               </div>
             </div>
           </div>
         </div>
+        <!-- Three verified trust pillars -->
         <div class="row g-2 g-lg-4 award-box-style1__row">
           <div class="line-Shape"></div>
           <div class="col-md-6 col-lg-4 fade-anim" data-delay="0.30" data-direction="right">
             <div class="award-box-style1">
               <div class="award-box-style1-wrapper">
                 <figure class="award-box-icon">
-                  <svg xmlns="http://www.w3.org/2000/svg" width="132" height="103" viewbox="0 0 132 103" fill="none">
-                    <path
-                      d="M113.179 31.5771L114.345 33.9106C118.132 41.484 124.273 47.6249 131.846 51.4116H113.179V31.5771Z"
-                      fill="white"></path>
-                    <path
-                      d="M18.668 31.5771L17.5012 33.9106C13.7145 41.484 7.57363 47.6249 0.000244141 51.4116H18.668V31.5771Z"
-                      fill="white"></path>
-                    <circle cx="51.1642" cy="51.1642" r="47.1642" transform="matrix(1 0 0 -1 14.7588 102.328)"
-                      fill="white" stroke="white" stroke-width="8"></circle>
-                    <circle cx="67.5308" cy="51.5308" r="39.2808" fill="currentColor" stroke="currentColor"
-                      stroke-width="1.5" stroke-dasharray="3 3"></circle>
-                    <path
-                      d="M80.5531 52.3525C81.4013 52.3525 82.2165 52.1074 82.9353 51.6249C84.1269 50.8194 84.954 49.3584 84.9862 47.8389C85.0231 47.0666 84.9862 46.2485 84.8733 45.337C84.8099 44.8155 84.3504 44.4116 83.7586 44.4703C82.747 44.6005 81.7104 45.0807 80.8462 45.8325C80.8054 45.496 80.7517 45.1621 80.6848 44.831C81.6436 44.3561 82.3848 43.5933 82.768 42.6415C83.3234 41.3088 83.1493 39.6629 82.3118 38.3458C81.8458 37.6114 81.3439 36.9373 80.8216 36.34C80.4587 35.9266 79.8323 35.8838 79.417 36.2467C78.5162 37.0336 77.9092 38.1756 77.6612 39.5588C77.4369 40.8865 77.6114 42.006 78.113 43.219C80.1978 48.1718 78.2832 53.8349 73.9463 56.6012C73.6393 56.7928 73.3967 57.0576 73.2307 57.3658H68.996V53.2966L72.5017 55.1169C72.8445 55.294 73.2485 55.2557 73.5464 55.038C73.8518 54.8163 74.0056 54.4418 73.9433 54.0692L73.1117 49.0654L76.7254 45.5061C76.9939 45.2415 77.0902 44.8475 76.9734 44.4895C76.8567 44.1306 76.5474 43.868 76.1748 43.8115L71.1827 43.0598L68.9074 38.0298C68.5845 37.3158 67.4152 37.3158 67.0923 38.0298L64.817 43.0598L59.8249 43.8117C59.4524 43.8682 59.143 44.1308 59.0263 44.4897C58.9096 44.8477 59.0059 45.2417 59.2744 45.5063L62.8881 49.0656L62.0564 54.0694C61.9941 54.4419 62.1478 54.8165 62.4533 55.0382C62.7588 55.26 63.1615 55.2902 63.498 55.1171L67.0038 53.2968V57.366H62.7378C62.369 56.7477 61.8054 56.4673 61.2775 56.0547C58.4798 53.7922 57.0624 50.5337 57.0624 47.4051C57.0624 43.4278 58.8985 42.7963 58.3552 39.5473C58.1071 38.1748 57.5011 37.0337 56.6013 36.2468C56.1899 35.8849 55.5576 35.9258 55.1967 36.3402C54.6704 36.9413 54.1685 37.6164 53.7065 38.3449C52.869 39.662 52.6929 41.3079 53.2444 42.6308C53.6317 43.5915 54.3747 44.3563 55.3344 44.8317C55.2674 45.163 55.2138 45.4971 55.173 45.8339C54.3059 45.0807 53.2514 44.6004 52.2409 44.4704C51.9783 44.4421 51.7117 44.5093 51.5026 44.6727C51.2935 44.8351 51.1573 45.0754 51.1262 45.3381C51.0143 46.2505 50.9783 47.0695 51.0123 47.8225C51.0542 49.3973 51.9107 50.8622 53.0916 51.6327C53.7833 52.1094 54.6013 52.3535 55.4564 52.3535C55.6558 52.3535 55.8583 52.3294 56.0608 52.3027C56.1869 52.6104 56.3131 52.9174 56.4619 53.2147C55.5658 53.0989 54.4449 53.1272 53.3474 53.6715C52.8413 53.9226 52.6488 54.5387 52.9078 55.0285C53.257 55.6929 53.6733 56.4605 54.1684 57.1306C55.0122 58.3623 56.3999 59.2094 58.0389 59.2094C59.0305 59.2094 59.9837 58.8294 60.7703 58.1474C60.8923 58.2345 61.0069 58.3201 61.0272 58.3622V65.3348H60.0311C59.4805 65.3348 59.035 65.7803 59.035 66.3309C59.035 66.8815 59.4805 67.327 60.0311 67.327H75.9685C76.5191 67.327 76.9646 66.8815 76.9646 66.3309C76.9646 65.7803 76.5191 65.3348 75.9685 65.3348H74.9724V58.4692C74.9844 58.4074 75.0103 58.3495 75.0103 58.2852C75.088 58.2356 75.1552 58.1747 75.2315 58.1237C77.3039 59.9518 80.2379 59.3905 81.8731 57.1365C82.3402 56.4252 82.7961 55.7483 83.1483 54.9838C83.374 54.4945 83.1688 53.9138 82.6853 53.6745C81.7762 53.2242 80.7443 53.092 79.5527 53.2383C79.7071 52.9318 79.8592 52.6239 79.9889 52.3051C80.1778 52.3288 80.3668 52.3525 80.5531 52.3525ZM69.9921 63.3425H66.0077C65.4571 63.3425 65.0116 62.897 65.0116 62.3464C65.0116 61.7958 65.4571 61.3503 66.0077 61.3503H69.9921C70.5426 61.3503 70.9881 61.7958 70.9881 62.3464C70.9881 62.897 70.5426 63.3425 69.9921 63.3425Z"
-                      fill="white"></path>
+                  <svg xmlns="http://www.w3.org/2000/svg" width="132" height="103" viewBox="0 0 132 103" fill="none">
+                    <path d="M113.179 31.5771L114.345 33.9106C118.132 41.484 124.273 47.6249 131.846 51.4116H113.179V31.5771Z" fill="white"></path>
+                    <path d="M18.668 31.5771L17.5012 33.9106C13.7145 41.484 7.57363 47.6249 0.000244141 51.4116H18.668V31.5771Z" fill="white"></path>
+                    <circle cx="51.1642" cy="51.1642" r="47.1642" transform="matrix(1 0 0 -1 14.7588 102.328)" fill="white" stroke="white" stroke-width="8"></circle>
+                    <circle cx="67.5308" cy="51.5308" r="39.2808" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-dasharray="3 3"></circle>
                   </svg>
                 </figure>
                 <div class="award-box-header d-flex align-items-end justify-content-between gap-xl-4 text-center">
-                  <img src="assets/img/awards/award-box-left-wings.png" alt="award-box-left-wings">
-                  <h6 class="text-capitalize ff-rubik fw-semibold">
-                    Licensed Tour Operator
-                  </h6>
-                  <img src="assets/img/awards/award-box-right-wings.png" alt="award-box-right-wings">
+                  <img src="assets/img/awards/award-box-left-wings.png" alt="">
+                  <h6 class="text-capitalize ff-rubik fw-semibold">Licensed Tour Operator</h6>
+                  <img src="assets/img/awards/award-box-right-wings.png" alt="">
                 </div>
                 <div class="award-box-body text-center">
                   <span class="text-third-theme-color bg-white-color">registered</span>
                 </div>
                 <div class="award-box-footer text-capitalize text-center">
-                  <p class="line1">
-                    a registered Kenyan tour <strong>operator</strong>
-                  </p>
+                  <p class="line1">a registered Kenyan tour <strong>operator</strong></p>
                 </div>
               </div>
             </div>
@@ -866,39 +958,23 @@
             <div class="award-box-style1">
               <div class="award-box-style1-wrapper">
                 <figure class="award-box-icon text-center">
-                  <svg xmlns="http://www.w3.org/2000/svg" width="132" height="103" viewbox="0 0 132 103" fill="none">
-                    <path
-                      d="M113.179 31.5771L114.345 33.9106C118.132 41.484 124.273 47.6249 131.846 51.4116H113.179V31.5771Z"
-                      fill="white"></path>
-                    <path
-                      d="M18.668 31.5771L17.5012 33.9106C13.7145 41.484 7.57363 47.6249 0.000244141 51.4116H18.668V31.5771Z"
-                      fill="white"></path>
-                    <circle cx="51.1642" cy="51.1642" r="47.1642" transform="matrix(1 0 0 -1 14.7588 102.328)"
-                      fill="white" stroke="white" stroke-width="8"></circle>
-                    <circle cx="67.5308" cy="51.5308" r="39.2808" fill="currentColor" stroke="currentColor"
-                      stroke-width="1.5" stroke-dasharray="3 3"></circle>
-                    <path fill-rule="evenodd" clip-rule="evenodd"
-                      d="M70.1325 38.2514C68.1798 37.1867 65.8201 37.1867 63.8675 38.2514L53.4108 43.9532C51.3083 45.0997 50 47.3032 50 49.6981V60.4675C50 62.8623 51.3083 65.0659 53.4108 66.2123L63.8675 71.9141C65.8201 72.9787 68.1798 72.9787 70.1325 71.9141L80.5892 66.2123C82.6918 65.0659 84 62.8623 84 60.4675V49.6981C84 47.3032 82.6918 45.0997 80.5892 43.9532L70.1325 38.2514ZM67.0005 48.5395C66.3808 48.5395 65.9664 49.2828 65.1376 50.7696L64.9232 51.1544C64.6878 51.5769 64.5701 51.788 64.3864 51.9274C64.2028 52.0667 63.9742 52.1187 63.5168 52.222L63.1004 52.3163C61.4909 52.6805 60.6862 52.8624 60.4947 53.4781C60.3033 54.0939 60.8519 54.7353 61.9491 56.0185L62.233 56.3504C62.5448 56.7149 62.7006 56.8972 62.7709 57.1228C62.8409 57.3483 62.8173 57.5915 62.7702 58.0781L62.7272 58.5208C62.5614 60.2328 62.4785 61.0887 62.9796 61.4693C63.481 61.8497 64.2344 61.5029 65.7413 60.809L66.1311 60.6295C66.5594 60.4324 66.7734 60.3338 67.0005 60.3338C67.2275 60.3338 67.4415 60.4324 67.8699 60.6295L68.2596 60.809C69.7665 61.5029 70.5199 61.8497 71.0213 61.4693C71.5226 61.0887 71.4395 60.2328 71.2737 58.5208L71.2307 58.0781C71.1836 57.5915 71.1601 57.3483 71.2301 57.1228C71.3003 56.8972 71.4562 56.7149 71.7679 56.3504L72.0519 56.0185C73.149 54.7353 73.6978 54.0939 73.5063 53.4781C73.3148 52.8624 72.5099 52.6805 70.9005 52.3163L70.4841 52.222C70.0268 52.1187 69.7982 52.0667 69.6145 51.9274C69.4309 51.788 69.3131 51.5769 69.0778 51.1544L68.8633 50.7696C68.0345 49.2828 67.6201 48.5395 67.0005 48.5395Z"
-                      fill="white"></path>
-                    <path
-                      d="M64.8191 30H69.1814C73.294 30 75.3504 30 76.6281 31.2777C77.9058 32.5553 77.9058 34.6117 77.9058 38.7244V38.7636L71.6986 35.379C68.7696 33.7819 65.2301 33.7819 62.3011 35.379L56.0947 38.7631V38.7244C56.0947 34.6117 56.0947 32.5553 57.3724 31.2777C58.65 30 60.7064 30 64.8191 30Z"
-                      fill="white"></path>
+                  <svg xmlns="http://www.w3.org/2000/svg" width="132" height="103" viewBox="0 0 132 103" fill="none">
+                    <path d="M113.179 31.5771L114.345 33.9106C118.132 41.484 124.273 47.6249 131.846 51.4116H113.179V31.5771Z" fill="white"></path>
+                    <path d="M18.668 31.5771L17.5012 33.9106C13.7145 41.484 7.57363 47.6249 0.000244141 51.4116H18.668V31.5771Z" fill="white"></path>
+                    <circle cx="51.1642" cy="51.1642" r="47.1642" transform="matrix(1 0 0 -1 14.7588 102.328)" fill="white" stroke="white" stroke-width="8"></circle>
+                    <circle cx="67.5308" cy="51.5308" r="39.2808" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-dasharray="3 3"></circle>
                   </svg>
                 </figure>
                 <div class="award-box-header d-flex align-items-end justify-content-between gap-xl-4 text-center">
-                  <img src="assets/img/awards/award-box-left-wings.png" alt="award-box-left-wings">
-                  <h6 class="text-capitalize ff-rubik fw-semibold">
-                    Kenyan Driver-Guides
-                  </h6>
-                  <img src="assets/img/awards/award-box-right-wings.png" alt="award-box-right-wings">
+                  <img src="assets/img/awards/award-box-left-wings.png" alt="">
+                  <h6 class="text-capitalize ff-rubik fw-semibold">Kenyan Driver-Guides</h6>
+                  <img src="assets/img/awards/award-box-right-wings.png" alt="">
                 </div>
                 <div class="award-box-body text-center">
                   <span class="text-third-theme-color bg-white-color">local team</span>
                 </div>
                 <div class="award-box-footer text-capitalize text-center">
-                  <p class="line1">
-                    guides who grew up <strong>here</strong>
-                  </p>
+                  <p class="line1">guides who grew up <strong>here</strong></p>
                 </div>
               </div>
             </div>
@@ -907,49 +983,44 @@
             <div class="award-box-style1">
               <div class="award-box-style1-wrapper">
                 <figure class="award-box-icon text-center">
-                  <svg xmlns="http://www.w3.org/2000/svg" width="132" height="103" viewbox="0 0 132 103" fill="none">
-                    <path
-                      d="M113.179 31.5771L114.345 33.9106C118.132 41.484 124.273 47.6249 131.846 51.4116H113.179V31.5771Z"
-                      fill="white"></path>
-                    <path
-                      d="M18.668 31.5771L17.5012 33.9106C13.7145 41.484 7.57363 47.6249 0.000244141 51.4116H18.668V31.5771Z"
-                      fill="white"></path>
-                    <circle cx="51.1642" cy="51.1642" r="47.1642" transform="matrix(1 0 0 -1 14.7588 102.328)"
-                      fill="white" stroke="white" stroke-width="8"></circle>
-                    <circle cx="67.5308" cy="51.5308" r="39.2808" fill="currentColor" stroke="currentColor"
-                      stroke-width="1.5" stroke-dasharray="3 3"></circle>
-                    <path
-                      d="M51.6644 46.8563L60.6171 62.9798C60.8081 66.9046 64.0328 70.0656 68 70.0656C71.9672 70.0656 75.2131 66.9046 75.3828 62.9798L84.3356 46.8563C85.4812 44.7985 85.1206 42.189 83.4446 40.5342L77.2286 34.3182C77.0376 34.1273 76.6982 34 76.486 34H59.514C59.3018 34 58.9624 34.1273 58.7714 34.3182L52.5554 40.5342C50.8794 42.2102 50.5188 44.7985 51.6644 46.8563ZM68.0212 67.9441C65.0935 67.9441 62.7174 65.568 62.7174 62.6404C62.7174 59.7127 65.0935 57.3366 68.0212 57.3366C70.9489 57.3366 73.325 59.7127 73.325 62.6404C73.325 65.568 70.9489 67.9441 68.0212 67.9441ZM63.6509 42.486L62.8023 40.3645H73.2401L72.3915 42.486H63.6509ZM71.5429 44.6075L68.0212 53.4118L64.4995 44.6075H71.5429ZM78.3742 41.8708C78.6288 41.3404 79.2652 41.1071 79.7956 41.3616C80.326 41.6162 80.5593 42.2527 80.3047 42.783L74.2372 55.6606C73.9827 56.191 73.3462 56.4243 72.8158 56.1698C72.2854 55.9152 72.0521 55.2787 72.3067 54.7484L78.3742 41.8708ZM74.9373 36.1215L74.0887 38.243H61.9537L61.1051 36.1215H74.9373ZM56.2468 41.3616C56.7772 41.1071 57.4137 41.3404 57.6683 41.8708L63.7358 54.7484C63.9903 55.2787 63.757 55.9152 63.2266 56.1698C62.6962 56.4243 62.0598 56.191 61.8052 55.6606L55.7377 42.783C55.4831 42.2527 55.7165 41.6162 56.2468 41.3616Z"
-                      fill="white"></path>
-                    <path
-                      d="M68.0217 59.458C67.4277 59.458 66.9609 59.9247 66.9609 60.5188C66.9609 61.1128 67.4277 61.5795 68.0217 61.5795C68.6157 61.5795 69.0824 62.0462 69.0824 62.6403C69.0824 63.2343 69.5492 63.701 70.1432 63.701C70.7372 63.701 71.204 63.2343 71.204 62.6403C71.204 60.8794 69.7825 59.458 68.0217 59.458Z"
-                      fill="white"></path>
+                  <svg xmlns="http://www.w3.org/2000/svg" width="132" height="103" viewBox="0 0 132 103" fill="none">
+                    <path d="M113.179 31.5771L114.345 33.9106C118.132 41.484 124.273 47.6249 131.846 51.4116H113.179V31.5771Z" fill="white"></path>
+                    <path d="M18.668 31.5771L17.5012 33.9106C13.7145 41.484 7.57363 47.6249 0.000244141 51.4116H18.668V31.5771Z" fill="white"></path>
+                    <circle cx="51.1642" cy="51.1642" r="47.1642" transform="matrix(1 0 0 -1 14.7588 102.328)" fill="white" stroke="white" stroke-width="8"></circle>
+                    <circle cx="67.5308" cy="51.5308" r="39.2808" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-dasharray="3 3"></circle>
                   </svg>
                 </figure>
                 <div class="award-box-header d-flex align-items-end justify-content-between gap-xl-4 text-center">
-                  <img src="assets/img/awards/award-box-left-wings.png" alt="award-box-left-wings">
-                  <h6 class="text-capitalize ff-rubik fw-semibold">
-                    Clear Pricing in KSh
-                  </h6>
-                  <img src="assets/img/awards/award-box-right-wings.png" alt="award-box-right-wings">
+                  <img src="assets/img/awards/award-box-left-wings.png" alt="">
+                  <h6 class="text-capitalize ff-rubik fw-semibold">Clear Pricing in KSh</h6>
+                  <img src="assets/img/awards/award-box-right-wings.png" alt="">
                 </div>
                 <div class="award-box-body text-center">
                   <span class="text-third-theme-color bg-white-color">no surprises</span>
                 </div>
                 <div class="award-box-footer text-capitalize text-center">
-                  <p class="line1">
-                    park fees and transfers <strong>included</strong>
-                  </p>
+                  <p class="line1">park fees and transfers <strong>included</strong></p>
                 </div>
               </div>
             </div>
           </div>
         </div>
+        <!-- Advantages row — render.js / data.js advantages collection -->
+        <div class="row gy-3 mt-4" data-jts="advantages" data-jts-card="advantage-item"
+          data-jts-col="col-md-6 col-lg-4">
+        </div>
       </div>
     </section>
     <!--================= Awards Area end =================-->
 
-    <!--================= Blog Area start =================-->
+    <!--=================
+        H. Testimonials — OMITTED (no verified testimonials in data.js or Firestore)
+        jts-testimonial-card classes ready in jambo.css for future content
+    =================-->
+
+    <!--=================
+        Blog / Journal — render.js / data.js (3 posts)
+    =================-->
     <section class="blog-style1 space-top space-extra-bottom">
       <div class="container">
         <div class="row">
@@ -968,8 +1039,12 @@
       </div>
     </section>
     <!--================= Blog Area end =================-->
+
   </main>
-  <!-- ================= Footer Start ================= -->
+
+  <!--=================
+      K. Footer — verified company info, corrected Tour Packages link
+  =================-->
   <footer class="vs-footer-style1" data-bg-src="./assets/img/footer/footer-style1-bg.jpg">
     <div class="footer-top space-top">
       <div class="container">
@@ -993,9 +1068,7 @@
                         <i class="fa-sharp fa-light fa-phone-rotary"></i>
                       </span>
                       <div class="info">
-                        <h5 class="info-title text-white-color">
-                          Contact Us
-                        </h5>
+                        <h5 class="info-title text-white-color">Contact Us</h5>
                         <p>
                           <a data-jts-href="mailto:site.email" data-jts-text="site.email"></a>
                           <a data-jts-href="tel:site.whatsapp" data-jts-text="site.phone"></a>
@@ -1020,77 +1093,66 @@
         <div class="row gx-4 gy-4 gx-xl-2 justify-content-between">
           <div class="col-md-6 col-lg-4 col-xl-4">
             <div class="footer-widgets">
+              <!-- Logo slot: replace assets/img/logo-light.png to update -->
               <a href="index.html" class="logo">
-                <img src="assets/img/logo-light.png" alt="logo">
+                <img src="assets/img/logo-light.png" alt="Jambo Trail Safaris">
               </a>
               <div class="social-media">
+                <!-- Social URLs are "#" placeholders — real URLs not yet supplied in data.js -->
                 <ul class="custom-ul">
-                  <li>
-                    <a href="https://www.facebook.com/" target="_blank"><i class="fa-brands fa-facebook-f"></i></a>
-                  </li>
-                  <li>
-                    <a href="https://x.com/" target="_blank"><i class="fa-brands fa-x-twitter"></i></a>
-                  </li>
-                  <li>
-                    <a href="https://www.instagram.com/" target="_blank"><i class="fa-brands fa-instagram"></i></a>
-                  </li>
-                  <li>
-                    <a href="https://www.youtube.com/" target="_blank"><i class="fa-brands fa-youtube"></i></a>
-                  </li>
+                  <li><a href="https://www.facebook.com/" target="_blank" rel="noopener"><i class="fa-brands fa-facebook-f"></i></a></li>
+                  <li><a href="https://x.com/" target="_blank" rel="noopener"><i class="fa-brands fa-x-twitter"></i></a></li>
+                  <li><a href="https://www.instagram.com/" target="_blank" rel="noopener"><i class="fa-brands fa-instagram"></i></a></li>
+                  <li><a href="https://www.youtube.com/" target="_blank" rel="noopener"><i class="fa-brands fa-youtube"></i></a></li>
                 </ul>
               </div>
-
               <p class="mt-4 mb-3 text-color-5">
                 Kenyan safaris and coast holidays, planned by people who live here. Join our list for seasonal offers.
               </p>
               <div class="newsletter">
-                <form action="index.html" class="w100">
+                <!-- Newsletter form has no backend — marked data-pending -->
+                <form action="index.html" class="w100" data-pending="newsletter">
                   <input type="email" class="form-control" placeholder="Enter Email Address">
                   <button type="submit" class="text-uppercase text-color-5">
                     <i class="fa-solid fa-angles-right"></i>
                     <span>Subscribe</span>
                   </button>
                 </form>
+                <small class="text-muted d-block mt-1" style="font-size:0.75rem; opacity:.7;">Newsletter integration coming soon.</small>
               </div>
             </div>
           </div>
           <div class="col-lg-5 col-xl-4 order-md-3 order-lg-2">
             <div class="footer-widgets">
-              <h5 class="widgets-title text-white-color text-capitalize">
-                Explore
-              </h5>
+              <h5 class="widgets-title text-white-color text-capitalize">Explore</h5>
               <div class="row gx-xl-2 g-2">
                 <div class="col-md-6">
                   <div class="footer-links">
                     <ul class="custom-ul">
                       <li>
-                        <a href="contact.html">
-                          <i class="fa-solid fa-angles-right"></i>
-                          Tour Packages
+                        <!-- Fixed: was incorrectly linking to contact.html -->
+                        <a href="tours.html">
+                          <i class="fa-solid fa-angles-right"></i> Tour Packages
                         </a>
                       </li>
                       <li>
                         <a href="about.html">
-                          <i class="fa-solid fa-angles-right"></i>
-                          About Us
+                          <i class="fa-solid fa-angles-right"></i> About Us
                         </a>
                       </li>
                       <li>
                         <a href="contact.html">
-                          <i class="fa-solid fa-angles-right"></i>
-                          Contact Us
+                          <i class="fa-solid fa-angles-right"></i> Contact Us
                         </a>
                       </li>
                       <li>
                         <a href="contact.html">
-                          <i class="fa-solid fa-angles-right"></i>
-                          Group &amp; Corporate Trips
+                          <i class="fa-solid fa-angles-right"></i> Group &amp; Corporate Trips
                         </a>
                       </li>
                       <li>
                         <a href="blog.html">
-                          <i class="fa-solid fa-angles-right"></i>
-                          Travel Journal
+                          <i class="fa-solid fa-angles-right"></i> Travel Journal
                         </a>
                       </li>
                     </ul>
@@ -1100,27 +1162,23 @@
                   <div class="footer-links">
                     <ul class="custom-ul">
                       <li>
-                        <a href="activities.html">
-                          <i class="fa-solid fa-angles-right"></i>
-                          Maasai Mara Safaris
+                        <a href="destination-details.html?destination=maasai-mara">
+                          <i class="fa-solid fa-angles-right"></i> Maasai Mara Safaris
                         </a>
                       </li>
                       <li>
-                        <a href="activities.html">
-                          <i class="fa-solid fa-angles-right"></i>
-                          Diani &amp; Coast Holidays
+                        <a href="destination-details.html?destination=diani-beach">
+                          <i class="fa-solid fa-angles-right"></i> Diani &amp; Coast Holidays
                         </a>
                       </li>
                       <li>
-                        <a href="activities.html">
-                          <i class="fa-solid fa-angles-right"></i>
-                          Day Trips from Nairobi
+                        <a href="tours.html">
+                          <i class="fa-solid fa-angles-right"></i> Day Trips from Nairobi
                         </a>
                       </li>
                       <li>
-                        <a href="activities.html">
-                          <i class="fa-solid fa-angles-right"></i>
-                          International Packages
+                        <a href="destination-details.html?package=dubai-low-season-5d">
+                          <i class="fa-solid fa-angles-right"></i> International Packages
                         </a>
                       </li>
                     </ul>
@@ -1131,26 +1189,24 @@
           </div>
           <div class="col-md-6 col-lg-3 col-xl-3 order-md-2 order-lg-3">
             <div class="footer-widgets">
-              <h5 class="widgets-title text-white-color text-capitalize">
-                instagram
-              </h5>
+              <h5 class="widgets-title text-white-color text-capitalize">instagram</h5>
               <div class="instagram">
-                <a href="https://www.instagram.com/" target="_blank">
+                <a href="https://www.instagram.com/" target="_blank" rel="noopener">
                   <img src="assets/img/jts/group-departure.jpg" alt="Departure day" class="w-100">
                 </a>
-                <a href="https://www.instagram.com/" target="_blank">
+                <a href="https://www.instagram.com/" target="_blank" rel="noopener">
                   <img src="assets/img/jts/group-friends.jpg" alt="Travellers on tour" class="w-100">
                 </a>
-                <a href="https://www.instagram.com/" target="_blank">
+                <a href="https://www.instagram.com/" target="_blank" rel="noopener">
                   <img src="assets/img/jts/tour-buses.jpg" alt="Our tour fleet" class="w-100">
                 </a>
-                <a href="https://www.instagram.com/" target="_blank">
+                <a href="https://www.instagram.com/" target="_blank" rel="noopener">
                   <img src="assets/img/jts/quad-bikes.jpg" alt="Quad biking near Naivasha" class="w-100">
                 </a>
-                <a href="https://www.instagram.com/" target="_blank">
+                <a href="https://www.instagram.com/" target="_blank" rel="noopener">
                   <img src="assets/img/jts/horse-riding.jpg" alt="Horse riding at Naivasha" class="w-100">
                 </a>
-                <a href="https://www.instagram.com/" target="_blank">
+                <a href="https://www.instagram.com/" target="_blank" rel="noopener">
                   <img src="assets/img/jts/wildebeest-migration.jpg" alt="The Great Migration" class="w-100">
                 </a>
               </div>
@@ -1164,9 +1220,8 @@
         <div class="row">
           <div class="col-md-6 order-2 order-md-1">
             <p class="footer-copyright text-center text-md-start">
-              � <span class="current-year"></span>
-              <a href="index.html" title="Jambo Trail Safaris" class="text-theme-color">Jambo Trail Safaris</a>, All
-              Rights Reserved.
+              &copy; <span class="current-year"></span>
+              <a href="index.html" title="Jambo Trail Safaris" class="text-theme-color">Jambo Trail Safaris</a>, All Rights Reserved.
             </p>
           </div>
           <div class="col-md-6 order-1 order-md-2">
@@ -1182,43 +1237,50 @@
       </div>
     </div>
   </footer>
-  <!-- ================= Footer End ================= -->
+  <!--================= Footer end =================-->
 
-  <!-- ================= Main Section Wrapper End ================= -->
+  <!-- Scroll to top -->
   <a href="#" class="scrollToTop scroll-btn"><i class="far fa-arrow-up"></i></a>
-  <!-- ***************** Code End  Here ***************** -->
-  <!--================= All Js File ================= -->
-  <!-- Jquery -->
+
+  <!--=================
+      Floating WhatsApp button (fixed bottom-right, pulsing animation from jambo.css)
+  =================-->
+  <div class="jts-floating-whatsapp">
+    <a href="https://wa.me/254711163396" class="jts-floating-whatsapp__btn" target="_blank" rel="noopener"
+      aria-label="Chat on WhatsApp">
+      <i class="fa-brands fa-whatsapp"></i>
+    </a>
+  </div>
+
+  <!--=================
+      Mobile CTA bar — fixed bottom, hidden on ≥992px (jambo.css)
+  =================-->
+  <div class="jts-mobile-cta">
+    <a href="https://wa.me/254711163396" class="jts-mobile-cta__btn jts-mobile-cta__btn--whatsapp"
+      target="_blank" rel="noopener">
+      <i class="fa-brands fa-whatsapp"></i> WhatsApp
+    </a>
+    <a href="contact.html" class="jts-mobile-cta__btn jts-mobile-cta__btn--enquire">
+      <i class="fa-regular fa-paper-plane"></i> Enquire
+    </a>
+  </div>
+
+  <!--================= All JS Files =================-->
   <script src="assets/js/vendor/jquery-3.6.0.min.js"></script>
-  <!-- Jquery UI -->
   <script src="assets/js/jquery-ui.min.js"></script>
-  <!-- Jquery UI -->
   <script src="assets/js/moment.min.js"></script>
-  <!-- Jquery UI -->
   <script src="assets/js/daterangepicker.min.js"></script>
-  <!-- Swiper Slider -->
   <script src="assets/js/swiper-bundle.min.js"></script>
-  <!-- Bootstrap -->
   <script src="assets/js/bootstrap.min.js"></script>
-  <!-- WOW.js Animation -->
   <script src="assets/js/wow.min.js"></script>
-  <!-- Magnific Popup -->
   <script src="assets/js/jquery.magnific-popup.min.js"></script>
-  <!-- Image Loaded Jquery -->
   <script src="assets/js/imagesloaded.pkgd.min.js"></script>
-  <!-- Gsap -->
   <script src="assets/js/gsap.min.js"></script>
-  <!-- ScrollTrigger -->
   <script src="assets/js/ScrollTrigger.min.js"></script>
-  <!-- ScrollToPlugin -->
   <script src="assets/js/ScrollToPlugin.min.js"></script>
-  <!-- SplitText -->
   <script src="assets/js/SplitText.min.js"></script>
 
-  <!-- Main Js File -->
-  <!-- Site content. data.js holds every record, render.js turns them
-         into markup. Both must stay above main.js, which initialises the
-         sliders against what render.js has already put on the page. -->
+  <!-- Site content — data.js must load before render.js, both before main.js -->
   <script src="assets/js/data.js"></script>
   <script src="assets/js/content-cache.js"></script>
   <script src="assets/js/render.js"></script>
