@@ -75,6 +75,50 @@
   --yellow-color: #f0b53c;
   --vs-border-color: #e4d9c8;
 
+  /* ---- Semantic alias variables for component rules ----
+     All component styles below reference these instead of raw hex values,
+     so a future palette swap only touches this block.                      */
+
+  /* Primary CTA hover / active nav / logo accent */
+  --color-primary:   var(--theme-color);          /* #f7921e */
+
+  /* Standard filled button background — amber-brown, passes WCAG AA */
+  --color-button:    var(--ribbon-color);         /* #b05c14 */
+
+  /* All heading and dark text */
+  --color-dark:      var(--title-color);          /* #2a1c0c */
+
+  /* Footer CTA bands, service icons, table header tint */
+  --color-forest:    var(--third-theme-color);    /* #2e3f20 */
+
+  /* Header top bar, sidebar, dark section backgrounds */
+  --color-espresso:  var(--second-theme-color);   /* #3a2712 */
+
+  /* Body paragraphs, metadata */
+  --color-mid:       var(--body-color);           /* #5a4b3c */
+
+  /* Alternating section backgrounds, cream paper tint */
+  --color-cream:     var(--bg-color-11);          /* #fbefdf */
+
+  /* Card and form field surface — slightly warmer than pure white */
+  --color-surface:   var(--bg-color-8);           /* #fdf8f0 */
+
+  /* Borders and dividers */
+  --color-border:    var(--vs-border-color);      /* #e4d9c8 */
+
+  /* Star ratings, decorative gold accents */
+  --color-gold:      var(--yellow-color);         /* #f0b53c */
+
+  /* System semantic */
+  --color-error:     var(--error-color);          /* #dc3545 */
+  --color-success:   var(--success-color);        /* #28a745 */
+
+  /* ---- Spacing / shape tokens ---- */
+  --radius-sm:   8px;
+  --radius-md:  14px;
+  --radius-lg:  15px;
+  --radius-xl:  20px;
+
   /* ---- Typography tokens ---- */
   --font-heading:        "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
   --font-body:           "Inter", system-ui, -apple-system, sans-serif;
@@ -111,8 +155,464 @@
    reserves the ribbon tone for filled shapes that carry type (4.8:1). Any
    button that already carries a bg-* utility keeps the colour it was given. */
 .vs-btn:not([class*=bg-]) {
-  background-color: var(--ribbon-color);
+  background-color: var(--color-button);
 }
+
+/* ==========================================================================
+   Phase 1 — Branding & Visual Identity
+   All component colour, hover, shadow and shape rules live here. No hex
+   values appear below — every colour references a CSS variable declared in
+   the :root block above.
+   ========================================================================== */
+
+/* ------------------------------------------------------------------
+   1. Primary buttons — consistent hover and shape
+   ------------------------------------------------------------------ */
+
+/* Primary filled button — amber-brown fill, white label */
+.vs-btn:not([class*=bg-]):not(.style2):not(.style3):not(.style10) {
+  background-color: var(--color-button);
+  border-radius: var(--radius-md);
+  color: var(--white-color);
+}
+
+.vs-btn:not([class*=bg-]):not(.style2):not(.style3):not(.style10)::before,
+.vs-btn:not([class*=bg-]):not(.style2):not(.style3):not(.style10)::after {
+  background-color: var(--color-dark);
+}
+
+/* Orange accent for style6 and other explicitly orange variants */
+.vs-btn.style6,
+.vs-btn.style7 {
+  background-color: var(--color-primary);
+}
+
+/* style10 uses orange fill, inverts to white on hover — keep existing */
+.vs-btn.style10 {
+  background-color: var(--color-primary);
+  border-radius: var(--radius-sm);
+}
+
+.vs-btn.style8 {
+  background-color: var(--color-primary);
+  border-radius: var(--radius-sm);
+}
+
+/* style9 uses espresso (sidebar CTA look) */
+.vs-btn.style9 {
+  background-color: var(--color-espresso);
+  border-radius: 10px;
+}
+
+/* ------------------------------------------------------------------
+   2. Secondary / outline button variant — .vs-btn--outline
+   ------------------------------------------------------------------ */
+
+.vs-btn--outline {
+  background-color: transparent !important;
+  color: var(--color-button) !important;
+  border: 2px solid var(--color-button) !important;
+  border-radius: var(--radius-md);
+}
+
+.vs-btn--outline::before,
+.vs-btn--outline::after {
+  background-color: var(--color-button) !important;
+}
+
+.vs-btn--outline:hover {
+  color: var(--white-color) !important;
+}
+
+/* White outline variant (for use on dark backgrounds) */
+.vs-btn--outline-white {
+  background-color: transparent !important;
+  color: var(--white-color) !important;
+  border: 2px solid rgba(var(--white-color-rgb), 0.7) !important;
+  border-radius: var(--radius-md);
+}
+
+.vs-btn--outline-white::before,
+.vs-btn--outline-white::after {
+  background-color: var(--white-color) !important;
+}
+
+.vs-btn--outline-white:hover {
+  color: var(--color-dark) !important;
+}
+
+/* ------------------------------------------------------------------
+   3. Navigation header
+   ------------------------------------------------------------------ */
+
+/* Top bar — espresso dark band */
+.header-top-wrap {
+  background-color: var(--color-espresso);
+}
+
+/* Main header bottom area — white on interior pages */
+.header-bottom {
+  background-color: var(--white-color);
+}
+
+/* Nav links — hover and active accent */
+.main-menu a:hover,
+.main-menu ul li.vs-active > a {
+  color: var(--color-primary);
+}
+
+.main-menu ul li a.active,
+.main-menu ul li.current-menu-item > a,
+.main-menu ul li.current-menu-parent > a {
+  color: var(--color-primary);
+}
+
+/* Sub-menu styling */
+.main-menu .sub-menu {
+  background-color: var(--color-surface);
+  border-top: 3px solid var(--color-primary);
+  border-radius: 0 0 var(--radius-sm) var(--radius-sm);
+  box-shadow: 0 8px 24px rgba(var(--second-theme-color-rgb), 0.12);
+}
+
+.main-menu .sub-menu a {
+  color: var(--color-dark);
+}
+
+.main-menu .sub-menu a:hover {
+  color: var(--color-primary);
+  background-color: rgba(var(--theme-color-rgb), 0.06);
+}
+
+/* Mobile menu border accent */
+.vs-menu-wrapper .vs-menu-area {
+  border-right-color: var(--color-primary);
+}
+
+/* Swiper nav arrows — override template's hardcoded muted sage */
+.swiper-arrow2 button {
+  border-color: var(--color-border);
+}
+
+.swiper-arrow2 button::before,
+.swiper-arrow2 button::after {
+  background-color: rgba(var(--second-theme-color-rgb), 0.15);
+}
+
+.swiper-arrow2 button:hover::before,
+.swiper-arrow2 button:hover::after {
+  background-color: var(--color-primary);
+}
+
+.swiper-arrow2 button.active {
+  border-color: var(--color-primary);
+}
+
+.swiper-arrow2 button.active::before,
+.swiper-arrow2 button.active::after {
+  background-color: var(--color-primary);
+}
+
+/* ------------------------------------------------------------------
+   4. Footer
+   ------------------------------------------------------------------ */
+
+/* Footer CTA band and bottom bar — forest green */
+.footer-cta,
+.footer-bottom,
+.bg-third-theme-color {
+  background-color: var(--color-forest);
+}
+
+/* Footer body text — warm cream-grey */
+.vs-footer,
+.footer-widget,
+.footer-widget p,
+.copyright-wrap {
+  color: var(--bg-color-5);
+}
+
+/* Footer links */
+.vs-footer a,
+.footer-widget a {
+  color: var(--bg-color-5);
+}
+
+.vs-footer a:hover,
+.footer-widget a:hover {
+  color: var(--color-primary);
+}
+
+/* Footer social icon hover */
+.social-btn a:hover,
+.footer-social a:hover {
+  background-color: var(--color-primary);
+  border-color: var(--color-primary);
+  color: var(--white-color);
+}
+
+/* Footer widget title */
+.footer-widget .widget_title,
+.vs-footer .widget_title {
+  color: var(--white-color);
+}
+
+/* ------------------------------------------------------------------
+   5. Section backgrounds
+   ------------------------------------------------------------------ */
+
+/* Cream alternating section background */
+.bg-color-11,
+.bg-cream {
+  background-color: var(--color-cream);
+}
+
+/* Soft forest-green tint (12% opacity) */
+.bg-third-theme-12 {
+  background-color: rgba(var(--third-theme-color-rgb), 0.12);
+}
+
+/* Soft primary tint (8% opacity) */
+.bg-primary-tint {
+  background-color: rgba(var(--theme-color-rgb), 0.08);
+}
+
+/* Surface white (warm near-white) */
+.bg-surface {
+  background-color: var(--color-surface);
+}
+
+/* ------------------------------------------------------------------
+   6. Cards — tour packages, destinations, blogs
+   ------------------------------------------------------------------ */
+
+/* Tour package card */
+.tour-package-box {
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  transition: box-shadow 0.3s ease, transform 0.3s ease;
+  background-color: var(--white-color);
+}
+
+.tour-package-box:hover {
+  box-shadow: 0 16px 40px rgba(var(--second-theme-color-rgb), 0.14);
+  transform: translateY(-4px);
+}
+
+.tour-package-box .tour-package-thumb {
+  overflow: hidden;
+}
+
+.tour-package-box .tour-package-thumb img {
+  transition: transform 0.45s ease;
+}
+
+.tour-package-box:hover .tour-package-thumb img {
+  transform: scale(1.07);
+}
+
+/* Destination card */
+.destination-box-2 {
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  transition: box-shadow 0.3s ease, transform 0.3s ease;
+}
+
+.destination-box-2:hover {
+  box-shadow: 0 16px 40px rgba(var(--second-theme-color-rgb), 0.16);
+  transform: translateY(-4px);
+}
+
+.destination-box-2 .destination-thumb img {
+  transition: transform 0.45s ease;
+}
+
+.destination-box-2:hover .destination-thumb img {
+  transform: scale(1.07);
+}
+
+/* Destination card — scrim uses CSS variable so palette changes cascade */
+.activities-box .activities-thumb::after,
+.destination-box-2 .destination-thumb::after {
+  background: linear-gradient(
+    to top,
+    rgba(var(--title-color-rgb), 0.78) 0%,
+    rgba(var(--title-color-rgb), 0.35) 45%,
+    rgba(var(--title-color-rgb), 0)    100%
+  );
+}
+
+/* Blog card */
+.vs-blog-box {
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  transition: box-shadow 0.3s ease, transform 0.3s ease;
+  background-color: var(--white-color);
+}
+
+.vs-blog-box:hover {
+  box-shadow: 0 12px 32px rgba(var(--second-theme-color-rgb), 0.12);
+  transform: translateY(-4px);
+}
+
+.vs-blog-box .blog-thumb img {
+  transition: transform 0.45s ease;
+}
+
+.vs-blog-box:hover .blog-thumb img {
+  transform: scale(1.06);
+}
+
+/* ------------------------------------------------------------------
+   7. Accent elements — badges, tags, pricing, icons
+   ------------------------------------------------------------------ */
+
+/* Badge */
+.badge,
+.tour-badge {
+  background-color: var(--color-primary);
+  color: var(--white-color);
+  border-radius: 6px;
+  font-weight: var(--fw-button);
+  font-size: var(--text-small);
+  padding: 4px 10px;
+}
+
+/* Featured / special badge variant */
+.badge--forest {
+  background-color: var(--color-forest);
+}
+
+.badge--gold {
+  background-color: var(--color-gold);
+  color: var(--color-dark);
+}
+
+/* Tags (blog categories, tour types) */
+.blog-tag,
+.tour-tag,
+.vs-tag {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 20px;
+  background-color: rgba(var(--theme-color-rgb), 0.1);
+  color: var(--color-button);
+  font-size: var(--text-small);
+  font-weight: var(--fw-body-medium);
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.blog-tag:hover,
+.tour-tag:hover,
+.vs-tag:hover {
+  background-color: var(--color-button);
+  color: var(--white-color);
+}
+
+/* Pricing — new price in primary orange, old price struck through */
+.new-price,
+.tour-package-box .pricing-info .new-price,
+.tour-package-box .price-info .price h6 {
+  color: var(--color-primary);
+}
+
+del.old-price,
+.tour-package-box .pricing-info del {
+  color: var(--color-mid);
+  opacity: 0.7;
+}
+
+/* Highlighted text accent */
+.text-accent {
+  color: var(--color-primary);
+}
+
+/* Star ratings */
+.ratings i,
+.star-rating i {
+  color: var(--color-gold);
+}
+
+/* Section subtitle badge pill (the small uppercase label above H2s) */
+.sec-subtitle {
+  color: var(--color-primary);
+}
+
+/* Advantage / highlight icon accent */
+.jts-advantage i,
+.vs-icon-box i,
+.feature-icon i {
+  color: var(--color-button);
+}
+
+/* ------------------------------------------------------------------
+   8. Hero overlay
+   ------------------------------------------------------------------ */
+
+/* Consistent dark gradient overlay on all hero / breadcrumb sections */
+.hero-layout1::before,
+.breadcumb-wrapper::before,
+[data-overlay]::before {
+  background: linear-gradient(
+    160deg,
+    rgba(var(--title-color-rgb), 0.72) 0%,
+    rgba(var(--second-theme-color-rgb), 0.55) 100%
+  );
+}
+
+/* ------------------------------------------------------------------
+   9. Links — consistent colour and hover
+   ------------------------------------------------------------------ */
+
+/* Body content links */
+.blog-content a,
+.page-content a,
+.about-content a,
+.contact-content a {
+  color: var(--color-button);
+  text-decoration: underline;
+  text-decoration-color: rgba(var(--ribbon-color-rgb), 0.35);
+  text-underline-offset: 3px;
+  transition: color 0.2s ease, text-decoration-color 0.2s ease;
+}
+
+.blog-content a:hover,
+.page-content a:hover,
+.about-content a:hover,
+.contact-content a:hover {
+  color: var(--color-primary);
+  text-decoration-color: var(--color-primary);
+}
+
+/* Sidebar and widget links */
+.widget a,
+.footer-widget a {
+  transition: color 0.2s ease;
+}
+
+/* Link-btn (the underline-animated button variant) */
+.link-btn {
+  color: var(--color-button);
+}
+
+.link-btn:hover {
+  color: var(--color-primary);
+}
+
+.link-btn::before {
+  background-color: var(--color-primary);
+}
+
+/* Scroll-to-top button */
+.scroll-btn i {
+  background-color: var(--color-primary);
+}
+
+.scroll-btn::before {
+  border-color: var(--color-primary);
+}
+
+
 
 /* Kenyan Shilling amounts are longer than the template's "$450", so the
    price rows need a little more room before they wrap onto two lines. */
@@ -227,8 +727,8 @@
   }
 }
 
-/* Card captions sat directly on the photo and relied on the stock images all
-   being dark at the bottom. A scrim keeps the text readable on any photo. */
+/* Card captions positioning — the scrim gradient is defined in the branding
+   block above to keep all colour references centralized. */
 .activities-box .activities-thumb,
 .destination-box-2 .destination-thumb {
   position: relative;
@@ -241,9 +741,6 @@
   inset: auto 0 0 0;
   height: 58%;
   pointer-events: none;
-  background: linear-gradient(to top, rgba(20, 20, 20, 0.78) 0%,
-                                      rgba(20, 20, 20, 0.35) 45%,
-                                      rgba(20, 20, 20, 0) 100%);
 }
 
 .activities-box .activities-content,

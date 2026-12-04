@@ -23,10 +23,14 @@
   --admin-sidebar: 248px;
   --admin-radius: 12px;
   --admin-surface: var(--white-color);
-  --admin-page: #f6f2ea;
+  --admin-page: var(--bg-color-11, #fbefdf);   /* aligned with public cream */
   --admin-line: var(--vs-border-color);
   --admin-shadow: 0 1px 2px rgba(var(--second-theme-color-rgb), 0.06),
                   0 8px 24px rgba(var(--second-theme-color-rgb), 0.06);
+
+  /* Error colour companions — allows rgba() references without hardcoding */
+  --bg-color-13-rgb: 216, 8, 8;
+  --color-error-text: #8c1111;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -446,9 +450,9 @@ table.jts-table { width: 100%; border-collapse: collapse; font-size: 14.5px; min
 }
 
 .jts-note--error {
-  background: rgba(216, 8, 8, 0.08);
-  border-color: rgba(216, 8, 8, 0.35);
-  color: #8c1111;
+  background: rgba(var(--bg-color-13-rgb), 0.08);
+  border-color: rgba(var(--bg-color-13-rgb), 0.35);
+  color: var(--color-error-text);
 }
 
 .jts-note--ok {
