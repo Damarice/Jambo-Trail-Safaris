@@ -129,8 +129,6 @@ Version: 1.0.0
   --vs-border-color: #e0e0e0;
   --title-font: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
   --body-font: "Inter", system-ui, -apple-system, sans-serif;
-  --bricolage-font: "Bricolage Grotesque", serif;
-  --poppins-font: "Poppins", serif;
   --icon-font: "Font Awesome 6 Pro";
   --main-container: 1300px;
   --container-gutters: 30px;
@@ -2695,11 +2693,11 @@ html.lenis body {
 }
 
 .ff-bricolage {
-  font-family: var(--bricolage-font);
+  font-family: var(--title-font);
 }
 
 .ff-poppins {
-  font-family: var(--poppins-font);
+  font-family: var(--body-font);
 }
 
 /*------------------- 3.6. Background -------------------*/
@@ -6278,7 +6276,7 @@ a.text-theme:hover,
   border-radius: 10px 10px 0px 0px;
   text-align: center;
   color: var(--theme-color);
-  font-family: var(--bricolage-font);
+  font-family: var(--title-font);
   font-weight: 800;
   line-height: 1;
   text-transform: uppercase;
@@ -7058,7 +7056,7 @@ a.text-theme:hover,
   text-transform: capitalize;
 }
 .blog-single .blog-content .blog-text {
-  font-family: Rubik;
+  font-family: var(--body-font);
   font-size: 16px;
   font-style: normal;
   font-weight: 300;
@@ -9758,7 +9756,7 @@ a.text-theme:hover,
 }
 
 .vs-contact-info {
-  font-family: var(--poppins-font);
+  font-family: var(--body-font);
   font-size: 15px;
   font-weight: 600;
   line-height: 186.667%;
@@ -9842,7 +9840,7 @@ a.text-theme:hover,
 }
 .vs-contact-list .contact-item .info p {
   color: var(--body-color);
-  font-family: var(--poppins-font);
+  font-family: var(--body-font);
   font-size: 16px;
   font-style: normal;
   font-weight: 600;
