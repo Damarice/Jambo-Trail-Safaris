@@ -138,8 +138,8 @@
             <i class="fal fa-bars"></i>
           </button>
           <div class="logo d-none d-lg-block">
-            <!-- Logo slot: replace assets/img/logo-light.png to update -->
-            <a href="index.html"><img src="assets/img/logo-light.png" alt="Jambo Trail Safaris" class="logo"></a>
+            <!-- Logo slot: replace assets/img/logo.png to update -->
+            <a href="index.html"><img src="assets/img/logo.png" alt="Jambo Trail Safaris" class="logo"></a>
           </div>
         </div>
         <div class="col-xl-auto col-lg-auto col-sm-3 d-none d-sm-block">
@@ -198,7 +198,7 @@
             </svg>
             <div class="logo d-none d-sm-block">
               <a href="contact.html" class="vs-btn style10">
-                <span>plan my trip</span>
+                <span>Book / Enquire</span>
               </a>
             </div>
             <div class="logo d-sm-none">
@@ -259,17 +259,17 @@
                         </svg>
                         <ul class="custom-ul">
                           <li>
-                            <a href="https://x.com/" target="_blank" rel="noopener">
+                            <a href="https://x.com/" data-pending="social" title="X / Twitter — link coming soon" target="_blank" rel="noopener">
                               <i class="fa-brands fa-x-twitter"></i>
                             </a>
                           </li>
                           <li>
-                            <a href="https://www.facebook.com/" target="_blank" rel="noopener">
+                            <a href="https://www.facebook.com/" data-pending="social" title="Facebook — link coming soon" target="_blank" rel="noopener">
                               <i class="fab fa-facebook-f"></i>
                             </a>
                           </li>
                           <li>
-                            <a href="https://www.linkedin.com/" target="_blank" rel="noopener">
+                            <a href="https://www.linkedin.com/" data-pending="social" title="LinkedIn — link coming soon" target="_blank" rel="noopener">
                               <i class="fab fa-linkedin-in"></i>
                             </a>
                           </li>
@@ -365,103 +365,153 @@
     <!--================= Header Area end =================-->
 
     <!--=================
-        B. Hero Section — Swiper carousel, dark gradient overlay
-        Images: hero-layout1-bg.jpg, hero-layout2-bg.jpg, hero-layout3-bg.jpg
+        B. Hero Section — Swiper carousel, per-slide content
+        Slide 1: hero-layout1-bg.jpg — Flagship hero
+        Slide 2: wildebeest-migration.jpg — Great Migration / Maasai Mara
+        Slide 3: rhino-scenery-tree-tsavo-west-national-park.jpg — Tsavo West
     =================-->
     <section class="z-index-common hero-layout1 overflow-clip">
-      <!-- Hero Swiper carousel — initialised in main.js as initHeroSwiper() -->
+      <!-- Hero Swiper carousel — initialised inline script at bottom of body -->
       <div class="swiper hero-swiper">
         <div class="swiper-wrapper">
-          <div class="swiper-slide" style="background-image: url('./assets/img/hero/hero-layout1-bg.jpg')"></div>
-          <div class="swiper-slide" style="background-image: url('./assets/img/hero/hero-layout2-bg.jpg')"></div>
-          <div class="swiper-slide" style="background-image: url('./assets/img/hero/hero-layout3-bg.jpg')"></div>
-        </div>
-      </div>
-      <!-- Hero content sits above the Swiper and overlay via jt-hero__content z-index -->
-      <div class="container-fluid p-xl-0 jt-hero__content">
-        <div class="row justify-content-center">
-          <div class="col-xl-10 col-xxl-7">
-            <div class="hero-content text-center">
-              <img class="fade-anim" data-delay="0.70" src="assets/img/icons/hero-sun.png" alt="">
+
+          <!-- Slide 1: Flagship hero -->
+          <div class="swiper-slide jts-hero-slide">
+            <div class="jts-hero-slide__bg" style="background-image:url('./assets/img/hero/hero-layout1-bg.jpg')"></div>
+            <div class="jts-hero-slide__content">
+              <img src="assets/img/icons/hero-sun.png" alt="" class="jts-hero-sun">
               <div class="title-area text-center">
-                <span class="sec-subtitle mb-0 fade-anim" data-delay="0.75" data-direction="bottom">karibu kenya</span>
-                <h1 class="sec-title text-white-color fade-anim" data-delay="0.76" data-direction="top">
+                <span class="sec-subtitle mb-0">karibu kenya</span>
+                <h1 class="sec-title text-white-color">
                   Your Kenyan safari <br class="d-none d-xxl-block">
                   starts here
                 </h1>
-                <p class="text-white-color fade-anim mb-4" data-delay="0.77">Unforgettable Trails, Timeless Memories</p>
-                <div class="d-flex flex-wrap justify-content-center gap-3 fade-anim mb-5" data-delay="0.78">
+                <p class="text-white-color mb-4">Unforgettable Trails, Timeless Memories</p>
+                <div class="d-flex flex-wrap justify-content-center gap-3 mb-5">
                   <a href="tours.html" class="vs-btn style6"><span>Explore Safaris</span></a>
                   <a href="contact.html" class="vs-btn vs-btn--outline-white"><span>Enquire Now</span></a>
                 </div>
               </div>
+            </div>
+          </div>
 
-              <!--=================
-                  C. Safari Discovery / Quick Search
-                  Controls wired to data.js packages via initHeroSearch() in main.js
-              =================-->
-              <div class="search-box fade-anim" data-delay="0.79" data-direction="top">
-                <form id="hero-search-form" action="#packages" class="align-items-center">
-                  <!-- Destination — options match data.js destination names -->
-                  <div class="form-group ps-0">
-                    <label for="select-division" class="form-label d-flex align-items-center">
-                      <i class="fa-sharp fa-light fa-location-dot me-2"></i>
-                      Destination
-                    </label>
-                    <select id="select-division" name="division" class="form-select">
-                      <option value="" selected="">Any Destination</option>
-                      <option value="Maasai Mara">Maasai Mara</option>
-                      <option value="Amboseli">Amboseli</option>
-                      <option value="Diani Beach">Diani Beach</option>
-                      <option value="Samburu">Samburu</option>
-                      <option value="Lake Nakuru">Lake Nakuru</option>
-                      <option value="Tsavo">Tsavo</option>
-                      <option value="Lamu Island">Lamu Island</option>
-                      <option value="Mount Kenya">Mount Kenya</option>
-                      <option value="Watamu">Watamu</option>
-                      <option value="Lake Naivasha">Lake Naivasha</option>
-                      <option value="Dubai">Dubai</option>
-                    </select>
-                  </div>
-                  <!-- Duration — replaces date input; brackets data.js package days (2,3,4,5) -->
-                  <div class="form-group">
-                    <label for="search-duration" class="form-label d-flex align-items-center">
-                      <i class="fa-regular fa-calendar-days me-2"></i>
-                      Duration
-                    </label>
-                    <select id="search-duration" name="duration" class="form-select">
-                      <option value="" selected="">Any Duration</option>
-                      <option value="1-2">1–2 Days</option>
-                      <option value="3">3 Days</option>
-                      <option value="4-5">4–5 Days</option>
-                    </select>
-                  </div>
-                  <!-- Budget — brackets all 6 package prices (16,500–165,000 KSh) -->
-                  <div class="form-group">
-                    <label for="search-budget" class="form-label d-flex align-items-center">
-                      <i class="fa-regular fa-wallet me-2"></i>
-                      Budget
-                    </label>
-                    <select id="search-budget" name="budget" class="form-select">
-                      <option value="" selected="">Any Budget</option>
-                      <option value="0-20000">Under KSh 20,000</option>
-                      <option value="20000-40000">KSh 20,000–40,000</option>
-                      <option value="40000-60000">KSh 40,000–60,000</option>
-                      <option value="60000+">Over KSh 60,000</option>
-                    </select>
-                  </div>
-                  <!-- Submit -->
-                  <div class="form-group pe-0">
-                    <button type="submit" class="vs-btn style4 w-100">
-                      Search
-                    </button>
-                  </div>
-                </form>
+          <!-- Slide 2: Great Migration / Maasai Mara -->
+          <div class="swiper-slide jts-hero-slide">
+            <div class="jts-hero-slide__bg" style="background-image:url('./assets/img/jts/wildebeest-migration.jpg')"></div>
+            <div class="jts-hero-slide__content">
+              <div class="title-area text-center">
+                <span class="sec-subtitle mb-0">maasai mara</span>
+                <h1 class="sec-title text-white-color">
+                  Witness the Great Migration
+                </h1>
+                <p class="text-white-color mb-4">One and a half million wildebeest. The Mara River. July to October.</p>
+                <div class="d-flex flex-wrap justify-content-center gap-3 mb-5">
+                  <a href="destination-details.html?destination=maasai-mara" class="vs-btn style6"><span>Explore the Mara</span></a>
+                  <a href="contact.html" class="vs-btn vs-btn--outline-white"><span>Plan This Trip</span></a>
+                </div>
               </div>
+            </div>
+          </div>
+
+          <!-- Slide 3: Tsavo West -->
+          <div class="swiper-slide jts-hero-slide">
+            <div class="jts-hero-slide__bg" style="background-image:url('./assets/img/jts/rhino-scenery-tree-tsavo-west-national-park.jpg')"></div>
+            <div class="jts-hero-slide__content">
+              <div class="title-area text-center">
+                <span class="sec-subtitle mb-0">tsavo west</span>
+                <h1 class="sec-title text-white-color">
+                  Kenya beyond the well-worn path
+                </h1>
+                <p class="text-white-color mb-4">Rhino, leopard and old-growth trees in one of Kenya's wildest parks.</p>
+                <div class="d-flex flex-wrap justify-content-center gap-3 mb-5">
+                  <a href="tours.html" class="vs-btn style6"><span>See All Safaris</span></a>
+                  <a href="contact.html" class="vs-btn vs-btn--outline-white"><span>Enquire Now</span></a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Hero nav arrows -->
+      <button class="jts-hero-prev" aria-label="Previous slide">
+        <i class="fa-solid fa-chevron-left"></i>
+      </button>
+      <button class="jts-hero-next" aria-label="Next slide">
+        <i class="fa-solid fa-chevron-right"></i>
+      </button>
+
+      <!-- Quick Search sits outside the Swiper so it overlays all slides equally -->
+      <div class="container-fluid p-xl-0 jts-hero-search-wrap">
+        <div class="row justify-content-center">
+          <div class="col-xl-10 col-xxl-7">
+            <!--=================
+                C. Safari Discovery / Quick Search
+                Controls wired to data.js packages via initHeroSearch() in main.js
+            =================-->
+            <div class="search-box">
+              <form id="hero-search-form" action="#packages" class="align-items-center">
+                <!-- Destination — options match data.js destination names -->
+                <div class="form-group ps-0">
+                  <label for="select-division" class="form-label d-flex align-items-center">
+                    <i class="fa-sharp fa-light fa-location-dot me-2"></i>
+                    Destination
+                  </label>
+                  <select id="select-division" name="division" class="form-select">
+                    <option value="" selected="">Any Destination</option>
+                    <option value="Maasai Mara">Maasai Mara</option>
+                    <option value="Amboseli">Amboseli</option>
+                    <option value="Diani Beach">Diani Beach</option>
+                    <option value="Samburu">Samburu</option>
+                    <option value="Lake Nakuru">Lake Nakuru</option>
+                    <option value="Tsavo">Tsavo</option>
+                    <option value="Lamu Island">Lamu Island</option>
+                    <option value="Mount Kenya">Mount Kenya</option>
+                    <option value="Watamu">Watamu</option>
+                    <option value="Lake Naivasha">Lake Naivasha</option>
+                    <option value="Dubai">Dubai</option>
+                  </select>
+                </div>
+                <!-- Duration — replaces date input; brackets data.js package days (2,3,4,5) -->
+                <div class="form-group">
+                  <label for="search-duration" class="form-label d-flex align-items-center">
+                    <i class="fa-regular fa-calendar-days me-2"></i>
+                    Duration
+                  </label>
+                  <select id="search-duration" name="duration" class="form-select">
+                    <option value="" selected="">Any Duration</option>
+                    <option value="1-2">1–2 Days</option>
+                    <option value="3">3 Days</option>
+                    <option value="4-5">4–5 Days</option>
+                  </select>
+                </div>
+                <!-- Budget — brackets all 6 package prices (16,500–165,000 KSh) -->
+                <div class="form-group">
+                  <label for="search-budget" class="form-label d-flex align-items-center">
+                    <i class="fa-regular fa-wallet me-2"></i>
+                    Budget
+                  </label>
+                  <select id="search-budget" name="budget" class="form-select">
+                    <option value="" selected="">Any Budget</option>
+                    <option value="0-20000">Under KSh 20,000</option>
+                    <option value="20000-40000">KSh 20,000–40,000</option>
+                    <option value="40000-60000">KSh 40,000–60,000</option>
+                    <option value="60000+">Over KSh 60,000</option>
+                  </select>
+                </div>
+                <!-- Submit -->
+                <div class="form-group pe-0">
+                  <button type="submit" class="vs-btn style4 w-100">
+                    Search
+                  </button>
+                </div>
+              </form>
             </div>
           </div>
         </div>
       </div>
+
       <!-- Swiper pagination dots -->
       <div class="hero-swiper-pagination swiper-pagination"></div>
     </section>
@@ -559,7 +609,7 @@
         Images from data.js: wildebeest-migration.jpg, flight-wing.jpg,
         sea-cliff.jpg, acacia-park.jpg, group-friends.jpg
     =================-->
-    <section id="activities" class="space" style="background-color: var(--color-cream);">
+    <section id="activities" class="space bg-cream">
       <div class="container">
         <div class="row">
           <div class="col-lg-auto mx-auto">
@@ -595,7 +645,7 @@
       <div class="row destination-gallery">
         <div class="col-lg-6 p-0">
           <div class="destination-gallery-box h-100 jts-gallery-item">
-            <img src="assets/img/jts/group-friends.jpg" alt="Group friends on tour" class="w-100 h-100">
+            <img src="assets/img/jts/group-friends.jpg" alt="Group friends on tour" class="w-100 h-100" loading="lazy">
             <div class="jt-card__overlay"></div>
             <span class="jts-gallery-caption">camp nights</span>
             <div class="icon-box">
@@ -609,7 +659,7 @@
           <div class="row">
             <div class="col-sm-6 p-0">
               <div class="destination-gallery-box h-100 jts-gallery-item">
-                <img src="assets/img/jts/group-departure.jpg" alt="Departure day" class="w-100 h-100">
+                <img src="assets/img/jts/group-departure.jpg" alt="Departure day" class="w-100 h-100" loading="lazy">
                 <div class="jt-card__overlay"></div>
                 <span class="jts-gallery-caption">coast days</span>
                 <div class="icon-box">
@@ -621,11 +671,11 @@
             </div>
             <div class="col-sm-6 p-0">
               <div class="destination-gallery-box h-100 jts-gallery-item">
-                <img src="assets/img/jts/horse-riding.jpg" alt="Horse riding at Naivasha" class="w-100 h-100">
+                <img src="assets/img/jts/horse-riding.jpg" alt="Horse riding at the Kenyan coast" class="w-100 h-100" loading="lazy">
                 <div class="jt-card__overlay"></div>
-                <span class="jts-gallery-caption">on the road</span>
+                <span class="jts-gallery-caption">on the trail</span>
                 <div class="icon-box">
-                  <a href="assets/img/jts/horse-riding.jpg" title="On the road — Jambo Trail Safaris">
+                  <a href="assets/img/jts/horse-riding.jpg" title="On the trail — Jambo Trail Safaris">
                     <i class="fa-solid fa-eye"></i>
                   </a>
                 </div>
@@ -633,11 +683,11 @@
             </div>
             <div class="col-sm-6 p-0">
               <div class="destination-gallery-box h-100 jts-gallery-item">
-                <img src="assets/img/jts/tour-buses.jpg" alt="Our tour fleet" class="w-100 h-100">
+                <img src="assets/img/jts/tour-buses.jpg" alt="Our safari fleet" class="w-100 h-100" loading="lazy">
                 <div class="jt-card__overlay"></div>
-                <span class="jts-gallery-caption">adrenaline</span>
+                <span class="jts-gallery-caption">on safari</span>
                 <div class="icon-box">
-                  <a href="assets/img/jts/tour-buses.jpg" title="Adrenaline — Jambo Trail Safaris">
+                  <a href="assets/img/jts/tour-buses.jpg" title="On safari — Jambo Trail Safaris">
                     <i class="fa-solid fa-eye"></i>
                   </a>
                 </div>
@@ -645,7 +695,7 @@
             </div>
             <div class="col-sm-6 p-0">
               <div class="destination-gallery-box h-100 jts-gallery-item">
-                <img src="assets/img/jts/pool-friends.jpg" alt="Coast days at the pool" class="w-100 h-100">
+                <img src="assets/img/jts/pool-friends.jpg" alt="Coast days at the pool" class="w-100 h-100" loading="lazy">
                 <div class="jt-card__overlay"></div>
                 <span class="jts-gallery-caption">lake days</span>
                 <div class="icon-box">
@@ -671,11 +721,11 @@
           <!-- Left: headline + company intro -->
           <div class="col-lg-6 fade-anim" data-direction="left">
             <div class="title-area text-start">
-              <span class="sec-subtitle" style="color: var(--color-accent);">Start Here</span>
+              <span class="sec-subtitle">Start Here</span>
               <h2 class="sec-title text-white-color">
                 Plan your safari with us
               </h2>
-              <p style="color: rgba(255,255,255,0.8);" data-jts-text="site.intro">
+              <p class="cta-intro" data-jts-text="site.intro">
                 Jambo Trail Safaris Limited is a tours and travel consultancy company offering customized travel
                 solutions across Kenya and East Africa.
               </p>
@@ -689,7 +739,7 @@
           </div>
           <!-- Right: 3-step booking process (from data.js faqs "how-to-book" answer) -->
           <div class="col-lg-6 fade-anim" data-direction="right">
-            <h4 class="text-white-color mb-4" style="font-family: var(--font-heading); font-weight: var(--fw-heading);">
+            <h4 class="text-white-color mb-4 cta-how-title">
               How it works
             </h4>
             <div class="jts-cta-step">
@@ -698,7 +748,7 @@
               </div>
               <div class="jts-cta-step__text">
                 <strong>Tell us your dates</strong><br>
-                <span style="opacity:.8; font-size:var(--text-small);">Drop us a message on WhatsApp or fill in the contact form with your travel dates and group size.</span>
+                <span>Drop us a message on WhatsApp or fill in the contact form with your travel dates and group size.</span>
               </div>
             </div>
             <div class="jts-cta-step">
@@ -707,7 +757,7 @@
               </div>
               <div class="jts-cta-step__text">
                 <strong>Get a written quote</strong><br>
-                <span style="opacity:.8; font-size:var(--text-small);">We send a detailed itinerary with park fees, transport and accommodation all included — no hidden extras.</span>
+                <span>We send a detailed itinerary with park fees, transport and accommodation all included — no hidden extras.</span>
               </div>
             </div>
             <div class="jts-cta-step">
@@ -716,13 +766,13 @@
               </div>
               <div class="jts-cta-step__text">
                 <strong>Pay a deposit</strong><br>
-                <span style="opacity:.8; font-size:var(--text-small);">Hold your dates with a deposit via M-Pesa or bank transfer. Balance due before departure.</span>
+                <span>Hold your dates with a deposit via M-Pesa or bank transfer. Balance due before departure.</span>
               </div>
             </div>
             <!-- Click-to-call -->
-            <p class="mt-3" style="color: rgba(255,255,255,0.6); font-size: var(--text-small);">
+            <p class="mt-3 cta-call-line">
               <i class="fa-solid fa-phone-volume me-1"></i>
-              Or call us: <a href="tel:+254711163396" style="color: var(--theme-color);" data-jts-href="tel:site.whatsapp" data-jts-text="site.phone">+254 711 163 396</a>
+              Or call us: <a href="tel:+254711163396" data-jts-href="tel:site.whatsapp" data-jts-text="site.phone">+254 711 163 396</a>
             </p>
           </div>
         </div>
@@ -750,14 +800,14 @@
                     It's Time to <span>See</span> Kenya Properly
                   </h2>
                 </div>
-                <a class="vs-btn style-4 fade-anim" data-direction="top" href="tours.html">view packages</a>
+                <a class="vs-btn style4 fade-anim" data-direction="top" href="tours.html">view packages</a>
               </div>
             </div>
             <div class="row g-4 pt-120">
               <div class="col-lg-6 fade-anim">
                 <div class="vs-services-box-style1">
                   <figure class="services-thumb">
-                    <img src="assets/img/jts/guides.jpg" alt="Talk to a safari planner" class="w-100">
+                    <img src="assets/img/jts/dining-table.jpg" alt="Safari planning and support" class="w-100" loading="lazy">
                   </figure>
                   <div class="services-content">
                     <div class="services-icon">
@@ -782,7 +832,7 @@
               <div class="col-lg-6 fade-anim">
                 <div class="vs-services-box-style1">
                   <figure class="services-thumb">
-                    <img src="assets/img/jts/tour-buses.jpg" alt="Easy booking with our fleet" class="w-100">
+                    <img src="assets/img/jts/tour-buses.jpg" alt="Easy booking with our fleet" class="w-100" loading="lazy">
                   </figure>
                   <div class="services-content">
                     <div class="services-icon">
@@ -811,8 +861,8 @@
               <div class="col-lg-6 fade-anim">
                 <div class="vs-services-box-style1">
                   <figure class="services-thumb">
-                    <!-- Replaced Serengeti-game-drive-Tanzania-2.jpg (competitor territory) with guides.jpg -->
-                    <img src="assets/img/jts/wildebeest-migration.jpg" alt="Game drives in Kenya" class="w-100">
+                    <!-- Replaced wildebeest-migration.jpg (overused) with camel-caravan.jpg -->
+                    <img src="assets/img/jts/camel-caravan.jpg" alt="Game drives in Northern Kenya" class="w-100" loading="lazy">
                   </figure>
                   <div class="services-content">
                     <div class="services-icon">
@@ -838,7 +888,7 @@
                 <div class="vs-services-box-style1">
                   <figure class="services-thumb">
                     <!-- Replaced kenya-warriors-maasai-tribe-mount-kilimanjaro-1204668889.jpg (Getty watermark) with guides.jpg -->
-                    <img src="assets/img/jts/guides.jpg" alt="Our Kenyan driver-guides" class="w-100">
+                    <img src="assets/img/jts/guides.jpg" alt="Our Kenyan driver-guides" class="w-100" loading="lazy">
                   </figure>
                   <div class="services-content">
                     <div class="services-icon">
@@ -861,27 +911,20 @@
                 </div>
               </div>
               <div class="col-12 fade-anim">
-                <div class="vs-services-box-style1 v2">
+                <div class="vs-services-box-style1 v2 jts-trust-statement">
                   <div class="title-area text-center text-md-start">
-                    <span class="sec-subtitle text-white-color">traveller feedback</span>
+                    <span class="sec-subtitle text-white-color">why jambo trail</span>
                     <h4 class="sec-title text-white-color">
-                      Travellers keep coming back to us
+                      Customized safaris, clear pricing, local expertise
                     </h4>
                   </div>
-                  <div class="services-content d-flex align-items-center gap-3">
-                    <div class="services-info">
-                      <span class="fs-16 text-white-color text-uppercase">Traveller Rating</span>
-                      <div class="ratings">
-                        <ul class="custom-ul d-flex">
-                          <li><i class="fa-solid fa-star"></i></li>
-                          <li><i class="fa-solid fa-star"></i></li>
-                          <li><i class="fa-solid fa-star"></i></li>
-                          <li><i class="fa-solid fa-star"></i></li>
-                          <li><i class="fa-solid fa-star"></i></li>
-                        </ul>
-                      </div>
-                    </div>
-                  </div>
+                  <ul class="jts-trust-pills custom-ul d-flex flex-wrap gap-2 mt-3">
+                    <li><span class="jts-trust-pill"><i class="fa-solid fa-sliders me-1"></i>Customized travel solutions</span></li>
+                    <li><span class="jts-trust-pill"><i class="fa-solid fa-tags me-1"></i>Competitive pricing</span></li>
+                    <li><span class="jts-trust-pill"><i class="fa-solid fa-map me-1"></i>In-depth destination knowledge</span></li>
+                    <li><span class="jts-trust-pill"><i class="fa-solid fa-handshake me-1"></i>Strong industry partnerships</span></li>
+                    <li><span class="jts-trust-pill"><i class="fa-solid fa-shield-check me-1"></i>Professional and reliable service</span></li>
+                  </ul>
                   <img src="assets/img/icons/acacia-tree.png" alt="" class="eiffel-tower">
                 </div>
               </div>
@@ -896,8 +939,8 @@
         G (cont.) Awards / Trust Section — verified trust pillars + advantages from data.js
     =================-->
     <section class="awards-style1 space" data-bg-src="assets/img/awards/awards-style1-bg.png">
-      <img class="awards-icon-1" src="assets/img/icons/award-icon-1.png" alt="">
-      <img class="awards-icon-2 move-item" src="assets/img/icons/award-icon-2.png" alt="">
+      <img class="awards-icon-1" src="assets/img/icons/award-icon-1.png" alt="" loading="lazy">
+      <img class="awards-icon-2 move-item" src="assets/img/icons/award-icon-2.png" alt="" loading="lazy">
       <div class="container">
         <div class="row justify-content-between align-items-center">
           <div class="col-md-6 col-lg-6 col-xxl-5">
@@ -911,7 +954,7 @@
           <div class="col-md-6 col-lg-5 col-xxl-5">
             <div class="google-reviewed mx-auto overflow-hidden">
               <div class="left bg-white-color d-flex align-items-center gap-2">
-                <img src="assets/img/icons/based-in-kenya.png" alt="Nairobi, Kenya">
+                <img src="assets/img/icons/based-in-kenya.png" alt="Nairobi, Kenya" loading="lazy">
                 <div class="info">
                   <strong class="d-block">Nairobi</strong>
                   <span class="d-block fs-xxs text-uppercase">Based in</span>
@@ -1100,10 +1143,10 @@
               <div class="social-media">
                 <!-- Social URLs are "#" placeholders — real URLs not yet supplied in data.js -->
                 <ul class="custom-ul">
-                  <li><a href="https://www.facebook.com/" target="_blank" rel="noopener"><i class="fa-brands fa-facebook-f"></i></a></li>
-                  <li><a href="https://x.com/" target="_blank" rel="noopener"><i class="fa-brands fa-x-twitter"></i></a></li>
-                  <li><a href="https://www.instagram.com/" target="_blank" rel="noopener"><i class="fa-brands fa-instagram"></i></a></li>
-                  <li><a href="https://www.youtube.com/" target="_blank" rel="noopener"><i class="fa-brands fa-youtube"></i></a></li>
+                  <li><a href="https://www.facebook.com/" data-pending="social" title="Facebook — link coming soon" target="_blank" rel="noopener"><i class="fa-brands fa-facebook-f"></i></a></li>
+                  <li><a href="https://x.com/" data-pending="social" title="X / Twitter — link coming soon" target="_blank" rel="noopener"><i class="fa-brands fa-x-twitter"></i></a></li>
+                  <li><a href="https://www.instagram.com/" data-pending="social" title="Instagram — link coming soon" target="_blank" rel="noopener"><i class="fa-brands fa-instagram"></i></a></li>
+                  <li><a href="https://www.youtube.com/" data-pending="social" title="YouTube — link coming soon" target="_blank" rel="noopener"><i class="fa-brands fa-youtube"></i></a></li>
                 </ul>
               </div>
               <p class="mt-4 mb-3 text-color-5">
@@ -1295,17 +1338,25 @@
   <script src="assets/js/render.js"></script>
   <script src="assets/js/main.js"></script>
 
-  <!-- Hero Swiper carousel initialisation (Phase 3) -->
+  <!-- Hero Swiper carousel initialisation (Phase 3.1 — per-slide content, arrows, reduced-motion) -->
   <script>
     (function () {
       if (!document.querySelector('.hero-swiper')) { return; }
+      var prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       new Swiper('.hero-swiper', {
         loop: true,
-        speed: 1200,
+        speed: prefersReduced ? 0 : 1200,
         effect: 'fade',
         fadeEffect: { crossFade: true },
-        autoplay: { delay: 5000, disableOnInteraction: false },
-        pagination: { el: '.hero-swiper-pagination', clickable: true }
+        autoplay: prefersReduced ? false : {
+          delay: 5500,
+          disableOnInteraction: false,
+          pauseOnMouseEnter: true
+        },
+        pagination: { el: '.hero-swiper-pagination', clickable: true },
+        navigation: { prevEl: '.jts-hero-prev', nextEl: '.jts-hero-next' },
+        keyboard: { enabled: true },
+        a11y: { prevSlideMessage: 'Previous slide', nextSlideMessage: 'Next slide' }
       });
     }());
   </script>

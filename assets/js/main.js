@@ -1208,6 +1208,52 @@
     });
   }
 
+  // Phase 3.1: Inject "Enquire" CTA button into each package card after render.js populates the Swiper
+  (function injectPackageEnquireCta() {
+    function inject() {
+      var wrapper = document.querySelector('.tour-package-slider .swiper-wrapper');
+      if (!wrapper || !wrapper.children.length) {
+        setTimeout(inject, 150);
+        return;
+      }
+      document.querySelectorAll('.tour-package-box').forEach(function(box) {
+        if (box.querySelector('.jts-pkg-enquire')) return; // already injected
+        var existingCta = box.querySelector('.vs-btn');
+        if (!existingCta) return;
+        var href = existingCta.getAttribute('href') || '';
+        var pkgId = '';
+        var match = href.match(/package=([^&]+)/);
+        if (match) pkgId = match[1];
+        var enquireHref = pkgId ? 'contact.html?package=' + pkgId : 'contact.html';
+        var enquireBtn = document.createElement('a');
+        enquireBtn.href = enquireHref;
+        enquireBtn.className = 'vs-btn vs-btn--outline jts-pkg-enquire mt-2';
+        enquireBtn.innerHTML = '<span>Enquire</span>';
+        existingCta.parentNode.insertBefore(enquireBtn, existingCta.nextSibling);
+      });
+    }
+    setTimeout(inject, 400);
+  }());
+
+  // Phase 3.1: Add loading="lazy" to all below-fold render.js images after render completes
+  (function lazyLoadRenderedImages() {
+    function applyLazy() {
+      var sections = ['#destinations', '#packages', '#activities', '#blog'];
+      sections.forEach(function(sel) {
+        var el = document.querySelector(sel);
+        if (!el) return;
+        el.querySelectorAll('img:not([loading])').forEach(function(img) {
+          img.setAttribute('loading', 'lazy');
+        });
+      });
+    }
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', function() { setTimeout(applyLazy, 300); });
+    } else {
+      setTimeout(applyLazy, 300);
+    }
+  }());
+
   const testimonialThumbnailSlider = document.querySelector(
     ".testimonial-thumbnail-slider"
   );
