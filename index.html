@@ -559,7 +559,7 @@
         Images from data.js: wildebeest-migration.jpg, flight-wing.jpg,
         sea-cliff.jpg, acacia-park.jpg, group-friends.jpg
     =================-->
-    <section id="activities" class="space" style="background-color: var(--color-cream, #fbefdf);">
+    <section id="activities" class="space" style="background-color: var(--color-cream);">
       <div class="container">
         <div class="row">
           <div class="col-lg-auto mx-auto">
@@ -665,13 +665,13 @@
         J. Booking / Enquiry CTA section
         Replaces the orange feature strip with a dark-bg section
     =================-->
-    <section id="cta" class="space" style="background-color: var(--color-bg-dark, #1A2E1E);">
+    <section id="cta" class="space" style="background-color: var(--color-bg-dark);">
       <div class="container">
         <div class="row g-5 align-items-center">
           <!-- Left: headline + company intro -->
           <div class="col-lg-6 fade-anim" data-direction="left">
             <div class="title-area text-start">
-              <span class="sec-subtitle" style="color: var(--color-accent, #b05c14);">Start Here</span>
+              <span class="sec-subtitle" style="color: var(--color-accent);">Start Here</span>
               <h2 class="sec-title text-white-color">
                 Plan your safari with us
               </h2>
@@ -1280,11 +1280,35 @@
   <script src="assets/js/ScrollToPlugin.min.js"></script>
   <script src="assets/js/SplitText.min.js"></script>
 
+  <!-- Respect prefers-reduced-motion: set GSAP duration to 0 so all animations
+       are instant when the OS/browser reduced-motion preference is active.
+       Must run after gsap.min.js loads and before main.js. -->
+  <script>
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      gsap.defaults({ duration: 0 });
+    }
+  </script>
+
   <!-- Site content — data.js must load before render.js, both before main.js -->
   <script src="assets/js/data.js"></script>
   <script src="assets/js/content-cache.js"></script>
   <script src="assets/js/render.js"></script>
   <script src="assets/js/main.js"></script>
+
+  <!-- Hero Swiper carousel initialisation (Phase 3) -->
+  <script>
+    (function () {
+      if (!document.querySelector('.hero-swiper')) { return; }
+      new Swiper('.hero-swiper', {
+        loop: true,
+        speed: 1200,
+        effect: 'fade',
+        fadeEffect: { crossFade: true },
+        autoplay: { delay: 5000, disableOnInteraction: false },
+        pagination: { el: '.hero-swiper-pagination', clickable: true }
+      });
+    }());
+  </script>
 </body>
 
 </html>

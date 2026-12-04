@@ -3016,7 +3016,7 @@ label,
 
 .hero-swiper-pagination .swiper-pagination-bullet-active {
   width: 28px;
-  background: #fbefdf;
+  background: var(--color-cream);
 }
 
 /* C. Package filter — hidden slides */
@@ -3031,8 +3031,8 @@ label,
   left: 16px;
   color: #fff;
   font-size: 0.875rem;
-  font-weight: 500;
-  font-family: "Plus Jakarta Sans", sans-serif;
+  font-weight: var(--fw-body-medium);
+  font-family: var(--font-heading);
   letter-spacing: 0.04em;
   text-transform: uppercase;
   z-index: 3;
@@ -3051,8 +3051,8 @@ label,
   width: 44px;
   height: 44px;
   border-radius: 50%;
-  background: rgba(30, 77, 43, 0.14);
-  color: #f7921e;
+  background: var(--color-primary-tint-14);
+  color: var(--theme-color);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -3061,8 +3061,8 @@ label,
 }
 
 .jts-cta-step__text {
-  font-family: "Plus Jakarta Sans", sans-serif;
-  font-weight: 500;
+  font-family: var(--font-heading);
+  font-weight: var(--fw-body-medium);
   color: #fff;
   font-size: 1rem;
   line-height: 1.65;
