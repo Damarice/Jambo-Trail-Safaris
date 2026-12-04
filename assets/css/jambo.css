@@ -250,8 +250,9 @@
   background-color: var(--color-espresso);
 }
 
-/* Main header bottom area — white on interior pages */
-.header-bottom {
+/* Main header bottom area — white on interior pages only (layout2).
+   layout1 (homepage) is transparent overlay — do not apply background there. */
+.vs-header.layout2 .header-bottom {
   background-color: var(--white-color);
 }
 
@@ -509,11 +510,13 @@
   color: var(--white-color);
 }
 
-/* Pricing — new price in primary orange, old price struck through */
+/* Pricing — keep dark espresso for readability (WCAG AA).
+   Orange (#f7921e) fails both normal (4.5:1) and large-text (3:1) thresholds on white.
+   --color-dark (#2a1c0c) = 14.2:1 contrast on white, well above AA. */
 .new-price,
 .tour-package-box .pricing-info .new-price,
 .tour-package-box .price-info .price h6 {
-  color: var(--color-primary);
+  color: var(--color-dark);
 }
 
 del.old-price,
