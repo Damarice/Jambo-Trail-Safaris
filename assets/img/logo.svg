@@ -1,0 +1,20 @@
+<svg width="230" height="66" viewBox="0 0 230 66" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <title>Jambo Trail Safaris</title>
+  <!-- Placeholder wordmark - final logo artwork pending -->
+  <g>
+    <!-- rising sun -->
+    <circle cx="30" cy="34" r="15" fill="#F7921E"/>
+    <!-- acacia silhouette -->
+    <g fill="#223740">
+      <path d="M28.4 47.5 27.2 34.6c-.1-.9.6-1.6 1.5-1.6h2.6c.9 0 1.6.7 1.5 1.6L31.6 47.5z"/>
+      <path d="M30 33.4 22.6 28.8M30 33.4l7.4-4.6" stroke="#223740" stroke-width="1.6" stroke-linecap="round"/>
+      <ellipse cx="30" cy="27.4" rx="13.2" ry="4.1"/>
+      <ellipse cx="22.4" cy="29.2" rx="7.4" ry="3.1"/>
+      <ellipse cx="37.6" cy="29.2" rx="7.4" ry="3.1"/>
+    </g>
+    <!-- ground line -->
+    <rect x="16" y="48" width="28" height="2.2" rx="1.1" fill="#F7921E"/>
+  </g>
+  <text x="55" y="34" fill="#FFFFFF" font-family="'Abril Fatface', Georgia, 'Times New Roman', serif" font-size="26" letter-spacing="0.5">Jambo</text>
+  <text x="56" y="50" fill="#F7921E" font-family="Rubik, 'Segoe UI', Arial, sans-serif" font-size="12.5" font-weight="600" letter-spacing="3.1">TRAIL SAFARIS</text>
+</svg>

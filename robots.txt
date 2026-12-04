@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+
+# The content admin is for staff. Every page under it also carries a
+# noindex meta tag, because a robots.txt rule only asks politely.
+Disallow: /admin/
+
+Sitemap: https://www.jambotrailsafaris.com/sitemap.xml

@@ -1,0 +1,539 @@
+/* ==========================================================================
+   Jambo Trail Safaris - admin panel
+   ==========================================================================
+
+   Loaded after ../../assets/css/jambo.css, which is where the brand palette
+   lives. Nothing here declares a brand colour: every accent below reads the
+   same custom properties the public site uses, so repainting the site
+   repaints the panel.
+
+   The few tokens declared here are the neutrals jambo.css expects the
+   template's style.css to have already provided. The panel does not load
+   style.css - it is 215 KB of page furniture the admin has no use for.
+   ========================================================================== */
+
+:root {
+  --white-color: #ffffff;
+  --white-color-rgb: 255, 255, 255;
+  --black-color: #000000;
+  --black-color-rgb: 0, 0, 0;
+  --admin-font: "Rubik", "Segoe UI", system-ui, -apple-system, sans-serif;
+
+  --admin-sidebar: 248px;
+  --admin-radius: 12px;
+  --admin-surface: var(--white-color);
+  --admin-page: #f6f2ea;
+  --admin-line: var(--vs-border-color);
+  --admin-shadow: 0 1px 2px rgba(var(--second-theme-color-rgb), 0.06),
+                  0 8px 24px rgba(var(--second-theme-color-rgb), 0.06);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body.jts-admin {
+  margin: 0;
+  font-family: var(--admin-font);
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--body-color);
+  background: var(--admin-page);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, h5 {
+  margin: 0 0 4px;
+  color: var(--title-color);
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+h1 { font-size: 24px; }
+h2 { font-size: 19px; }
+h3 { font-size: 16px; }
+
+a { color: var(--ribbon-color); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+code {
+  font-family: ui-monospace, "Cascadia Code", Consolas, monospace;
+  font-size: 0.9em;
+  padding: 1px 5px;
+  border-radius: 5px;
+  background: rgba(var(--second-theme-color-rgb), 0.07);
+}
+
+/* ------------------------------------------------------------------
+   Shell
+   ------------------------------------------------------------------ */
+
+.jts-shell { display: flex; min-height: 100vh; }
+
+.jts-sidebar {
+  flex: 0 0 var(--admin-sidebar);
+  width: var(--admin-sidebar);
+  background: var(--second-theme-color);
+  color: rgba(var(--white-color-rgb), 0.75);
+  display: flex;
+  flex-direction: column;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
+}
+
+.jts-sidebar__brand {
+  padding: 20px 18px 14px;
+  border-bottom: 1px solid rgba(var(--white-color-rgb), 0.1);
+}
+
+.jts-sidebar__brand img { width: 100%; max-width: 172px; height: auto; display: block; }
+
+.jts-nav { padding: 12px 10px; display: flex; flex-direction: column; gap: 2px; }
+
+.jts-nav__label {
+  padding: 14px 10px 6px;
+  font-size: 11px;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: rgba(var(--white-color-rgb), 0.45);
+}
+
+.jts-nav a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 12px;
+  border-radius: 9px;
+  color: inherit;
+  font-size: 14.5px;
+  text-decoration: none;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.jts-nav a:hover { background: rgba(var(--white-color-rgb), 0.08); color: var(--white-color); }
+
+.jts-nav a[aria-current="page"] {
+  background: var(--theme-color);
+  color: var(--second-theme-color);
+  font-weight: 600;
+}
+
+.jts-nav .count {
+  margin-left: auto;
+  font-size: 12px;
+  padding: 1px 8px;
+  border-radius: 20px;
+  background: rgba(var(--white-color-rgb), 0.14);
+}
+
+.jts-nav a[aria-current="page"] .count {
+  background: rgba(var(--second-theme-color-rgb), 0.22);
+}
+
+.jts-sidebar__foot {
+  margin-top: auto;
+  padding: 14px 18px 18px;
+  border-top: 1px solid rgba(var(--white-color-rgb), 0.1);
+  font-size: 13px;
+}
+
+.jts-sidebar__foot .who {
+  display: block;
+  color: var(--white-color);
+  word-break: break-all;
+  margin-bottom: 8px;
+}
+
+.jts-main { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; }
+
+.jts-topbar {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 24px;
+  background: var(--admin-surface);
+  border-bottom: 1px solid var(--admin-line);
+  position: sticky;
+  top: 0;
+  z-index: 20;
+}
+
+.jts-topbar__title { flex: 1 1 auto; min-width: 0; }
+.jts-topbar__title p { margin: 2px 0 0; font-size: 13.5px; }
+
+.jts-burger {
+  display: none;
+  border: 1px solid var(--admin-line);
+  background: var(--admin-surface);
+  border-radius: 9px;
+  width: 38px; height: 38px;
+  font-size: 17px;
+  cursor: pointer;
+  color: var(--title-color);
+}
+
+.jts-content { padding: 24px; max-width: 1180px; width: 100%; }
+
+/* ------------------------------------------------------------------
+   Cards, tables, forms
+   ------------------------------------------------------------------ */
+
+.jts-card {
+  background: var(--admin-surface);
+  border: 1px solid var(--admin-line);
+  border-radius: var(--admin-radius);
+  box-shadow: var(--admin-shadow);
+  padding: 20px;
+  margin-bottom: 18px;
+}
+
+.jts-card > h2:first-child, .jts-card > h3:first-child { margin-top: 0; }
+.jts-card__hint { font-size: 13.5px; margin: 4px 0 16px; }
+
+.jts-grid { display: grid; gap: 14px; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); }
+
+.jts-stat {
+  display: block;
+  padding: 16px;
+  border: 1px solid var(--admin-line);
+  border-radius: var(--admin-radius);
+  background: var(--admin-surface);
+  color: inherit;
+  text-decoration: none;
+  transition: transform 0.15s ease, border-color 0.15s ease;
+}
+
+.jts-stat:hover {
+  text-decoration: none;
+  transform: translateY(-2px);
+  border-color: rgba(var(--theme-color-rgb), 0.5);
+}
+
+.jts-stat b { display: block; font-size: 27px; color: var(--title-color); line-height: 1.1; }
+.jts-stat span { font-size: 13.5px; text-transform: capitalize; }
+
+.jts-table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+
+table.jts-table { width: 100%; border-collapse: collapse; font-size: 14.5px; min-width: 620px; }
+
+.jts-table th, .jts-table td {
+  text-align: left;
+  padding: 11px 12px;
+  border-bottom: 1px solid var(--admin-line);
+  vertical-align: middle;
+}
+
+.jts-table th {
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--body-color);
+  background: rgba(var(--third-theme-color-rgb), 0.05);
+  white-space: nowrap;
+}
+
+.jts-table tbody tr:hover { background: rgba(var(--theme-color-rgb), 0.05); }
+.jts-table td.actions { text-align: right; white-space: nowrap; }
+.jts-table .thumb {
+  width: 52px; height: 38px; object-fit: cover;
+  border-radius: 7px; display: block; background: var(--bg-color-11);
+}
+
+.jts-field { margin-bottom: 16px; }
+.jts-field > label, .jts-fieldset > legend {
+  display: block;
+  margin-bottom: 5px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--title-color);
+}
+
+.jts-field .help { font-size: 12.5px; margin-top: 4px; }
+
+/* Scoped to the panel rather than to .jts-field, because the repeating rows
+   - highlights, inclusions, overview paragraphs - put their input straight
+   inside .jts-repeat__item with no field wrapper. Scoping this to .jts-field
+   left those at the browser's default width, about 170px, which is too
+   narrow to read a sentence in. */
+.jts-admin input[type="text"],
+.jts-admin input[type="email"],
+.jts-admin input[type="password"],
+.jts-admin input[type="number"],
+.jts-admin input[type="date"],
+.jts-admin input[type="url"],
+.jts-admin input[type="search"],
+.jts-admin select,
+.jts-admin textarea {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  padding: 9px 12px;
+  font: inherit;
+  font-size: 14.5px;
+  color: var(--title-color);
+  background: var(--white-color);
+  border: 1px solid var(--admin-line);
+  border-radius: 9px;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.jts-admin textarea {
+  min-height: 92px;
+  resize: vertical;
+  line-height: 1.5;
+}
+
+/* A paragraph of prose needs more room than a one-line label. */
+.jts-repeat__item > textarea { min-height: 128px; }
+
+.jts-admin input:focus,
+.jts-admin select:focus,
+.jts-admin textarea:focus {
+  outline: none;
+  border-color: var(--theme-color);
+  box-shadow: 0 0 0 3px rgba(var(--theme-color-rgb), 0.18);
+}
+
+.jts-admin input[aria-invalid="true"] { border-color: var(--error-color, #dc3545); }
+
+/* The block-type picker sits in the row's toolbar, so it must not stretch. */
+.jts-repeat__bar select { width: auto; min-width: 150px; }
+
+.jts-check { display: flex; align-items: center; gap: 9px; }
+.jts-check input { width: 17px; height: 17px; accent-color: var(--ribbon-color); }
+.jts-check label { margin: 0; font-weight: 500; }
+
+.jts-fieldset {
+  border: 1px solid var(--admin-line);
+  border-radius: var(--admin-radius);
+  padding: 16px;
+  margin: 0 0 16px;
+  /* A fieldset defaults to min-width: min-content and will not shrink below
+     its contents. Nested four deep - destination, page, overview,
+     paragraphs - that pushed the panel wider than a phone screen. */
+  min-width: 0;
+}
+
+.jts-fieldset > legend { padding: 0 6px; }
+
+.jts-row { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); }
+
+/* Repeating rows: itinerary days, facts, highlights, article blocks. */
+.jts-repeat__item {
+  border: 1px solid var(--admin-line);
+  border-radius: 10px;
+  padding: 14px;
+  margin-bottom: 10px;
+  background: rgba(var(--third-theme-color-rgb), 0.03);
+}
+
+.jts-repeat__bar {
+  display: flex; align-items: center; gap: 8px;
+  margin-bottom: 10px;
+}
+
+.jts-repeat__bar strong { font-size: 13px; color: var(--title-color); }
+.jts-repeat__bar .spacer { margin-left: auto; }
+
+/* ------------------------------------------------------------------
+   Buttons
+   ------------------------------------------------------------------ */
+
+.jts-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 9px 17px;
+  font: inherit;
+  font-size: 14.5px;
+  font-weight: 600;
+  line-height: 1.2;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  cursor: pointer;
+  text-decoration: none;
+  background: var(--ribbon-color);
+  color: var(--white-color);
+  transition: filter 0.15s ease, background 0.15s ease;
+}
+
+.jts-btn:hover { filter: brightness(1.08); text-decoration: none; color: var(--white-color); }
+.jts-btn:disabled { opacity: 0.55; cursor: not-allowed; filter: none; }
+
+.jts-btn--ghost {
+  background: var(--white-color);
+  color: var(--title-color);
+  border-color: var(--admin-line);
+}
+
+.jts-btn--ghost:hover { background: rgba(var(--second-theme-color-rgb), 0.05); color: var(--title-color); }
+
+.jts-btn--danger { background: var(--bg-color-13, #d80808); }
+
+.jts-btn--small { padding: 6px 12px; font-size: 13.5px; border-radius: 8px; }
+
+.jts-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.jts-actions .spacer { margin-left: auto; }
+
+/* ------------------------------------------------------------------
+   The four states every data view needs
+   ------------------------------------------------------------------ */
+
+.jts-state { padding: 40px 20px; text-align: center; }
+.jts-state h3 { margin-bottom: 6px; }
+.jts-state p { margin: 0 auto 16px; max-width: 46ch; font-size: 14.5px; }
+.jts-state--error h3 { color: var(--bg-color-13, #d80808); }
+
+.jts-spinner {
+  width: 26px; height: 26px; margin: 0 auto 14px;
+  border: 3px solid rgba(var(--second-theme-color-rgb), 0.15);
+  border-top-color: var(--theme-color);
+  border-radius: 50%;
+  animation: jts-spin 0.8s linear infinite;
+}
+
+@keyframes jts-spin { to { transform: rotate(360deg); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .jts-spinner { animation-duration: 2.4s; }
+}
+
+/* ------------------------------------------------------------------
+   Image field
+   ------------------------------------------------------------------ */
+
+.jts-image { display: flex; gap: 16px; align-items: flex-start; flex-wrap: wrap; }
+
+.jts-image__preview {
+  width: 168px; height: 118px;
+  border-radius: 10px;
+  border: 1px solid var(--admin-line);
+  background: var(--bg-color-11) center/cover no-repeat;
+  display: grid; place-content: center;
+  font-size: 12.5px; color: var(--body-color);
+  flex: 0 0 auto;
+  overflow: hidden;
+}
+
+.jts-image__preview img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.jts-image__side { flex: 1 1 240px; min-width: 0; }
+.jts-image__meter { font-size: 12.5px; margin-top: 8px; }
+
+.jts-meter {
+  height: 6px; border-radius: 4px; margin: 5px 0;
+  background: rgba(var(--second-theme-color-rgb), 0.12);
+  overflow: hidden;
+}
+
+.jts-meter span { display: block; height: 100%; background: var(--third-theme-color); transition: width 0.25s ease; }
+.jts-meter.is-warn span { background: var(--theme-color); }
+.jts-meter.is-over span { background: var(--bg-color-13, #d80808); }
+
+/* ------------------------------------------------------------------
+   Notices and toasts
+   ------------------------------------------------------------------ */
+
+.jts-note {
+  padding: 12px 15px;
+  border-radius: 10px;
+  font-size: 14px;
+  border: 1px solid var(--admin-line);
+  background: rgba(var(--theme-color-rgb), 0.09);
+  margin-bottom: 16px;
+}
+
+.jts-note--error {
+  background: rgba(216, 8, 8, 0.08);
+  border-color: rgba(216, 8, 8, 0.35);
+  color: #8c1111;
+}
+
+.jts-note--ok {
+  background: rgba(var(--third-theme-color-rgb), 0.1);
+  border-color: rgba(var(--third-theme-color-rgb), 0.3);
+}
+
+.jts-toasts {
+  position: fixed; right: 18px; bottom: 18px; z-index: 60;
+  display: flex; flex-direction: column; gap: 9px;
+  max-width: min(360px, calc(100vw - 36px));
+}
+
+.jts-toast {
+  background: var(--second-theme-color);
+  color: var(--white-color);
+  padding: 12px 15px;
+  border-radius: 10px;
+  font-size: 14px;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.25);
+}
+
+.jts-toast--error { background: var(--bg-color-13, #d80808); }
+.jts-toast--ok { background: var(--third-theme-color); }
+
+/* ------------------------------------------------------------------
+   Sign in
+   ------------------------------------------------------------------ */
+
+.jts-signin {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background:
+    linear-gradient(rgba(var(--second-theme-color-rgb), 0.82), rgba(var(--second-theme-color-rgb), 0.92)),
+    var(--admin-page);
+}
+
+.jts-signin__box {
+  width: 100%; max-width: 392px;
+  background: var(--admin-surface);
+  border-radius: 16px;
+  padding: 30px 28px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.22);
+}
+
+.jts-signin__box img { display: block; width: 210px; max-width: 100%; height: auto; margin: 0 auto 18px; }
+
+/* ------------------------------------------------------------------
+   Responsive - checked at 360, 768, 1280 and 1920
+   ------------------------------------------------------------------ */
+
+@media (max-width: 991px) {
+  .jts-burger { display: inline-flex; align-items: center; justify-content: center; }
+
+  .jts-sidebar {
+    position: fixed;
+    z-index: 40;
+    left: 0; top: 0;
+    transform: translateX(-100%);
+    transition: transform 0.22s ease;
+    box-shadow: 0 0 40px rgba(0, 0, 0, 0.3);
+  }
+
+  body.jts-nav-open .jts-sidebar { transform: translateX(0); }
+
+  body.jts-nav-open::after {
+    content: "";
+    position: fixed; inset: 0;
+    background: rgba(0, 0, 0, 0.45);
+    z-index: 30;
+  }
+
+  .jts-content { padding: 18px 16px; }
+  .jts-topbar { padding: 12px 16px; }
+}
+
+@media (max-width: 575px) {
+  h1 { font-size: 20px; }
+  .jts-card { padding: 16px; }
+  .jts-actions .jts-btn { flex: 1 1 auto; }
+  .jts-image__preview { width: 100%; height: 150px; }
+
+  /* Nested fieldsets stack their padding, which on a phone is most of the
+     screen. Trim it, and let the repeating rows sit closer to the edge. */
+  .jts-fieldset { padding: 12px 10px; }
+  .jts-repeat__item { padding: 10px; }
+  .jts-repeat__bar { flex-wrap: wrap; }
+}

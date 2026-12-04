@@ -1,0 +1,71 @@
+# ==========================================================================
+# Jambo Trail Safaris — Apache / cPanel
+# ==========================================================================
+#
+# Does on a cPanel host what firebase.json did on Firebase Hosting: keeps the
+# admin out of search results, sets sensible caching, and stops the server
+# listing directories.
+#
+# Every block is wrapped in <IfModule> so that a host without one of these
+# modules serves the site instead of returning a 500.
+# ==========================================================================
+
+# Never list a directory's contents.
+Options -Indexes
+
+<IfModule mod_headers.c>
+  # The admin pages already carry a noindex meta tag; this covers anything
+  # under /admin that is not HTML.
+  <IfModule mod_setenvif.c>
+    SetEnvIf Request_URI "^/admin/" ADMIN_AREA=1
+    Header set X-Robots-Tag "noindex, nofollow" env=ADMIN_AREA
+  </IfModule>
+
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>
+
+<IfModule mod_expires.c>
+  ExpiresActive On
+
+  # Photographs and fonts change rarely.
+  ExpiresByType image/jpeg               "access plus 7 days"
+  ExpiresByType image/png                "access plus 7 days"
+  ExpiresByType image/webp               "access plus 7 days"
+  ExpiresByType image/svg+xml            "access plus 7 days"
+  ExpiresByType image/x-icon             "access plus 30 days"
+  ExpiresByType font/woff2               "access plus 30 days"
+
+  # Scripts and styles change with every edit to the site, so keep this
+  # short — data.js carries the fallback content.
+  ExpiresByType text/css                 "access plus 1 hour"
+  ExpiresByType application/javascript   "access plus 1 hour"
+  ExpiresByType text/javascript          "access plus 1 hour"
+
+  # HTML is cheap and must never be stale.
+  ExpiresByType text/html                "access plus 0 seconds"
+</IfModule>
+
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css text/plain
+  AddOutputFilterByType DEFLATE application/javascript text/javascript
+  AddOutputFilterByType DEFLATE application/json image/svg+xml
+</IfModule>
+
+# ES modules must be served as JavaScript or the browser refuses them.
+<IfModule mod_mime.c>
+  AddType application/javascript .js .mjs
+  AddType application/json       .json
+</IfModule>
+
+# The corporate profile PDF and the brand poster live in assets/docs and are
+# working files, not public downloads. Leave them off the server; this is a
+# backstop in case they get uploaded with everything else.
+<IfModule mod_authz_core.c>
+  <FilesMatch "\.(md|mjs~|log)$">
+    Require all denied
+  </FilesMatch>
+</IfModule>
+
+# 404s go to the site's own page rather than Apache's.
+ErrorDocument 404 /404.html

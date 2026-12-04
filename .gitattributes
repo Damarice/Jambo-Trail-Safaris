@@ -1,0 +1,21 @@
+# Normalise line endings so the repo does not show every file as modified
+# when it is cloned on a different operating system.
+* text=auto eol=lf
+
+# .htaccess is read by Apache on Linux; CRLF in it can break directives.
+.htaccess text eol=lf
+
+# Binary, never touch.
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.ico binary
+*.webp binary
+*.pdf binary
+*.zip binary
+*.woff binary
+*.woff2 binary
+*.ttf binary
+*.eot binary
+*.mp4 binary

@@ -1,0 +1,52 @@
+rules_version = '2';
+
+/* ==========================================================================
+   Jambo Trail Safaris - Firestore rules
+   ==========================================================================
+
+   The website is public, so anyone may read the content. Only a signed-in
+   admin may change it, and accounts are created by hand in the Firebase
+   console - there is no sign-up anywhere in the panel.
+
+   Deploy with:  firebase deploy --only firestore:rules
+
+   Until these are deployed the project sits on whatever default it was
+   created with. A project in test mode allows the world to write; a locked
+   project refuses the admin panel's reads and the panel will say so.
+   ========================================================================== */
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isAdmin() {
+      return request.auth != null;
+    }
+
+    /* A document has to stay under Firestore's 1 MiB cap anyway; this is a
+       tighter guard so an oversized image is refused at the door rather than
+       part-written. It mirrors DOC_BUDGET in assets/js/firebase/store.js. */
+    function withinBudget() {
+      return request.resource.size() < 900 * 1024;
+    }
+
+    /* The company profile. One document, `profile`. */
+    match /site/{document} {
+      allow read: if true;
+      allow write: if isAdmin() && withinBudget();
+    }
+
+    /* The eight content collections the admin panel manages. */
+    match /{collection}/{document} {
+      allow read: if collection in [
+        'destinations', 'packages', 'posts', 'services',
+        'activities', 'faqs', 'team', 'advantages'
+      ];
+      allow write: if isAdmin()
+        && withinBudget()
+        && collection in [
+          'destinations', 'packages', 'posts', 'services',
+          'activities', 'faqs', 'team', 'advantages'
+        ];
+    }
+  }
+}
