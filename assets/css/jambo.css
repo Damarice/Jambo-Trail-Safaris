@@ -553,8 +553,20 @@ del.old-price,
    ------------------------------------------------------------------ */
 
 /* Consistent dark gradient overlay on all hero / breadcrumb sections */
-.hero-layout1::before,
-.breadcumb-wrapper::before,
+.hero-layout1::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    160deg,
+    rgba(var(--title-color-rgb), 0.72) 0%,
+    rgba(var(--second-theme-color-rgb), 0.55) 100%
+  );
+  z-index: 1;
+  pointer-events: none;
+}
+
+.vs-breadcrumb::before,
 [data-overlay]::before {
   background: linear-gradient(
     160deg,
