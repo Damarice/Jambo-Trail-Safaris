@@ -79,8 +79,9 @@
      All component styles below reference these instead of raw hex values,
      so a future palette swap only touches this block.                      */
 
-  /* Primary CTA hover / active nav / logo accent */
-  --color-primary:   var(--theme-color);          /* #f7921e */
+  /* --color-primary is defined in the Phase 2 block below as #1E4D2B (deep
+     forest green). The Phase 1 alias to --theme-color (#f7921e) is removed to
+     avoid confusion; it was dead code because the Phase 2 declaration wins. */
 
   /* Standard filled button background — amber-brown, passes WCAG AA */
   --color-button:    var(--ribbon-color);         /* #b05c14 */
@@ -106,8 +107,9 @@
   /* Borders and dividers */
   --color-border:    var(--vs-border-color);      /* #e4d9c8 */
 
-  /* Star ratings, decorative gold accents */
-  --color-gold:      var(--yellow-color);         /* #f0b53c */
+  /* --color-gold is defined in the Phase 2 block below as #C49A2A (passes WCAG
+     AA; #f0b53c failed AA on white). The Phase 1 alias to --yellow-color is
+     removed to avoid confusion; it was dead code because Phase 2 wins. */
 
   /* System semantic */
   --color-error:     var(--error-color);          /* #dc3545 */
@@ -183,7 +185,9 @@
   /* ---- Text ---- */
   --color-text-heading:   #1A2410;
   --color-text-body:      #3E4A32;
-  --color-text-muted:     #6B7560;
+  /* #58634E: 5.1:1 on --color-bg-secondary (#F0E9D6), 5.7:1 on --color-bg-main (#FAF6EE)
+     — passes WCAG AA for normal-size body text on both section backgrounds.          */
+  --color-text-muted:     #58634E;
 
   /* ---- Interactive states ---- */
   --color-border-focus:   #1E4D2B;
