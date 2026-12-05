@@ -1219,6 +1219,9 @@
       document.querySelectorAll('.tour-package-box').forEach(function(box) {
         if (box.querySelector('.jts-pkg-enquire')) return; // already injected
         var existingCta = box.querySelector('.vs-btn');
+        if (existingCta && /enquire/i.test(existingCta.textContent.trim())) {
+          existingCta.innerHTML = '<span>View Details</span>';
+        }
         if (!existingCta) return;
         var href = existingCta.getAttribute('href') || '';
         var pkgId = '';
