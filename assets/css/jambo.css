@@ -4875,26 +4875,17 @@ div.bg-third-theme-color:not(.footer-cta) {
 }
 
 /* --------------------------------------------------------------------------
-   Task 3A — Scroll-triggered reveal animations (initial hidden state)
+   Task 3A — Scroll-triggered reveal animations
+   Only elements that have been given data-reveal by JS get hidden initially.
+   We use a separate opt-in class [data-reveal] set by the observer in main.js
+   so nothing is ever invisible before JS runs.
    -------------------------------------------------------------------------- */
-.sec-title,
-.sec-subtitle,
-.fade-anim,
-.move-anim,
-.tour-package-box,
-.jts-advantage-card,
-.blog-style1 article {
+[data-reveal] {
   opacity: 0;
-  transform: translateY(30px);
-  transition: opacity 0.6s ease, transform 0.6s ease;
+  transform: translateY(28px);
+  transition: opacity 0.55s ease, transform 0.55s ease;
 }
-.sec-title.is-visible,
-.sec-subtitle.is-visible,
-.fade-anim.is-visible,
-.move-anim.is-visible,
-.tour-package-box.is-visible,
-.jts-advantage-card.is-visible,
-.blog-style1 article.is-visible {
+[data-reveal].is-visible {
   opacity: 1;
   transform: translateY(0);
 }
@@ -5003,7 +4994,15 @@ section.blog-style1 { background-color: #F0E9D6 !important; }
   background-color: #111111 !important;
   color: rgba(255,255,255,0.75) !important;
 }
-.jts-footer-clean * { text-transform: none !important; }
+/* Scoped text-transform reset — footer links and labels only, NOT wildcard */
+.jts-footer-clean .footer-copyright,
+.jts-footer-clean .footer-menu a,
+.jts-footer-clean .footer-links a,
+.jts-footer-clean .footer-widget a,
+.jts-footer-clean .footer-bottom p,
+.jts-footer-clean .footer-bottom a {
+  text-transform: none !important;
+}
 .jts-footer-clean .social-btn,
 .jts-footer-clean a[class*="social"] {
   display: inline-flex;
@@ -5019,4 +5018,56 @@ section.blog-style1 { background-color: #F0E9D6 !important; }
 .jts-footer-clean a[class*="social"]:hover {
   background: #1E4D2B;
   border-color: #1E4D2B;
+}
+
+
+/* ==========================================================================
+   CRITICAL FIX — restore all footer text visibility
+   The wildcard * override wiped text colours. These restore them explicitly.
+   ========================================================================== */
+
+/* Footer body text — all visible cream-white */
+.jts-footer-clean,
+.jts-footer-clean .footer-widgets,
+.jts-footer-clean .footer-widget,
+.jts-footer-clean .footer-widget p,
+.jts-footer-clean p {
+  color: rgba(255,255,255,0.72) !important;
+}
+
+/* Footer headings — full white */
+.jts-footer-clean .widgets-title,
+.jts-footer-clean .widget_title,
+.jts-footer-clean h3,
+.jts-footer-clean h4,
+.jts-footer-clean h5 {
+  color: #ffffff !important;
+}
+
+/* Footer links */
+.jts-footer-clean a,
+.jts-footer-clean .footer-links a,
+.jts-footer-clean .footer-widget a {
+  color: rgba(255,255,255,0.68) !important;
+}
+.jts-footer-clean a:hover,
+.jts-footer-clean .footer-links a:hover {
+  color: #ffffff !important;
+}
+
+/* Copyright bar — explicitly dark + white text */
+.jts-footer-clean .footer-bottom {
+  background-color: #111111 !important;
+}
+.jts-footer-clean .footer-bottom p,
+.jts-footer-clean .footer-copyright,
+.jts-footer-clean .footer-bottom a,
+.jts-footer-clean .footer-menu a {
+  color: rgba(255,255,255,0.65) !important;
+  text-transform: none !important;
+  font-size: 0.875rem;
+}
+.jts-footer-clean .footer-bottom .text-theme-color,
+.jts-footer-clean .footer-copyright a {
+  color: rgba(255,255,255,0.90) !important;
 }

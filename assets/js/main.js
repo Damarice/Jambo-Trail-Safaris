@@ -1862,14 +1862,12 @@ if (
 (function() {
   if (typeof IntersectionObserver === 'undefined') { return; }
 
-  // Staggered groups — multiple items per observed entry
   var staggerSelectors = [
     '.tour-package-box',
     '.jts-advantage-card',
     '.blog-style1 article'
   ];
 
-  // Single-item reveal
   var singleSelectors = [
     '.sec-title',
     '.sec-subtitle',
@@ -1877,14 +1875,33 @@ if (
     '.move-anim'
   ];
 
+  // Mark elements with data-reveal FIRST so CSS transition applies (opt-in, never hides before JS)
+  var allSelectors = singleSelectors.concat(staggerSelectors);
+  allSelectors.forEach(function(sel) {
+    document.querySelectorAll(sel).forEach(function(el) {
+      el.setAttribute('data-reveal', '1');
+    });
+  });
+
+  // Elements already in viewport on load get revealed immediately (no flash of invisible)
+  function isInViewport(el) {
+    var rect = el.getBoundingClientRect();
+    return rect.top < window.innerHeight && rect.bottom > 0;
+  }
+
   function revealObserver(selector, stagger) {
     var els = document.querySelectorAll(selector);
     if (!els.length) { return; }
+
+    // Reveal anything already on screen right now
+    els.forEach(function(el) {
+      if (isInViewport(el)) { el.classList.add('is-visible'); }
+    });
+
     var observer = new IntersectionObserver(function(entries) {
       entries.forEach(function(entry) {
         if (entry.isIntersecting) {
           if (stagger) {
-            // Find siblings in the same parent group
             var parent = entry.target.parentElement;
             var siblings = parent ? parent.querySelectorAll(selector) : [entry.target];
             var idx = Array.prototype.indexOf.call(siblings, entry.target);
@@ -1897,7 +1914,8 @@ if (
           observer.unobserve(entry.target);
         }
       });
-    }, { threshold: 0.15 });
+    }, { threshold: 0.08, rootMargin: '0px 0px -30px 0px' });
+
     els.forEach(function(el) { observer.observe(el); });
   }
 
@@ -1970,19 +1988,36 @@ if (
 
 // --------------------------------------------------------------------------
 // Task 3E — Section entrance animations (GSAP ScrollTrigger)
+// Target h2 and subtitle directly — do NOT set opacity:0 (CSS handles that via data-reveal)
 // --------------------------------------------------------------------------
 (function() {
   if (typeof gsap === 'undefined' || typeof ScrollTrigger === 'undefined') { return; }
+  // Slide subtitle in from left
   gsap.utils.toArray('section .sec-subtitle').forEach(function(el) {
-    gsap.from(el, {
-      x: -60, opacity: 0, duration: 0.7, ease: 'power2.out',
-      scrollTrigger: { trigger: el, start: 'top 85%' }
+    ScrollTrigger.create({
+      trigger: el,
+      start: 'top 88%',
+      once: true,
+      onEnter: function() {
+        gsap.fromTo(el,
+          { x: -50, autoAlpha: 0 },
+          { x: 0, autoAlpha: 1, duration: 0.6, ease: 'power2.out' }
+        );
+      }
     });
   });
-  gsap.utils.toArray('section .sec-title h2').forEach(function(el) {
-    gsap.from(el, {
-      x: 60, opacity: 0, duration: 0.7, ease: 'power2.out', delay: 0.15,
-      scrollTrigger: { trigger: el, start: 'top 85%' }
+  // Slide h2 in from right
+  gsap.utils.toArray('section .sec-title').forEach(function(el) {
+    ScrollTrigger.create({
+      trigger: el,
+      start: 'top 88%',
+      once: true,
+      onEnter: function() {
+        gsap.fromTo(el,
+          { x: 50, autoAlpha: 0 },
+          { x: 0, autoAlpha: 1, duration: 0.6, delay: 0.1, ease: 'power2.out' }
+        );
+      }
     });
   });
 }());
