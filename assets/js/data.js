@@ -44,11 +44,9 @@
     email: "info@jambotrailsafaris.com",
     website: "www.jambotrailsafaris.com",
     address: {
-      building: "Applewood",
-      street: "Ngong Road",
-      /* The old landmark belonged to Pili Plaza on Mombasa Road; it needs
-         replacing with one that fits the new office. */
-      landmark: "",
+      building: "Pili Plaza",
+      street: "Mombasa Road",
+      landmark: "Next to Aggyle Hotel",
       city: "Nairobi",
       country: "Kenya"
     },
@@ -161,7 +159,7 @@
         "Provides overall strategic direction, oversees operations and drives " +
         "business growth.",
       image: "assets/img/team/denis-omondi-odares.jpeg",
-      alt: "Wendy Obuya, Managing Director"
+      alt: "Denis Omondi Odares, Managing Director"
     },
     {
       id: "wendy-obuya",
@@ -170,7 +168,7 @@
       bio:
         "Leads marketing strategy, brand positioning and client engagement.",
       image: "assets/img/team/wendy-abuya.jpeg",
-      alt: "Denis Omondi Odares, Director of Marketing"
+      alt: "Wendy Obuya, Director of Marketing"
     },
     {
       id: "liz-juma",
