@@ -1,0 +1,274 @@
+﻿diff --git a/assets/js/main.js b/assets/js/main.js
+index 59b9c03..78879a9 100644
+--- a/assets/js/main.js
++++ b/assets/js/main.js
+@@ -1589,4 +1589,266 @@ if (
+     if (e.ctrlKey && e.keyCode == 'U'.charCodeAt(0)) {
+       return false;
+     }
+-  }
+\ No newline at end of file
++  }
++
++// ===== JAMBO ANIMATIONS BLOCK =====
++(function() {
++  // Respect prefers-reduced-motion
++  var prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
++
++  // Register GSAP plugins if not already registered
++  if (typeof gsap !== 'undefined') {
++    if (typeof ScrollTrigger !== 'undefined') gsap.registerPlugin(ScrollTrigger);
++    if (typeof SplitText !== 'undefined') gsap.registerPlugin(SplitText);
++    if (typeof ScrollToPlugin !== 'undefined') gsap.registerPlugin(ScrollToPlugin);
++  }
++
++  // ---- 1. PAGE LOAD ANIMATION ----
++  if (!prefersReduced && typeof gsap !== 'undefined') {
++    var heroSection = document.querySelector('.hero-section, .vs-hero-wrapper, [class*="hero"]');
++    var navEl = document.querySelector('.vs-header, header, nav');
++    if (heroSection) {
++      gsap.fromTo(heroSection, { opacity: 0 }, { opacity: 1, duration: 0.6, ease: 'power2.out' });
++    }
++    if (navEl) {
++      gsap.fromTo(navEl, { y: -20, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, ease: 'power2.out' });
++    }
++  }
++
++  // ---- 2. HERO HEADLINE ANIMATION (per Swiper slide) ----
++  function animateHeroHeadline(slideEl, delay) {
++    if (!slideEl) return;
++    var headline = slideEl.querySelector('h1, .hero-title, [class*="hero"][class*="title"]');
++    var subtitle = slideEl.querySelector('.hero-subtitle, [class*="hero"][class*="subtitle"], h1 span, h1 + p, h1 ~ p');
++    if (!headline) return;
++
++    if (prefersReduced || typeof SplitText === 'undefined') {
++      // Show instantly ÔÇö no split/stagger
++      gsap.set(headline, { opacity: 1, y: 0 });
++      if (subtitle) gsap.set(subtitle, { opacity: 1, y: 0 });
++      return;
++    }
++
++    // Kill any prior split on this element
++    if (headline._splitInstance) {
++      headline._splitInstance.revert();
++    }
++
++    // Animate subtitle first
++    if (subtitle) {
++      gsap.fromTo(subtitle,
++        { opacity: 0, scale: 0.95, y: 20 },
++        { opacity: 1, scale: 1, y: 0, duration: 0.5, ease: 'power3.out', delay: delay || 0 }
++      );
++    }
++
++    var split = new SplitText(headline, { type: 'words,chars' });
++    headline._splitInstance = split;
++    gsap.set(split.words, { overflow: 'hidden' });
++    gsap.fromTo(split.words,
++      { y: 40, opacity: 0 },
++      {
++        y: 0,
++        opacity: 1,
++        duration: 0.7,
++        stagger: 0.08,
++        ease: 'power3.out',
++        delay: (delay || 0) + 0.1
++      }
++    );
++  }
++
++  function outgoingHeroHeadline(slideEl) {
++    if (!slideEl || prefersReduced) return;
++    var headline = slideEl.querySelector('h1, .hero-title, [class*="hero"][class*="title"]');
++    var subtitle = slideEl.querySelector('.hero-subtitle, [class*="hero"][class*="subtitle"], h1 span, h1 + p, h1 ~ p');
++    if (headline) gsap.to(headline, { opacity: 0, duration: 0.3, ease: 'power2.in' });
++    if (subtitle) gsap.to(subtitle, { opacity: 0, duration: 0.2, ease: 'power2.in' });
++  }
++
++  // Hook into existing Swiper instance
++  // The investigation report will confirm the Swiper variable name ÔÇö try common names
++  document.addEventListener('DOMContentLoaded', function() {
++    // Animate first slide on load
++    var firstSlide = document.querySelector('.swiper-slide-active, .swiper .swiper-slide:first-child');
++    if (firstSlide) {
++      animateHeroHeadline(firstSlide, 0.4);
++    }
++
++    // Hook Swiper callbacks via global Swiper instance
++    // Try to find the hero swiper instance after a brief delay (after existing init)
++    setTimeout(function() {
++      var heroSwiperEl = document.querySelector('.hero-slider .swiper, .swiper-container.hero-slider, [class*="hero"] .swiper, [class*="hero"] .swiper-container, .hero-swiper');
++      if (heroSwiperEl && heroSwiperEl.swiper) {
++        var sw = heroSwiperEl.swiper;
++        sw.on('slideChangeTransitionStart', function() {
++          outgoingHeroHeadline(sw.slides[sw.previousIndex]);
++        });
++        sw.on('slideChangeTransitionEnd', function() {
++          animateHeroHeadline(sw.slides[sw.activeIndex], 0);
++        });
++      }
++    }, 500);
++  });
++
++  // ---- 3. SCROLL-TRIGGERED SECTION ENTRANCE ANIMATIONS ----
++  if (!prefersReduced && typeof ScrollTrigger !== 'undefined') {
++    // Section headings
++    gsap.utils.toArray('h2, .sec-title, .section-title').forEach(function(el) {
++      gsap.fromTo(el,
++        { y: 50, opacity: 0 },
++        {
++          y: 0, opacity: 1, duration: 0.8, ease: 'power3.out',
++          scrollTrigger: { trigger: el, start: 'top 80%', once: true }
++        }
++      );
++    });
++
++    // Section subtitles
++    gsap.utils.toArray('.sec-subtitle, .section-subtitle, [class*="sec"][class*="subtitle"]').forEach(function(el) {
++      gsap.fromTo(el,
++        { y: 30, opacity: 0 },
++        {
++          y: 0, opacity: 1, duration: 0.7, ease: 'power3.out', delay: 0.15,
++          scrollTrigger: { trigger: el, start: 'top 80%', once: true }
++        }
++      );
++    });
++
++    // Destination cards
++    var destCards = gsap.utils.toArray('[class*="destination"][class*="item"], .destination-card, [class*="dest"][class*="card"], .destination-box, .destination-box-2');
++    if (destCards.length) {
++      gsap.fromTo(destCards,
++        { y: 60, opacity: 0 },
++        {
++          y: 0, opacity: 1, duration: 0.7, stagger: 0.12, ease: 'power3.out',
++          scrollTrigger: { trigger: destCards[0].closest('section') || destCards[0], start: 'top 80%', once: true }
++        }
++      );
++    }
++
++    // Activity cards
++    var actCards = gsap.utils.toArray('[class*="activity"][class*="item"], .activity-card, [class*="activ"][class*="card"], .activities-box');
++    if (actCards.length) {
++      gsap.fromTo(actCards,
++        { y: 50, opacity: 0 },
++        {
++          y: 0, opacity: 1, duration: 0.65, stagger: 0.1, ease: 'power3.out',
++          scrollTrigger: { trigger: actCards[0].closest('section') || actCards[0], start: 'top 80%', once: true }
++        }
++      );
++    }
++
++    // Gallery items
++    var galleryItems = gsap.utils.toArray('[class*="gallery"][class*="item"], .gallery-item, [class*="gallery"] img, .destination-gallery-box, .jts-gallery-item');
++    if (galleryItems.length) {
++      gsap.fromTo(galleryItems,
++        { scale: 0.92, opacity: 0 },
++        {
++          scale: 1, opacity: 1, duration: 0.6, stagger: 0.08, ease: 'power3.out',
++          scrollTrigger: { trigger: galleryItems[0].closest('section') || galleryItems[0], start: 'top 80%', once: true }
++        }
++      );
++    }
++
++    // Why Choose / services / advantages items ÔÇö slide in from left
++    var whyItems = gsap.utils.toArray('[class*="why"][class*="item"], [class*="service"][class*="item"], [class*="advantage"][class*="item"], [class*="feature"][class*="item"], [class*="choose"][class*="item"], .vs-services-box-style1, .award-box-style1');
++    if (whyItems.length) {
++      gsap.fromTo(whyItems,
++        { x: -40, opacity: 0 },
++        {
++          x: 0, opacity: 1, duration: 0.65, stagger: 0.15, ease: 'power3.out',
++          scrollTrigger: { trigger: whyItems[0].closest('section') || whyItems[0], start: 'top 80%', once: true }
++        }
++      );
++    }
++
++    // Package section fade-in
++    var packageSection = document.querySelector('[class*="package"] section, section[class*="package"], .packages-section, [id*="package"], .vs-tour-package');
++    if (packageSection) {
++      gsap.fromTo(packageSection,
++        { opacity: 0, y: 30 },
++        {
++          opacity: 1, y: 0, duration: 0.8, ease: 'power3.out',
++          scrollTrigger: { trigger: packageSection, start: 'top 80%', once: true }
++        }
++      );
++    }
++
++    // CTA section ÔÇö heading then steps
++    var ctaSection = document.querySelector('.cta-section, [class*="cta"], [id*="cta"], [class*="booking"][class*="section"], #cta');
++    if (ctaSection) {
++      var ctaHeading = ctaSection.querySelector('h2, h3, .sec-title');
++      var ctaSteps = ctaSection.querySelectorAll('[class*="step"], [class*="booking"][class*="step"], li, .cta-item, .jts-cta-step');
++      if (ctaHeading) {
++        gsap.fromTo(ctaHeading,
++          { y: 40, opacity: 0 },
++          {
++            y: 0, opacity: 1, duration: 0.8, ease: 'power3.out',
++            scrollTrigger: { trigger: ctaSection, start: 'top 80%', once: true }
++          }
++        );
++      }
++      if (ctaSteps.length) {
++        gsap.fromTo(Array.from(ctaSteps),
++          { y: 30, opacity: 0 },
++          {
++            y: 0, opacity: 1, duration: 0.6, stagger: 0.15, ease: 'power3.out', delay: 0.2,
++            scrollTrigger: { trigger: ctaSection, start: 'top 80%', once: true }
++          }
++        );
++      }
++    }
++
++    // Footer columns
++    var footerCols = gsap.utils.toArray('footer .col, footer [class*="col"], footer [class*="widget"], .vs-footer [class*="col"], .vs-footer-style1 [class*="col"]');
++    if (footerCols.length) {
++      gsap.fromTo(footerCols,
++        { y: 40, opacity: 0 },
++        {
++          y: 0, opacity: 1, duration: 0.7, stagger: 0.1, ease: 'power3.out',
++          scrollTrigger: { trigger: footerCols[0].closest('footer') || footerCols[0], start: 'top 90%', once: true }
++        }
++      );
++    }
++
++    // ---- 4. STATS / ODOMETER ÔÇö hook to ScrollTrigger ----
++    // Check if Odometer is already initialised in main.js (investigation will confirm)
++    // We re-trigger odometer count-up on scroll instead of page load
++    var odometerEls = document.querySelectorAll('.odometer, [data-odometer], [data-count], [class*="counter"]');
++    if (odometerEls.length) {
++      odometerEls.forEach(function(el) {
++        var targetVal = el.getAttribute('data-count') || el.getAttribute('data-to') || el.textContent.trim();
++        // Reset to 0 so the count-up is visible
++        el.textContent = '0';
++        ScrollTrigger.create({
++          trigger: el,
++          start: 'top 80%',
++          once: true,
++          onEnter: function() {
++            el.textContent = targetVal;
++          }
++        });
++      });
++    }
++  }
++
++  // ---- 5. SMOOTH SCROLL for anchor links ----
++  if (typeof gsap !== 'undefined' && typeof ScrollToPlugin !== 'undefined') {
++    document.querySelectorAll('a[href^="#"]').forEach(function(link) {
++      link.addEventListener('click', function(e) {
++        var target = document.querySelector(this.getAttribute('href'));
++        if (target) {
++          e.preventDefault();
++          gsap.to(window, {
++            duration: 0.8,
++            scrollTo: { y: target, offsetY: 80 },
++            ease: 'power2.inOut'
++          });
++        }
++      });
++    });
++  }
++
++})();
++// ===== END JAMBO ANIMATIONS BLOCK =====
+\ No newline at end of file

@@ -1,0 +1,870 @@
+﻿diff --git a/assets/css/jambo.css b/assets/css/jambo.css
+index 5063779..f95dfe0 100644
+--- a/assets/css/jambo.css
++++ b/assets/css/jambo.css
+@@ -1,4 +1,4 @@
+-/* ==========================================================================
++´╗┐/* ==========================================================================
+    Jambo Trail Safaris - site overrides
+    Loaded after style.css. Keep template CSS untouched and put brand or
+    content-driven adjustments here.
+@@ -83,7 +83,7 @@
+      forest green). The Phase 1 alias to --theme-color (#f7921e) is removed to
+      avoid confusion; it was dead code because the Phase 2 declaration wins. */
+ 
+-  /* Standard filled button background ÔÇö amber-brown, passes WCAG AA */
++  /* Standard filled button background ├óÔé¼ÔÇØ amber-brown, passes WCAG AA */
+   --color-button:    var(--ribbon-color);         /* #b05c14 */
+ 
+   /* All heading and dark text */
+@@ -101,7 +101,7 @@
+   /* Alternating section backgrounds, cream paper tint */
+   --color-cream:     var(--bg-color-11);          /* #fbefdf */
+ 
+-  /* Card and form field surface ÔÇö slightly warmer than pure white */
++  /* Card and form field surface ├óÔé¼ÔÇØ slightly warmer than pure white */
+   --color-surface:   var(--bg-color-8);           /* #fdf8f0 */
+ 
+   /* Borders and dividers */
+@@ -153,11 +153,11 @@
+   --ls-nav:      0.02em;
+ 
+   /* ================================================================
+-     Phase 2 ÔÇö Design token additions
++     Phase 2 ├óÔé¼ÔÇØ Design token additions
+      All new tokens below. Existing tokens above are unchanged.
+      ================================================================ */
+ 
+-  /* ---- Colour palette ÔÇö primary (deep forest green) ---- */
++  /* ---- Colour palette ├óÔé¼ÔÇØ primary (deep forest green) ---- */
+   --color-primary:        #1E4D2B;
+   --color-primary-dark:   #153821;
+   --color-primary-light:  #2A6B3C;
+@@ -165,12 +165,12 @@
+   --color-primary-tint-14: rgba(30,77,43,0.14);
+   --color-primary-rgb:    30, 77, 43;
+ 
+-  /* ---- Colour palette ÔÇö secondary (natural olive green) ---- */
++  /* ---- Colour palette ├óÔé¼ÔÇØ secondary (natural olive green) ---- */
+   --color-secondary:       #5C6B2E;
+   --color-secondary-dark:  #3F4A1F;
+   --color-secondary-light: #7A8E3A;
+ 
+-  /* ---- Colour palette ÔÇö accent (warm amber/terracotta CTA) ---- */
++  /* ---- Colour palette ├óÔé¼ÔÇØ accent (warm amber/terracotta CTA) ---- */
+   --color-accent:       #B05C14;
+   --color-accent-dark:  #8C4810;
+   --color-accent-bright: #E07820;
+@@ -186,7 +186,7 @@
+   --color-text-heading:   #1A2410;
+   --color-text-body:      #3E4A32;
+   /* #58634E: 5.1:1 on --color-bg-secondary (#F0E9D6), 5.7:1 on --color-bg-main (#FAF6EE)
+-     ÔÇö passes WCAG AA for normal-size body text on both section backgrounds.          */
++     ├óÔé¼ÔÇØ passes WCAG AA for normal-size body text on both section backgrounds.          */
+   --color-text-muted:     #58634E;
+ 
+   /* ---- Interactive states ---- */
+@@ -310,17 +310,17 @@
+ }
+ 
+ /* ==========================================================================
+-   Phase 1 ÔÇö Branding & Visual Identity
++   Phase 1 ├óÔé¼ÔÇØ Branding & Visual Identity
+    All component colour, hover, shadow and shape rules live here. No hex
+-   values appear below ÔÇö every colour references a CSS variable declared in
++   values appear below ├óÔé¼ÔÇØ every colour references a CSS variable declared in
+    the :root block above.
+    ========================================================================== */
+ 
+ /* ------------------------------------------------------------------
+-   1. Primary buttons ÔÇö consistent hover and shape
++   1. Primary buttons ├óÔé¼ÔÇØ consistent hover and shape
+    ------------------------------------------------------------------ */
+ 
+-/* Primary filled button ÔÇö amber-brown fill, white label */
++/* Primary filled button ├óÔé¼ÔÇØ amber-brown fill, white label */
+ .vs-btn:not([class*=bg-]):not(.style2):not(.style3):not(.style10) {
+   background-color: var(--color-button);
+   border-radius: var(--radius-md);
+@@ -338,7 +338,7 @@
+   background-color: var(--color-primary);
+ }
+ 
+-/* style10 uses orange fill, inverts to white on hover ÔÇö keep existing */
++/* style10 uses orange fill, inverts to white on hover ├óÔé¼ÔÇØ keep existing */
+ .vs-btn.style10 {
+   background-color: var(--color-primary);
+   border-radius: var(--radius-sm);
+@@ -356,7 +356,7 @@
+ }
+ 
+ /* ------------------------------------------------------------------
+-   2. Secondary / outline button variant ÔÇö .vs-btn--outline
++   2. Secondary / outline button variant ├óÔé¼ÔÇØ .vs-btn--outline
+    ------------------------------------------------------------------ */
+ 
+ .vs-btn--outline {
+@@ -396,18 +396,18 @@
+    3. Navigation header
+    ------------------------------------------------------------------ */
+ 
+-/* Top bar ÔÇö espresso dark band */
++/* Top bar ├óÔé¼ÔÇØ espresso dark band */
+ .header-top-wrap {
+   background-color: var(--color-espresso);
+ }
+ 
+-/* Main header bottom area ÔÇö white on interior pages only (layout2).
+-   layout1 (homepage) is transparent overlay ÔÇö do not apply background there. */
++/* Main header bottom area ├óÔé¼ÔÇØ white on interior pages only (layout2).
++   layout1 (homepage) is transparent overlay ├óÔé¼ÔÇØ do not apply background there. */
+ .vs-header.layout2 .header-bottom {
+   background-color: var(--white-color);
+ }
+ 
+-/* Nav links ÔÇö hover and active accent */
++/* Nav links ├óÔé¼ÔÇØ hover and active accent */
+ .main-menu a:hover,
+ .main-menu ul li.vs-active > a {
+   color: var(--color-primary);
+@@ -441,7 +441,7 @@
+   border-right-color: var(--color-primary);
+ }
+ 
+-/* Swiper nav arrows ÔÇö override template's hardcoded muted sage */
++/* Swiper nav arrows ├óÔé¼ÔÇØ override template's hardcoded muted sage */
+ .swiper-arrow2 button {
+   border-color: var(--color-border);
+ }
+@@ -469,14 +469,14 @@
+    4. Footer
+    ------------------------------------------------------------------ */
+ 
+-/* Footer CTA band and bottom bar ÔÇö forest green */
++/* Footer CTA band and bottom bar ├óÔé¼ÔÇØ forest green */
+ .footer-cta,
+ .footer-bottom,
+ .bg-third-theme-color {
+   background-color: var(--color-forest);
+ }
+ 
+-/* Footer body text ÔÇö warm cream-grey */
++/* Footer body text ├óÔé¼ÔÇØ warm cream-grey */
+ .vs-footer,
+ .footer-widget,
+ .footer-widget p,
+@@ -535,7 +535,7 @@
+ }
+ 
+ /* ------------------------------------------------------------------
+-   6. Cards ÔÇö tour packages, destinations, blogs
++   6. Cards ├óÔé¼ÔÇØ tour packages, destinations, blogs
+    ------------------------------------------------------------------ */
+ 
+ /* Tour package card */
+@@ -583,7 +583,7 @@
+   transform: scale(1.07);
+ }
+ 
+-/* Destination card ÔÇö scrim uses CSS variable so palette changes cascade */
++/* Destination card ├óÔé¼ÔÇØ scrim uses CSS variable so palette changes cascade */
+ .activities-box .activities-thumb::after,
+ .destination-box-2 .destination-thumb::after {
+   background: linear-gradient(
+@@ -616,7 +616,7 @@
+ }
+ 
+ /* ------------------------------------------------------------------
+-   7. Accent elements ÔÇö badges, tags, pricing, icons
++   7. Accent elements ├óÔé¼ÔÇØ badges, tags, pricing, icons
+    ------------------------------------------------------------------ */
+ 
+ /* Badge */
+@@ -661,7 +661,7 @@
+   color: var(--white-color);
+ }
+ 
+-/* Pricing ÔÇö keep dark espresso for readability (WCAG AA).
++/* Pricing ├óÔé¼ÔÇØ keep dark espresso for readability (WCAG AA).
+    Orange (#f7921e) fails both normal (4.5:1) and large-text (3:1) thresholds on white.
+    --color-dark (#2a1c0c) = 14.2:1 contrast on white, well above AA. */
+ .new-price,
+@@ -727,7 +727,7 @@ del.old-price,
+ }
+ 
+ /* ------------------------------------------------------------------
+-   9. Links ÔÇö consistent colour and hover
++   9. Links ├óÔé¼ÔÇØ consistent colour and hover
+    ------------------------------------------------------------------ */
+ 
+ /* Body content links */
+@@ -893,7 +893,7 @@ del.old-price,
+   }
+ }
+ 
+-/* Card captions positioning ÔÇö the scrim gradient is defined in the branding
++/* Card captions positioning ├óÔé¼ÔÇØ the scrim gradient is defined in the branding
+    block above to keep all colour references centralized. */
+ .activities-box .activities-thumb,
+ .destination-box-2 .destination-thumb {
+@@ -1156,7 +1156,7 @@ img.logo,
+ }
+ 
+ /* ==========================================================================
+-   Typography ÔÇö Jambo Trail Safaris
++   Typography ├óÔé¼ÔÇØ Jambo Trail Safaris
+    All font-family, font-size, font-weight overrides live here so they load
+    after style.css and win the cascade cleanly.
+    ========================================================================== */
+@@ -1331,33 +1331,42 @@ label,
+ }
+ 
+ /* ==========================================================================
+-   Phase 2 ÔÇö Design System & Visual Direction
++   Phase 2 ├óÔé¼ÔÇØ Design System & Visual Direction
+    All new component classes are prefixed jt- (public site) or jts- (plan prefix).
+    No existing rules are modified below. All additions are appended here.
+    ========================================================================== */
+ 
+ 
+ /* ==========================================================================
+-   Phase 2 ÔÇö Section 3: Navigation component classes
++   Phase 2 ├óÔé¼ÔÇØ Section 3: Navigation component classes
+    ========================================================================== */
+ 
+ /* Transparent overlay header (homepage hero) */
+-.jts-nav-transparent.vs-header.layout1 .header-bottom {
+-  background: transparent;
+-  position: absolute;
+-  left: 0; right: 0; top: 0;
++/* Nav bar: white always ├óÔé¼ÔÇØ no transparent phase over the hero */
++.jts-nav-transparent.vs-header.layout1 .header-bottom,
++.vs-header.layout1 .header-bottom,
++.vs-header.layout2 .header-bottom {
++  background: #ffffff !important;
++  position: relative;
+ }
+ 
+-/* Scrolled / sticky state applied by GSAP */
++/* Scrolled / sticky state */
+ #navbars.jts-nav-scrolled {
+-  background: #ffffff;
+-  box-shadow: 0 2px 16px rgba(0,0,0,0.10);
++  background: #ffffff !important;
++  box-shadow: 0 2px 16px rgba(0,0,0,0.10) !important;
+ }
+ 
+-/* Nav row always white when not transparent (layout2 or scrolled) */
+-.vs-header.layout1 .header-bottom,
+-.vs-header.layout2 .header-bottom {
+-  background: #ffffff;
++/* Nav links dark so they read on white background */
++.main-menu a,
++.main-menu ul li a {
++  color: var(--title-color, #2a1c0c) !important;
++}
++
++/* Keep hover green */
++.vs-header .main-menu a:hover,
++.vs-header .main-menu ul li.vs-active > a,
++.main-menu ul li.current-menu-item > a {
++  color: var(--color-primary, #1E4D2B) !important;
+ }
+ 
+ /* Desktop nav link with green hover (placed after Phase 1 to win cascade) */
+@@ -1381,7 +1390,7 @@ label,
+   visibility: visible;
+ }
+ 
+-/* Sub-menu item hover ÔÇö left border highlight */
++/* Sub-menu item hover ├óÔé¼ÔÇØ left border highlight */
+ .main-menu .sub-menu li a:hover {
+   border-left: 2px solid var(--color-primary);
+   padding-left: calc(1em + 2px);
+@@ -1521,8 +1530,8 @@ label,
+ 
+ 
+ /* ==========================================================================
+-   Phase 2 ÔÇö Section 4: Button component classes
+-   Independent of .vs-btn ÔÇö no pseudo-element flip conflicts.
++   Phase 2 ├óÔé¼ÔÇØ Section 4: Button component classes
++   Independent of .vs-btn ├óÔé¼ÔÇØ no pseudo-element flip conflicts.
+    ========================================================================== */
+ 
+ /* Shared button base */
+@@ -1771,7 +1780,7 @@ label,
+ 
+ 
+ /* ==========================================================================
+-   Phase 2 ÔÇö Section 5: Card component classes
++   Phase 2 ├óÔé¼ÔÇØ Section 5: Card component classes
+    ========================================================================== */
+ 
+ /* Base card */
+@@ -2034,7 +2043,7 @@ label,
+ 
+ 
+ /* ==========================================================================
+-   Phase 2 ÔÇö Section 6: Form component classes
++   Phase 2 ├óÔé¼ÔÇØ Section 6: Form component classes
+    ========================================================================== */
+ 
+ /* Form wrapper */
+@@ -2270,7 +2279,7 @@ label,
+ 
+ 
+ /* ==========================================================================
+-   Phase 2 ÔÇö Section 7: Media component classes
++   Phase 2 ├óÔé¼ÔÇØ Section 7: Media component classes
+    ========================================================================== */
+ 
+ /* Hero section wrapper */
+@@ -2514,7 +2523,7 @@ label,
+ 
+ 
+ /* ==========================================================================
+-   Phase 2 ÔÇö Section 8: Content component classes
++   Phase 2 ├óÔé¼ÔÇØ Section 8: Content component classes
+    ========================================================================== */
+ 
+ /* Section header block */
+@@ -2671,7 +2680,7 @@ label,
+ /* Breadcrumb navigation */
+ .jt-breadcrumb,
+ .jts-breadcrumb {
+-  /* wrapper ÔÇö no extra styles needed; targets Bootstrap .breadcrumb inside */
++  /* wrapper ├óÔé¼ÔÇØ no extra styles needed; targets Bootstrap .breadcrumb inside */
+ }
+ 
+ .jts-breadcrumb .breadcrumb-item a,
+@@ -2799,7 +2808,7 @@ label,
+ 
+ 
+ /* ==========================================================================
+-   Phase 2 ÔÇö Section 9: Layout utility classes
++   Phase 2 ├óÔé¼ÔÇØ Section 9: Layout utility classes
+    ========================================================================== */
+ 
+ /* Max-width content container */
+@@ -2865,7 +2874,7 @@ label,
+ 
+ 
+ /* ==========================================================================
+-   Phase 2 ÔÇö Section 10: Animation classes
++   Phase 2 ├óÔé¼ÔÇØ Section 10: Animation classes
+    ========================================================================== */
+ 
+ /* Fade-up entrance */
+@@ -2931,8 +2940,8 @@ label,
+ 
+ 
+ /* ==========================================================================
+-   Phase 2 ÔÇö Section 11: prefers-reduced-motion
+-   Must be last ÔÇö overrides all transition/animation rules above.
++   Phase 2 ├óÔé¼ÔÇØ Section 11: prefers-reduced-motion
++   Must be last ├óÔé¼ÔÇØ overrides all transition/animation rules above.
+    ========================================================================== */
+ 
+ @media (prefers-reduced-motion: reduce) {
+@@ -2977,7 +2986,7 @@ label,
+ }
+ 
+ /* ==========================================================================
+-   Phase 3 ÔÇö Homepage additions
++   Phase 3 ├óÔé¼ÔÇØ Homepage additions
+    Appended after Phase 2 block. No existing rules modified.
+    ========================================================================== */
+ 
+@@ -2999,7 +3008,7 @@ label,
+   background-repeat: no-repeat;
+ }
+ 
+-/* Pagination dots ÔÇö sit above the overlay */
++/* Pagination dots ├óÔé¼ÔÇØ sit above the overlay */
+ .hero-swiper-pagination {
+   position: absolute;
+   bottom: 24px;
+@@ -3025,7 +3034,7 @@ label,
+   background: var(--color-cream);
+ }
+ 
+-/* C. Package filter ÔÇö hidden slides */
++/* C. Package filter ├óÔé¼ÔÇØ hidden slides */
+ .tour-package-slider .swiper-slide[data-hidden="true"] {
+   display: none;
+ }
+@@ -3045,7 +3054,7 @@ label,
+   pointer-events: none;
+ }
+ 
+-/* J. CTA section ÔÇö 3-step booking process */
++/* J. CTA section ├óÔé¼ÔÇØ 3-step booking process */
+ .jts-cta-step {
+   display: flex;
+   align-items: flex-start;
+@@ -3074,14 +3083,14 @@ label,
+   line-height: 1.65;
+ }
+ 
+-/* J. Floating WhatsApp button ÔÇö mobile offset above the mobile CTA bar */
++/* J. Floating WhatsApp button ├óÔé¼ÔÇØ mobile offset above the mobile CTA bar */
+ @media (max-width: 991px) {
+   .jts-floating-whatsapp {
+     bottom: calc(52px + 20px);
+   }
+ }
+ 
+-/* Phase 3 reduced-motion additions ÔÇö extend existing block */
++/* Phase 3 reduced-motion additions ├óÔé¼ÔÇØ extend existing block */
+ @media (prefers-reduced-motion: reduce) {
+   .hero-swiper {
+     transition: none !important;
+@@ -3090,7 +3099,7 @@ label,
+ }
+ 
+ /* ==========================================================================
+-   Phase 3.1 ÔÇö Premium Homepage Refinement
++   Phase 3.1 ├óÔé¼ÔÇØ Premium Homepage Refinement
+    All additions appended here. No existing rules modified.
+    ========================================================================== */
+ 
+@@ -3113,7 +3122,7 @@ label,
+   z-index: 0;
+ }
+ 
+-/* Per-slide gradient overlay ÔÇö darker at bottom for text legibility */
++/* Per-slide gradient overlay ├óÔé¼ÔÇØ darker at bottom for text legibility */
+ .jts-hero-slide__bg::after {
+   content: '';
+   position: absolute;
+@@ -3141,7 +3150,7 @@ label,
+   margin: 0 auto var(--space-md);
+ }
+ 
+-/* Quick search wrap ÔÇö sits below Swiper, above fold bottom */
++/* Quick search wrap ├óÔé¼ÔÇØ sits below Swiper, above fold bottom */
+ .jts-hero-search-wrap {
+   position: absolute;
+   bottom: 80px;
+@@ -3205,7 +3214,7 @@ label,
+   background: rgba(255,255,255,0.08);
+ }
+ 
+-/* ---- 3. CTA section ÔÇö typography utilities ---- */
++/* ---- 3. CTA section ├óÔé¼ÔÇØ typography utilities ---- */
+ 
+ #cta .sec-subtitle { color: var(--color-accent); }
+ #cta .cta-intro { color: rgba(255,255,255,0.80); }
+@@ -3233,7 +3242,7 @@ label,
+ #gallery.vs-destination-gallery-style1 { margin-bottom: 0; }
+ #cta.space { padding-top: var(--space-3xl); }
+ 
+-/* ---- 4. Package cards ÔÇö image height, hover, enquire button ---- */
++/* ---- 4. Package cards ├óÔé¼ÔÇØ image height, hover, enquire button ---- */
+ 
+ .tour-package-box .tour-package-thumb img {
+   height: 300px;
+@@ -3280,7 +3289,7 @@ label,
+   text-decoration: none;
+ }
+ 
+-/* ---- 5. Destination cards ÔÇö gradient scrim, hover zoom ---- */
++/* ---- 5. Destination cards ├óÔé¼ÔÇØ gradient scrim, hover zoom ---- */
+ 
+ .destination-box .destination-thumb {
+   overflow: hidden;
+@@ -3338,7 +3347,7 @@ label,
+   .destination-box .destination-thumb img { height: 220px; }
+ }
+ 
+-/* ---- 6. Activities section ÔÇö 5-card grid balance ---- */
++/* ---- 6. Activities section ├óÔé¼ÔÇØ 5-card grid balance ---- */
+ 
+ /* Promote cards 4 & 5 to half-width on tablet so last row fills evenly */
+ #activities .row.jts-stagger > div:nth-child(4),
+@@ -3374,7 +3383,7 @@ label,
+   box-shadow: var(--shadow-md);
+ }
+ 
+-/* ---- 9. CTA step icons ÔÇö refined layout ---- */
++/* ---- 9. CTA step icons ├óÔé¼ÔÇØ refined layout ---- */
+ 
+ .jts-cta-step {
+   display: flex;
+@@ -3409,7 +3418,7 @@ label,
+ }
+ 
+ /* ---- 12. .google-reviewed class note ---- */
+-/* .google-reviewed: re-purposed as a "Nairobi HQ / 24/7 Support" badge ÔÇö no Google review data */
++/* .google-reviewed: re-purposed as a "Nairobi HQ / 24/7 Support" badge ├óÔé¼ÔÇØ no Google review data */
+ 
+ /* ---- 13. Responsive fixes ---- */
+ 
+@@ -3456,7 +3465,7 @@ label,
+ }
+ 
+ /* ==========================================================================
+-   Phase 4 ÔÇö Header & Hero Visual Correction
++   Phase 4 ├óÔé¼ÔÇØ Header & Hero Visual Correction
+    All rules appended here. No existing rules deleted. Cascade order wins.
+    ========================================================================== */
+ 
+@@ -3523,7 +3532,7 @@ label,
+   color: #fff;
+ }
+ 
+-/* === Problem 1-C: Nav link padding ÔÇö reduce excessive 56px top/bottom ===
++/* === Problem 1-C: Nav link padding ├óÔé¼ÔÇØ reduce excessive 56px top/bottom ===
+    style.css sets padding: 56px 20px on .menu-style1 links.
+    This override trims vertical padding so the transparent overlay nav
+    sits cleanly over the hero without consuming excessive vertical space. */
+@@ -3532,7 +3541,7 @@ label,
+   padding: 28px 18px;                           /* was 56px top/bottom */
+ }
+ 
+-/* === Problem 1-D: Header CTA ÔÇö override to CTA amber #b05c14 ===
++/* === Problem 1-D: Header CTA ├óÔé¼ÔÇØ override to CTA amber #b05c14 ===
+    The existing .jts-header-cta in Phase 2 Section 3 uses --color-primary.
+    The approved CTA token is --color-accent (#b05c14). */
+ 
+@@ -3558,7 +3567,7 @@ label,
+ 
+ /* === Problem 2-A: Remove full-image dark overlay from hero-layout1 ===
+    The existing Phase 1 rule .hero-layout1::before applies
+-   rgba(42,28,12,0.72) across the entire section ÔÇö that is what
++   rgba(42,28,12,0.72) across the entire section ├óÔé¼ÔÇØ that is what
+    darkens all three photographs. Setting display:none on a ::before
+    is not supported; we override it to have no visible background. */
+ 
+@@ -3582,8 +3591,8 @@ label,
+ }
+ 
+ /* === Problem 3-A: Reduce hero heading size ===
+-   Old --text-hero: clamp(2.5rem, 6vw, 4.5rem) = 40ÔÇô72px.
+-   New:              clamp(2rem,   4vw, 3.5rem) = 32ÔÇô56px.
++   Old --text-hero: clamp(2.5rem, 6vw, 4.5rem) = 40├óÔé¼ÔÇ£72px.
++   New:              clamp(2rem,   4vw, 3.5rem) = 32├óÔé¼ÔÇ£56px.
+    Keeps headings prominent without dominating the photograph. */
+ 
+ .hero-layout1 .sec-title {
+@@ -3610,7 +3619,7 @@ label,
+ .hero-layout1 .vs-btn.style6 {
+   font-size: var(--text-btn);                   /* 0.9375rem = 15px */
+   padding: 13px 28px;
+-  background-color: var(--color-accent);        /* #b05c14 ÔÇö matches CTA system */
++  background-color: var(--color-accent);        /* #b05c14 ├óÔé¼ÔÇØ matches CTA system */
+   border-radius: var(--radius-md);
+ }
+ 
+@@ -3631,7 +3640,7 @@ label,
+ 
+ /* === Problem 3-D: Refine hero arrows and pagination on lighter hero ===
+    Arrows: add a slightly stronger border to stay legible on bright photos.
+-   Pagination: dots use cream colour ÔÇö ensure they remain visible. */
++   Pagination: dots use cream colour ├óÔé¼ÔÇØ ensure they remain visible. */
+ 
+ .jts-hero-prev,
+ .jts-hero-next {
+@@ -3654,7 +3663,7 @@ label,
+   width: 28px;                                  /* pill shape unchanged */
+ }
+ 
+-/* === Problem 4-A: Search panel ÔÇö remove layered container, single clean surface ===
++/* === Problem 4-A: Search panel ├óÔé¼ÔÇØ remove layered container, single clean surface ===
+    style.css .search-box: outer frosted glass shell with 15px 16px padding.
+    style.css .search-box form: near-opaque white inner with 20px 35px padding.
+    Both layers are replaced here with a single clean white/ivory surface. */
+@@ -3667,7 +3676,7 @@ label,
+ }
+ 
+ .search-box form {
+-  background: #ffffff;                          /* clean white ÔÇö no opacity */
++  background: #ffffff;                          /* clean white ├óÔé¼ÔÇØ no opacity */
+   border: none;                                 /* remove white border */
+   border-radius: var(--radius-md);              /* 14px */
+   padding: 20px 24px;                           /* reduced from 20px 35px */
+@@ -3678,7 +3687,7 @@ label,
+   gap: 0;
+ }
+ 
+-/* === Problem 4-B: Search form field groups ÔÇö reduce padding ===
++/* === Problem 4-B: Search form field groups ├óÔé¼ÔÇØ reduce padding ===
+    Per-field padding was 0 24px, totalling 75px per side with outer layers.
+    Now outer layers are removed; keep 0 16px per field for internal spacing. */
+ 
+@@ -3729,7 +3738,7 @@ label,
+   border-radius: 2px;
+ }
+ 
+-/* === Problem 4-C: Search button ÔÇö CTA amber, reduced sizing ===
++/* === Problem 4-C: Search button ├óÔé¼ÔÇØ CTA amber, reduced sizing ===
+    .vs-btn.style4 from style.css: font-size:20px, padding:21px 33px.
+    Override within the search form to match CTA token and panel height. */
+ 
+@@ -3754,7 +3763,7 @@ label,
+   color: #fff;
+ }
+ 
+-/* === Problem 4-D: Search panel ÔÇö mobile stacked layout ===
++/* === Problem 4-D: Search panel ├óÔé¼ÔÇØ mobile stacked layout ===
+    Below 768px: single-column layout, fields stack vertically,
+    each field gets a bottom border instead of a right border. */
+ 
+@@ -3930,13 +3939,14 @@ label,
+    Round 3 visual corrections
+    ========================================================================== */
+ 
+-/* 1. Nav white background ù layout1 transparent header solid on scroll */
++/* 1. Nav white background ÔÇö always white, no transparent phase */
+ .vs-header.layout1 #navbars,
+ .vs-header.layout2 #navbars {
+   background: #ffffff;
+ }
++/* OVERRIDDEN: was background: transparent ÔÇö now always white */
+ .jts-nav-transparent.vs-header.layout1 #navbars {
+-  background: transparent;
++  background: #ffffff !important;
+ }
+ #navbars.jts-nav-scrolled {
+   background: #ffffff !important;
+@@ -3952,7 +3962,7 @@ label,
+   content: none !important;
+ }
+ 
+-/* 3. "Karibu Kenya" subtitle ù make clearly visible on hero */
++/* 3. "Karibu Kenya" subtitle ├»┬┐┬¢ make clearly visible on hero */
+ .jts-hero-slide__content .sec-subtitle,
+ .hero-layout1 .sec-subtitle {
+   color: #ffffff !important;
+@@ -3968,7 +3978,7 @@ label,
+   backdrop-filter: blur(4px);
+ }
+ 
+-/* 4. Pagination dots ù single clean style, no duplicates */
++/* 4. Pagination dots ├»┬┐┬¢ single clean style, no duplicates */
+ .hero-swiper-pagination .swiper-pagination-bullet {
+   width: 8px !important;
+   height: 8px !important;
+@@ -3985,9 +3995,221 @@ label,
+   background: #ffffff !important;
+ }
+ 
+-/* 5. Nav links ù ensure no caps bleed from style.css on mobile nav too */
++/* 5. Nav links ÔÇö ensure no caps bleed from style.css on mobile nav too */
+ .vs-mobile-menu ul li a,
+ .vs-mobile-menu a,
+ nav a {
+   text-transform: none !important;
+ }
++
++/* === NAV ALWAYS WHITE FIX === */
++.jts-nav-transparent.vs-header.layout1 .header-bottom,
++.vs-header.layout1 .header-bottom,
++.header-bottom {
++  background: #ffffff !important;
++  position: relative !important;
++}
++.vs-header .header-bottom,
++.sticky-active .header-bottom,
++.vs-header.sticky-active .header-bottom {
++  background: #ffffff !important;
++  position: relative !important;
++}
++/* Override any transparent or absolute positioning rules */
++.jts-nav-transparent .header-bottom {
++  background: #ffffff !important;
++  position: relative !important;
++}
++.main-menu a,
++.main-menu ul li a {
++  color: #2a1c0c !important;
++}
++.vs-header .main-menu a:hover,
++.vs-header .main-menu ul li a:hover {
++  color: #1E4D2B !important;
++}
++
++/* === NAV LINK ANIMATED UNDERLINE === */
++.main-menu ul li a {
++  position: relative;
++  display: inline-block;
++}
++.main-menu ul li a::after {
++  content: '';
++  position: absolute;
++  bottom: -2px;
++  left: 0;
++  width: 0;
++  height: 2px;
++  background: var(--theme-color, #1E4D2B);
++  transition: width 0.25s ease;
++}
++.main-menu ul li a:hover::after {
++  width: 100%;
++}
++
++/* === CARD HOVER INTERACTIONS === */
++/* GPU acceleration for all cards */
++.destination-card,
++.package-card,
++.activity-card,
++.blog-card,
++.vs-blog-card,
++[class*="destination"][class*="item"],
++[class*="package"][class*="item"],
++[class*="activity"][class*="item"] {
++  will-change: transform;
++  transition: transform 0.35s ease, box-shadow 0.35s ease;
++}
++.destination-card:hover,
++[class*="destination"][class*="item"]:hover {
++  transform: translateY(-6px);
++  box-shadow: 0 16px 40px rgba(0,0,0,0.18) !important;
++}
++.destination-card .card-img,
++.destination-card img,
++[class*="destination"][class*="item"] img {
++  transition: transform 0.35s ease;
++  overflow: hidden;
++}
++.destination-card:hover img,
++[class*="destination"][class*="item"]:hover img {
++  transform: scale(1.06);
++}
++.package-card:hover,
++[class*="package"][class*="item"]:hover {
++  transform: translateY(-6px);
++  box-shadow: 0 16px 40px rgba(0,0,0,0.18) !important;
++}
++.package-card img,
++[class*="package"][class*="item"] img {
++  transition: transform 0.35s ease;
++}
++.package-card:hover img,
++[class*="package"][class*="item"]:hover img {
++  transform: scale(1.06);
++}
++/* Activity cards ÔÇö image zoom + green tint overlay */
++.activity-card,
++[class*="activity"][class*="item"] {
++  overflow: hidden;
++  position: relative;
++}
++.activity-card img,
++[class*="activity"][class*="item"] img {
++  transition: transform 0.35s ease;
++}
++.activity-card:hover img,
++[class*="activity"][class*="item"]:hover img {
++  transform: scale(1.06);
++}
++.activity-card::after,
++[class*="activity"][class*="item"]::after {
++  content: '';
++  position: absolute;
++  inset: 0;
++  background: rgba(30, 77, 43, 0);
++  transition: background 0.35s ease;
++  pointer-events: none;
++}
++.activity-card:hover::after,
++[class*="activity"][class*="item"]:hover::after {
++  background: rgba(30, 77, 43, 0.15);
++}
++/* Blog/journal cards */
++.blog-card:hover,
++.vs-blog-card:hover,
++[class*="blog"][class*="item"]:hover {
++  transform: translateY(-6px);
++  box-shadow: 0 16px 40px rgba(0,0,0,0.18) !important;
++}
++.blog-card img,
++.vs-blog-card img,
++[class*="blog"][class*="item"] img {
++  transition: transform 0.35s ease;
++}
++.blog-card:hover img,
++.vs-blog-card:hover img,
++[class*="blog"][class*="item"]:hover img {
++  transform: scale(1.06);
++}
++
++/* Also add hover to actual card class names from investigation report */
++.destination-box,
++.destination-box-2,
++.tour-package-box,
++.activities-box,
++.vs-blog-box {
++  will-change: transform;
++  transition: transform 0.35s ease, box-shadow 0.35s ease;
++}
++.destination-box:hover,
++.destination-box-2:hover {
++  transform: translateY(-6px);
++  box-shadow: 0 16px 40px rgba(0,0,0,0.18) !important;
++}
++.destination-box .destination-thumb img,
++.destination-box-2 .destination-thumb img {
++  transition: transform 0.35s ease;
++}
++.destination-box:hover .destination-thumb img,
++.destination-box-2:hover .destination-thumb img {
++  transform: scale(1.06);
++}
++.tour-package-box:hover {
++  transform: translateY(-6px);
++  box-shadow: 0 16px 40px rgba(0,0,0,0.18) !important;
++}
++.tour-package-box .tour-package-thumb img {
++  transition: transform 0.35s ease;
++}
++.tour-package-box:hover .tour-package-thumb img {
++  transform: scale(1.06);
++}
++.activities-box {
++  overflow: hidden;
++  position: relative;
++}
++.activities-box .activities-thumb img {
++  transition: transform 0.35s ease;
++}
++.activities-box:hover .activities-thumb img {
++  transform: scale(1.06);
++}
++.activities-box::after {
++  content: '';
++  position: absolute;
++  inset: 0;
++  background: rgba(30, 77, 43, 0);
++  transition: background 0.35s ease;
++  pointer-events: none;
++}
++.activities-box:hover::after {
++  background: rgba(30, 77, 43, 0.15);
++}
++.vs-blog-box:hover {
++  transform: translateY(-6px);
++  box-shadow: 0 16px 40px rgba(0,0,0,0.18) !important;
++}
++.vs-blog-box .blog-thumb img {
++  transition: transform 0.35s ease;
++}
++.vs-blog-box:hover .blog-thumb img {
++  transform: scale(1.06);
++}
++
++/* === FAB WHATSAPP PULSE === */
++@keyframes fabPulse {
++  0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.5); }
++  50% { transform: scale(1.12); box-shadow: 0 0 0 10px rgba(37, 211, 102, 0); }
++}
++.jts-fab--whatsapp {
++  animation: fabPulse 2.5s ease-in-out infinite;
++}
++.jts-fab--whatsapp:hover {
++  animation-play-state: paused;
++}
++@media (prefers-reduced-motion: reduce) {
++  .jts-fab--whatsapp { animation: none; }
++}
++

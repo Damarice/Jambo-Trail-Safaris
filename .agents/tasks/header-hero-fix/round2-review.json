@@ -1,0 +1,8 @@
+{
+  "verdict": "APPROVED",
+  "findings": [
+    "Mobile nav capitalize residue — jambo.css:1261 sets text-transform: capitalize on .vs-mobile-menu ul li a without !important. The Round 2 block overrides this via .vs-mobile-menu a with !important, but should be verified visually on mobile. If override doesn't hold, add .vs-mobile-menu ul li a { text-transform: none !important } explicitly to the Round 2 block.",
+    "Agent FAB links to email, not agent chat — jts-fab--agent uses href=\"mailto:info@jambotrailsafaris.com\", identical to the email FAB above it. Two adjacent buttons produce the same behaviour. If the intent was a live-chat widget or WhatsApp Business link, the href needs updating."
+  ],
+  "reviewDoc": "c:\\Users\\Damarice\\jambotrailsafaris website\\.agents\\tasks\\header-hero-fix\\round2-review.md"
+}
