@@ -4280,6 +4280,96 @@ nav a {
 .jts-fab--call:hover,
 .jts-fab--email:hover {
   background: #f5f5f5;
+}
+
+/* ==========================================================================
+   Phase 5 — Section colour consistency fixes
+   Approved palette: #FAF6EE (main), #F0E9D6 (alt), #1E4D2B (dark)
+   ========================================================================== */
+
+/* --- 6.1 Section background utility classes --- */
+.section-bg-main { background-color: #FAF6EE; }
+.section-bg-alt  { background-color: #F0E9D6; }
+.section-bg-dark { background-color: #1E4D2B; }
+
+/* --- 6.2 Kill the off-palette bg-cream → now maps to approved alt bg --- */
+.bg-cream {
+  background-color: #F0E9D6 !important;
+}
+
+/* --- 6.3 Kill the off-palette bg-third-theme-12 destinations tint ---
+   The 12% tint of the old #2e3f20 is replaced with the approved primary tint */
+.bg-third-theme-12 {
+  background-color: rgba(30,77,43,0.08) !important;
+}
+/* Destinations section gets full ivory bg instead of the tint */
+section#destinations {
+  background-color: #FAF6EE !important;
+}
+
+/* --- 6.4 Correct the CTA section dark background --- */
+section#cta {
+  background-color: #1E4D2B !important;
+}
+
+/* --- 6.5 Correct the merged why-choose section background --- */
+section#why-choose {
+  background-color: #1E4D2B !important;
+}
+
+/* --- 6.6 Body text on dark-bg sections --- */
+section#why-choose p,
+section#cta p {
+  color: rgba(255,255,255,0.80);
+}
+
+/* --- 6.7 Blog section alternate bg --- */
+section.blog-style1 {
+  background-color: #F0E9D6;
+}
+
+/* --- 6.8 Packages section alternate bg --- */
+section#packages {
+  background-color: #F0E9D6;
+}
+
+/* --- 6.9 Activities section main bg (overrides .bg-cream) --- */
+section#activities {
+  background-color: #FAF6EE !important;
+}
+
+/* --- 6.10 Gallery header strip --- */
+.jts-gallery-header {
+  background-color: #FAF6EE;
+  padding: 40px 20px;
+}
+
+/* --- 6.11 Consistent section padding for blog --- */
+section.blog-style1 {
+  padding-top: var(--section-spacing-md, 100px);
+  padding-bottom: var(--section-spacing-md, 100px);
+}
+
+/* --- 6.12 Phase 2 token corrections ---
+   Override the Phase 2 tokens that diverge from approved palette.
+   These declarations sit after the :root block so they win specificity. */
+:root {
+  --second-theme-color:   #1E4D2B;
+  --third-theme-color:    #1E4D2B;
+  --color-bg-dark:        #1E4D2B;
+  --bg-color-11:          #F0E9D6;
+  --color-cream:          #F0E9D6;
+  --color-text-heading:   #2a1c0c;
+  --color-text-body:      #5a4b3c;
+  --color-text-muted:     #5a4b3c;
+  --bg-color-2:           #1E4D2B;
+  --bg-color-3:           #1E4D2B;
+}
+
+/* Restored call and email FAB hover */
+.jts-fab--call:hover,
+.jts-fab--email:hover {
+  background: #f5f5f5;
   transform: scale(1.08);
   box-shadow: 0 6px 20px rgba(0,0,0,0.12);
 }
