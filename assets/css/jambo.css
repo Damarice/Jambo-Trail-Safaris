@@ -6759,3 +6759,25 @@ img {
 /* ---- Contact form ---- */
 .jts-contact-form .form-control { border-radius: 8px; border-color: #d9d2c8; background: #fdfaf5; padding: .65rem .9rem; }
 .jts-contact-form .form-control:focus { border-color: #1E4D2B; box-shadow: 0 0 0 .2rem rgba(30,77,43,.15); }
+
+/* ---- Blog sidebar ---- */
+.jts-sidebar-widget { background: #fff; border-radius: 12px; padding: 1.3rem; box-shadow: 0 3px 12px rgba(0,0,0,0.07); }
+.jts-sidebar-title { font-size: 1rem; font-weight: 700; color: #2a1c0c; border-bottom: 2px solid #1E4D2B; padding-bottom: .4rem; margin-bottom: 1rem; }
+.jts-sidebar-wa-card { text-align: center; }
+
+/* ---- Blog post cards on blog.html ---- */
+.vs-blog-box.style1 { background: #fff; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 18px rgba(0,0,0,0.08); margin-bottom: 1.5rem; display: flex; flex-direction: column; }
+.vs-blog-box.style1 .blog-thumb { overflow: hidden; height: 220px; }
+.vs-blog-box.style1 .blog-thumb img { width: 100%; height: 100%; object-fit: cover; transition: transform .4s; }
+.vs-blog-box.style1:hover .blog-thumb img { transform: scale(1.05); }
+.vs-blog-box.style1 .blog-content { padding: 1.2rem; }
+.vs-blog-box.style1 .blog-title { font-size: 1.05rem; font-weight: 700; color: #2a1c0c; margin-bottom: .4rem; }
+.vs-blog-box.style1 .blog-title a { color: inherit; text-decoration: none; }
+
+/* ---- Recent posts in sidebar ---- */
+.recent-post { display: flex; gap: .8rem; margin-bottom: .9rem; align-items: flex-start; }
+.recent-post .media-img { width: 70px; height: 55px; border-radius: 6px; overflow: hidden; flex-shrink: 0; }
+.recent-post .media-img img { width: 100%; height: 100%; object-fit: cover; }
+.recent-post .post-title { font-size: .85rem; font-weight: 600; color: #2a1c0c; }
+.recent-post .post-title a { color: inherit; text-decoration: none; }
+.recent-post .recent-post-meta { font-size: .75rem; color: #5a4b3c; margin-bottom: .2rem; }

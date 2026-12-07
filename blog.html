@@ -324,142 +324,50 @@
       </header>
       <!--================= Header Area end =================-->
 
-      <!--================= Breadcrumb Area start =================-->
-      <section class="vs-breadcrumb" data-bg-src="./assets/img/bg/breadcrumb-bg.jpg">
-        <img src="assets/img/icons/cloud.png" alt="vs-breadcrumb-icon" class="vs-breadcrumb-icon-1 animate-parachute">
-        <img src="assets/img/icons/ballon-sclation.png" alt="vs-breadcrumb-icon" class="vs-breadcrumb-icon-2 animate-parachute">
+      <!--================= Breadcrumb Hero =================-->
+      <section class="jts-breadcrumb-hero" style="background-image:url('assets/img/jts/acacia-park.jpg')">
         <div class="container">
-          <div class="row text-center">
-            <div class="col-12">
-              <div class="breadcrumb-content">
-                <h1 class="breadcrumb-title">Travel Journal</h1>
-              </div>
-              <div class="breadcrumb-menu">
-                <ul class="custom-ul">
-                  <li>
-                    <a href="index.html">Home</a>
-                  </li>
-                  <li>Journal</li>
-                </ul>
-              </div>
-            </div>
-          </div>
+          <h1 class="text-white">Travel Journal</h1>
+          <nav aria-label="breadcrumb"><ol class="breadcrumb justify-content-center">
+            <li class="breadcrumb-item"><a href="index.html" class="text-white">Home</a></li>
+            <li class="breadcrumb-item active text-white" aria-current="page">Journal</li>
+          </ol></nav>
         </div>
       </section>
-      <!--================= Breadcrumb Area end =================-->
+      <!--================= Breadcrumb Hero end =================-->
 
-      <!--================= Destination Area Start =================-->
-      <section class="vs-blog-wrapper space">
+      <!--================= Blog Section Start =================-->
+      <section class="jts-section" style="background:#FAF6EE">
         <div class="container">
-          <div class="row gx-3 g-5">
+          <div class="text-center mb-5">
+            <span class="sec-subtitle d-block mb-2">Our Stories</span>
+            <h2 class="sec-title">Stories, tips and guides from Kenya's parks and coast</h2>
+          </div>
+          <div class="row g-4">
             <div class="col-lg-8">
-              <div class="row g-4 gy-4 gy-sm-5"
-                   data-jts="posts" data-jts-card="post-row" data-jts-col="col-12">
-              </div>
+              <div class="row g-4" data-jts="posts" data-jts-card="post-card" data-jts-col="col-12"></div>
             </div>
             <div class="col-lg-4">
-              <div class="sidebar-area">
-                <div class="widget widget_search">
-                  <h5 class="widget_title title-shep">Search</h5>
-                  <form class="search-form">
-                    <input type="text" placeholder="Search here...">
-                    <button type="submit"><i class="far fa-search"></i></button>
-                  </form>
+              <aside class="jts-blog-sidebar">
+                <div class="jts-sidebar-widget mb-4">
+                  <h5 class="jts-sidebar-title">Recent Posts</h5>
+                  <div data-jts="posts" data-jts-card="recent-post"></div>
                 </div>
-                <div class="widget widget_recent-posts">
-                  <h5 class="widget_title title-shep">recent posts</h5>
-                  <div class="recent-post-wrap"
-                       data-jts="posts" data-jts-card="recent-post" data-jts-limit="3">
+                <div class="jts-sidebar-widget">
+                  <h5 class="jts-sidebar-title">Plan Your Safari</h5>
+                  <div class="jts-sidebar-wa-card">
+                    <p style="color:#5a4b3c;font-size:.9rem">Get a personalised quote in 24 hours.</p>
+                    <a href="https://wa.me/254711163396" class="jts-wa-btn w-100 justify-content-center" target="_blank" rel="noopener" style="display:flex">
+                      <i class="fa-brands fa-whatsapp"></i> WhatsApp Us
+                    </a>
                   </div>
                 </div>
-                <div class="widget widget_categories">
-                  <h5 class="widget_title title-shep">Categories</h5>
-                  <ul class="custom-ul">
-                    <li>
-                      <a href="blog.html">Safari Guides</a>
-                      <span>06</span>
-                    </li>
-                    <li>
-                      <a href="blog.html">Kenyan Coast</a>
-                      <span>08</span>
-                    </li>
-                    <li>
-                      <a href="blog.html">Wildlife</a>
-                      <span>15</span>
-                    </li>
-                    <li>
-                      <a href="blog.html">Trip Planning</a>
-                      <span>09</span>
-                    </li>
-                    <li>
-                      <a href="blog.html">Culture</a>
-                      <span>07</span>
-                    </li>
-                    <li>
-                      <a href="blog.html">Photography</a>
-                      <span>07</span>
-                    </li>
-                  </ul>
-                </div>
-                <div class="widget widget_meta">
-                  <h5 class="widget_title title-shep">Tags</h5>
-                  <div class="tagcloud">
-                    <a href="blog.html">Maasai Mara</a>
-                    <a href="blog.html">Amboseli</a>
-                    <a href="blog.html">Diani</a>
-                    <a href="blog.html">Migration</a>
-                    <a href="blog.html">Family Safari</a>
-                    <a href="blog.html">Birding</a>
-                    <a href="blog.html">Photography</a>
-                  </div>
-                </div>
-                <div class="widget">
-                  <h5 class="widget_title title-shep">Follow Us</h5>
-                  <div class="sidebar-gallery">
-                    <div class="gallery-box">
-                      <div class="post-thumb">
-                        <img src="assets/img/jts/wildebeest-migration.jpg" alt="The Great Migration" class="w-100">
-                      </div>
-                      <a href="assets/img/jts/wildebeest-migration.jpg" title="The Great Migration" class=""></a>
-                    </div>
-                    <div class="gallery-box">
-                      <div class="post-thumb">
-                        <img src="assets/img/jts/group-departure.jpg" alt="Departure day" class="w-100">
-                      </div>
-                      <a href="assets/img/jts/acacia-park.jpg" title="Acacia country" class=""></a>
-                    </div>
-                    <div class="gallery-box">
-                      <div class="post-thumb">
-                        <img src="assets/img/jts/group-friends.jpg" alt="Travellers on tour" class="w-100">
-                      </div>
-                      <a href="assets/img/jts/pool-coast.jpg" title="The Kenyan coast" class=""></a>
-                    </div>
-                    <div class="gallery-box">
-                      <div class="post-thumb">
-                        <img src="assets/img/jts/tour-buses.jpg" alt="Our tour fleet" class="w-100">
-                      </div>
-                      <a href="assets/img/jts/camel-desert.jpg" title="Samburu" class=""></a>
-                    </div>
-                    <div class="gallery-box">
-                      <div class="post-thumb">
-                        <img src="assets/img/jts/quad-bikes.jpg" alt="Quad biking near Naivasha" class="w-100">
-                      </div>
-                      <a href="assets/img/jts/camel-caravan.jpg" title="Arid country" class=""></a>
-                    </div>
-                    <div class="gallery-box">
-                      <div class="post-thumb">
-                        <img src="assets/img/jts/horse-riding.jpg" alt="Horse riding at Naivasha" class="w-100">
-                      </div>
-                      <a href="assets/img/jts/sea-cliff.jpg" title="The coast" class=""></a>
-                    </div>
-                  </div>
-                </div>
-              </div>
+              </aside>
             </div>
           </div>
         </div>
       </section>
-      <!--================= Activities Area end =================-->
+      <!--================= Blog Section End =================-->
     </main>
     <!-- ================= Footer Start ================= -->
     <footer class="vs-footer-style1 jts-footer-clean">

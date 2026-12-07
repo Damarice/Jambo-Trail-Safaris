@@ -324,59 +324,55 @@
       </header>
       <!--================= Header Area end =================-->
 
-      <!--================= Breadcrumb Area start =================-->
-      <section class="vs-breadcrumb" data-bg-src="./assets/img/bg/breadcrumb-bg.jpg">
-        <img src="assets/img/icons/cloud.png" alt="vs-breadcrumb-icon" class="vs-breadcrumb-icon-1 animate-parachute">
-        <img src="assets/img/icons/ballon-sclation.png" alt="vs-breadcrumb-icon" class="vs-breadcrumb-icon-2 animate-parachute">
+      <!--================= Breadcrumb Hero =================-->
+      <section class="jts-breadcrumb-hero" style="background-image:url('assets/img/jts/tour-buses.jpg')">
         <div class="container">
-          <div class="row text-center">
+          <h1 class="text-white">Frequently Asked Questions</h1>
+          <nav aria-label="breadcrumb"><ol class="breadcrumb justify-content-center">
+            <li class="breadcrumb-item"><a href="index.html" class="text-white">Home</a></li>
+            <li class="breadcrumb-item active text-white" aria-current="page">FAQs</li>
+          </ol></nav>
+        </div>
+      </section>
+      <!--================= Breadcrumb Hero end =================-->
+
+      <!--================= FAQ Area Start =================-->
+      <section class="jts-section" style="background-color:#FAF6EE;">
+        <div class="container">
+          <!-- Intro -->
+          <div class="row mb-5">
+            <div class="col-lg-8 mx-auto text-center">
+              <span class="sec-subtitle d-block mb-2">Quick Answers</span>
+              <h2 class="sec-title mb-3">Frequently Asked Questions</h2>
+              <p style="color:#5a4b3c;">Everything you need to know before you book. If you don't see your question here, send us a message on WhatsApp and we'll come back within a few hours.</p>
+            </div>
+          </div>
+          <!-- Accordion -->
+          <div class="row">
             <div class="col-12">
-              <div class="breadcrumb-content">
-                <h1 class="breadcrumb-title">Frequently Asked Questions</h1>
-              </div>
-              <div class="breadcrumb-menu">
-                <ul class="custom-ul">
-                  <li>
-                    <a href="index.html">Home</a>
-                  </li>
-                  <li>FAQ</li>
-                </ul>
-              </div>
+              <div class="accordion jts-faq-accordion" id="accordionFaq"
+                   data-jts="faqs" data-jts-card="faq-item" data-jts-open="true"></div>
             </div>
           </div>
         </div>
       </section>
-      <!--================= Breadcrumb Area end =================-->
+      <!--================= FAQ Area end =================-->
 
-      <!--================= FAQ Area Start =================-->
-      <section class="vs-faq space" data-bg-src="./assets/img/bg/404-faq.png">
+      <!--================= WhatsApp CTA Band =================-->
+      <section class="jts-wa-band">
         <div class="container">
-          <div class="row">
-            <div class="col-lg-auto mx-auto">
-              <div class="title-area text-center">
-                <span class="sec-subtitle text-capitalize fade-anim" data-direction="top">faq</span>
-                <h2 class="sec-title fade-anim" data-direction="bottom">
-                  Everything travellers ask us
-                </h2>
-              </div>
-            </div>
-          </div>
-          <div class="row g-3">
-            <div class="col-lg-6">
-              <div class="accordion accordion-style1" id="accordionLeft"
-                   data-jts="faqs" data-jts-card="faq-item" data-jts-slice="0,5" data-jts-open="true">
-              </div>
-            </div>
-            <div class="col-lg-6">
-              <div class="accordion accordion-style1" id="accordionRight"
-                   data-jts="faqs" data-jts-card="faq-item" data-jts-slice="5,9">
-              </div>
-            </div>
-          </div>
-          <div class="row space-top">
-            <div class="col-12">
-              <!-- TODO: replace these four figures with Jambo Trail Safaris' real numbers -->
-              <div class="counter-style1" data-bg-src="./assets/img/bg/counter-style1-bg.png">
+          <h3>Still have a question?</h3>
+          <p class="text-white mb-3">Our team is on WhatsApp and ready to help.</p>
+          <a href="https://wa.me/254711163396" class="jts-wa-btn" target="_blank" rel="noopener">
+            <i class="fa-brands fa-whatsapp"></i> Ask on WhatsApp
+          </a>
+        </div>
+      </section>
+      <!--================= WhatsApp CTA Band end =================-->
+
+      <!-- REMOVED: counter section below -->
+      <div class="d-none">
+          <div class="counter-style1" data-bg-src="./assets/img/bg/counter-style1-bg.png">
                 <div class="counter-thumb">
                   <img src="assets/img/counter/counter-style1-thumb.png" alt="counter-style1" class="w-100">
                 </div>
@@ -436,8 +432,7 @@
             </div>
           </div>
         </div>
-      </section>
-      <!--================= FAQ Area end =================-->
+      </div><!-- /.d-none -->
     </main>
     <!-- ================= Footer Start ================= -->
     <footer class="vs-footer-style1 jts-footer-clean">
