@@ -6039,3 +6039,473 @@ img {
     font-size: 0.95rem !important;
   }
 }
+
+/* ==========================================================================
+   JTS Destinations rebuild — comparison table, card grid, detail page
+   Appended. Do not edit existing rules above.
+   ========================================================================== */
+
+/* ------------------------------------------------------------------
+   Destination card (.jts-dest-card)
+   ------------------------------------------------------------------ */
+.jts-dest-card {
+  background: #ffffff;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 2px 12px rgba(30,77,43,.08);
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+.jts-dest-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 8px 28px rgba(30,77,43,.16);
+}
+.jts-dest-card__img {
+  margin: 0;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+.jts-dest-card__img img {
+  width: 100%;
+  height: 240px;
+  object-fit: cover;
+  display: block;
+  transition: transform .4s ease;
+}
+.jts-dest-card:hover .jts-dest-card__img img {
+  transform: scale(1.06);
+}
+.jts-dest-card__body {
+  padding: 20px 22px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex-grow: 1;
+}
+.jts-dest-card__name {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #2a1c0c;
+  margin: 0;
+  line-height: 1.3;
+}
+.jts-dest-card__name a {
+  color: inherit;
+  text-decoration: none;
+}
+.jts-dest-card__name a:hover {
+  color: #1E4D2B;
+}
+.jts-dest-card__duration {
+  font-size: .88rem;
+  color: #5a4b3c;
+  margin: 0;
+}
+.jts-dest-card__duration i {
+  margin-right: 4px;
+  color: #1E4D2B;
+}
+.jts-dest-card__price {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #1E4D2B;
+  margin: 4px 0 0;
+}
+.jts-dest-card__strapline {
+  font-size: .88rem;
+  color: #5a4b3c;
+  margin: 0;
+  flex-grow: 1;
+}
+.jts-dest-card__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 12px;
+  font-size: .9rem;
+  font-weight: 600;
+  color: #1E4D2B;
+  text-decoration: none;
+  border: 1.5px solid #1E4D2B;
+  border-radius: 6px;
+  padding: 6px 14px;
+  align-self: flex-start;
+  transition: background .2s, color .2s;
+}
+.jts-dest-card__link:hover {
+  background: #1E4D2B;
+  color: #ffffff;
+}
+
+/* ------------------------------------------------------------------
+   Comparison table (.jts-dest-compare-table)
+   ------------------------------------------------------------------ */
+.jts-dest-compare-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: .95rem;
+  color: #2a1c0c;
+}
+.jts-dest-compare-table thead th {
+  background: #1E4D2B;
+  color: #ffffff;
+  font-weight: 600;
+  padding: 12px 16px;
+  text-align: left;
+  white-space: nowrap;
+}
+.jts-dest-compare-table tbody tr:nth-child(even) {
+  background: #FAF6EE;
+}
+.jts-dest-compare-table tbody tr:nth-child(odd) {
+  background: #ffffff;
+}
+.jts-dest-compare-table tbody tr:hover {
+  background: #F0E9D6;
+}
+.jts-dest-compare-table td {
+  padding: 11px 16px;
+  border-bottom: 1px solid #e9e2d8;
+}
+.jts-dest-compare-table td a {
+  color: #2a1c0c;
+  font-weight: 500;
+  text-decoration: none;
+}
+.jts-dest-compare-table td a:hover {
+  color: #1E4D2B;
+}
+.jts-compare-price {
+  color: #1E4D2B;
+  font-weight: 700;
+}
+.jts-compare-wrap {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* ------------------------------------------------------------------
+   Detail page — hero (.jts-detail-hero)
+   ------------------------------------------------------------------ */
+.jts-detail-hero {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+}
+.jts-detail-hero__img {
+  width: 100%;
+  height: 480px;
+  object-fit: cover;
+  display: block;
+}
+@media (max-width: 767px) {
+  .jts-detail-hero__img {
+    height: 300px;
+  }
+}
+.jts-detail-hero__overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, rgba(0,0,0,.18) 0%, rgba(0,0,0,.55) 100%);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 32px 40px;
+}
+@media (max-width: 575px) {
+  .jts-detail-hero__overlay {
+    padding: 20px 18px;
+  }
+}
+.jts-detail-hero h1 {
+  color: #ffffff;
+  font-size: 2.4rem;
+  font-weight: 700;
+  margin: 0 0 12px;
+  line-height: 1.2;
+  text-shadow: 0 2px 8px rgba(0,0,0,.35);
+}
+@media (max-width: 575px) {
+  .jts-detail-hero h1 {
+    font-size: 1.5rem;
+  }
+}
+
+/* Price badge on hero */
+.jts-price-badge {
+  display: inline-block;
+  background: #1E4D2B;
+  color: #ffffff;
+  font-size: .9rem;
+  font-weight: 700;
+  border-radius: 6px;
+  padding: 6px 14px;
+  margin-bottom: 12px;
+  letter-spacing: .02em;
+}
+
+/* Stat pills row */
+.jts-stat-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 4px;
+}
+.jts-stat-pill {
+  background: rgba(255,255,255,.18);
+  border: 1px solid rgba(255,255,255,.45);
+  color: #ffffff;
+  border-radius: 20px;
+  padding: 5px 14px;
+  font-size: .82rem;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  backdrop-filter: blur(4px);
+  white-space: nowrap;
+}
+.jts-stat-pill i {
+  font-size: .78rem;
+  opacity: .9;
+}
+
+/* ------------------------------------------------------------------
+   Detail page — two-column layout wrapper
+   ------------------------------------------------------------------ */
+.jts-detail-wrap {
+  padding-top: 48px;
+  padding-bottom: 60px;
+}
+
+/* ------------------------------------------------------------------
+   Itinerary accordion (.jts-itinerary-day)
+   ------------------------------------------------------------------ */
+.jts-itinerary-day .accordion-button {
+  font-weight: 600;
+  color: #2a1c0c;
+  background: #FAF6EE;
+}
+.jts-itinerary-day .accordion-button:not(.collapsed) {
+  color: #1E4D2B;
+  background: #F0E9D6;
+  box-shadow: none;
+}
+.jts-itinerary-day .accordion-button::after {
+  filter: none;
+}
+.jts-itinerary-day .accordion-item {
+  border: 1px solid #e0d9ce;
+  border-radius: 8px;
+  margin-bottom: 8px;
+  overflow: hidden;
+}
+.jts-itinerary-day .accordion-body {
+  font-size: .92rem;
+  color: #5a4b3c;
+  line-height: 1.65;
+}
+.jts-day-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: #1E4D2B;
+  color: #ffffff;
+  font-size: .78rem;
+  font-weight: 700;
+  flex-shrink: 0;
+  margin-right: 10px;
+}
+
+/* ------------------------------------------------------------------
+   Inclusions / exclusions (.jts-inclusions)
+   ------------------------------------------------------------------ */
+.jts-inclusions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+@media (max-width: 575px) {
+  .jts-inclusions {
+    grid-template-columns: 1fr;
+  }
+}
+.jts-inclusions__col h5 {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #2a1c0c;
+  margin-bottom: 12px;
+}
+.jts-inclusions__list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.jts-inclusions__list li {
+  font-size: .9rem;
+  color: #5a4b3c;
+  padding: 5px 0;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  line-height: 1.5;
+}
+.jts-inclusions__list li i.inc {
+  color: #1E4D2B;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+.jts-inclusions__list li i.exc {
+  color: #c0392b;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+/* ------------------------------------------------------------------
+   Sticky sidebar quote card (.jts-sidebar-quote)
+   ------------------------------------------------------------------ */
+.jts-sidebar-quote {
+  background: #ffffff;
+  border: 1.5px solid #e0d9ce;
+  border-radius: 12px;
+  padding: 24px;
+  position: sticky;
+  top: 90px;
+}
+.jts-sidebar-quote__price {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #1E4D2B;
+  margin-bottom: 4px;
+}
+.jts-sidebar-quote__label {
+  font-size: .82rem;
+  color: #5a4b3c;
+  margin-bottom: 16px;
+}
+.jts-sidebar-quote__wa {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  background: #25D366;
+  color: #ffffff;
+  font-weight: 700;
+  font-size: .95rem;
+  border: none;
+  border-radius: 8px;
+  padding: 12px 16px;
+  text-decoration: none;
+  margin-bottom: 12px;
+  transition: background .2s;
+}
+.jts-sidebar-quote__wa:hover {
+  background: #1ebe59;
+  color: #ffffff;
+}
+.jts-sidebar-quote__enquire {
+  display: block;
+  text-align: center;
+  width: 100%;
+  background: #b05c14;
+  color: #ffffff;
+  font-weight: 600;
+  font-size: .9rem;
+  border-radius: 8px;
+  padding: 10px 16px;
+  text-decoration: none;
+  transition: background .2s;
+}
+.jts-sidebar-quote__enquire:hover {
+  background: #8f4610;
+  color: #ffffff;
+}
+.jts-sidebar-facts {
+  margin-top: 20px;
+  border-top: 1px solid #e0d9ce;
+  padding-top: 16px;
+}
+.jts-sidebar-facts dl {
+  margin: 0;
+}
+.jts-sidebar-facts dt {
+  font-size: .78rem;
+  font-weight: 600;
+  color: #1E4D2B;
+  text-transform: uppercase;
+  letter-spacing: .05em;
+  margin-top: 10px;
+}
+.jts-sidebar-facts dd {
+  font-size: .88rem;
+  color: #2a1c0c;
+  margin: 2px 0 0 0;
+}
+
+/* ------------------------------------------------------------------
+   WhatsApp CTA strip
+   ------------------------------------------------------------------ */
+.jts-wa-strip {
+  background: #1E4D2B;
+  padding: 40px 20px;
+  text-align: center;
+}
+.jts-wa-strip h2 {
+  color: #ffffff;
+  font-size: 1.6rem;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+.jts-wa-strip p {
+  color: rgba(255,255,255,.8);
+  font-size: 1rem;
+  margin-bottom: 24px;
+}
+.jts-wa-strip__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: #25D366;
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 1rem;
+  border-radius: 8px;
+  padding: 14px 28px;
+  text-decoration: none;
+  transition: background .2s;
+}
+.jts-wa-strip__btn:hover {
+  background: #1ebe59;
+  color: #ffffff;
+}
+
+/* ------------------------------------------------------------------
+   Destinations intro paragraph
+   ------------------------------------------------------------------ */
+.jts-dest-intro {
+  font-size: 1rem;
+  color: #5a4b3c;
+  max-width: 760px;
+  line-height: 1.7;
+}
+
+/* ------------------------------------------------------------------
+   Section headings on destinations page
+   ------------------------------------------------------------------ */
+.jts-section-heading {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #2a1c0c;
+  margin-bottom: 8px;
+}
+.jts-section-subhead {
+  font-size: .92rem;
+  color: #5a4b3c;
+  margin-bottom: 28px;
+}
