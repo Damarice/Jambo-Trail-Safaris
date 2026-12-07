@@ -5071,3 +5071,23 @@ section.blog-style1 { background-color: #F0E9D6 !important; }
 .jts-footer-clean .footer-copyright a {
   color: rgba(255,255,255,0.90) !important;
 }
+
+
+/* ==========================================================================
+   FOOTER BAR — definitive rule, no competing classes
+   ========================================================================== */
+.jts-footer-bar {
+  background-color: #111111 !important;
+  background-image: none !important;
+}
+.jts-footer-bar p,
+.jts-footer-bar a,
+.jts-footer-bar .footer-copyright,
+.jts-footer-bar ul li a {
+  color: rgba(255,255,255,0.72) !important;
+  text-transform: none !important;
+  font-size: 0.875rem;
+}
+.jts-footer-bar a:hover {
+  color: #ffffff !important;
+}
