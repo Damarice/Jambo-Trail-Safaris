@@ -3448,3 +3448,344 @@ label,
 #gallery {
   overflow-x: hidden;
 }
+
+/* ==========================================================================
+   Phase 4 — Header & Hero Visual Correction
+   All rules appended here. No existing rules deleted. Cascade order wins.
+   ========================================================================== */
+
+/* === Problem 1-A: Slim contact bar ===
+   Replaces the removed .header-top-wrap diagonal band.
+   Forest green background, slim ~36px height, text and icons ivory/white.
+   Hidden on mobile below md (keeps header uncluttered on small screens). */
+
+.jts-top-bar {
+  background-color: var(--color-primary);       /* #1E4D2B */
+  padding: 7px 0;
+  font-size: 0.8125rem;                         /* 13px */
+  font-family: var(--font-body);
+  color: rgba(255,255,255,0.90);
+  position: relative;
+  z-index: 2;
+}
+
+@media (max-width: 767px) {
+  .jts-top-bar { display: none; }              /* hidden below md */
+}
+
+.jts-top-bar__contact,
+.jts-top-bar__social {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);                         /* 16px */
+}
+
+.jts-top-bar__contact li,
+.jts-top-bar__social li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.jts-top-bar__contact i,
+.jts-top-bar__social i {
+  font-size: 0.75rem;
+  color: rgba(255,255,255,0.75);
+}
+
+.jts-top-bar__contact a {
+  color: rgba(255,255,255,0.90);
+  text-decoration: none;
+  transition: color var(--transition-fast);
+}
+
+.jts-top-bar__contact a:hover {
+  color: var(--color-accent);                   /* #b05c14 */
+}
+
+.jts-top-bar__social a {
+  color: rgba(255,255,255,0.75);
+  font-size: 0.875rem;
+  transition: color var(--transition-fast);
+  text-decoration: none;
+}
+
+.jts-top-bar__social a:hover {
+  color: #fff;
+}
+
+/* === Problem 1-C: Nav link padding — reduce excessive 56px top/bottom ===
+   style.css sets padding: 56px 20px on .menu-style1 links.
+   This override trims vertical padding so the transparent overlay nav
+   sits cleanly over the hero without consuming excessive vertical space. */
+
+.vs-header.layout1 .menu-style1 > ul > li > a {
+  padding: 28px 18px;                           /* was 56px top/bottom */
+}
+
+/* === Problem 1-D: Header CTA — override to CTA amber #b05c14 ===
+   The existing .jts-header-cta in Phase 2 Section 3 uses --color-primary.
+   The approved CTA token is --color-accent (#b05c14). */
+
+.jts-header-cta,
+.jt-nav__cta {
+  background: var(--color-accent);              /* #b05c14 */
+}
+
+.jts-header-cta:hover,
+.jt-nav__cta:hover {
+  background: var(--color-accent-dark);         /* #8C4810 */
+}
+
+/* Sticky nav Book/Enquire button also gets the CTA colour */
+#navbars .vs-btn.style10 {
+  background-color: var(--color-accent);        /* #b05c14 */
+  border-radius: var(--radius-sm);
+}
+
+#navbars .vs-btn.style10:hover {
+  background-color: var(--color-accent-dark);   /* #8C4810 */
+}
+
+/* === Problem 2-A: Remove full-image dark overlay from hero-layout1 ===
+   The existing Phase 1 rule .hero-layout1::before applies
+   rgba(42,28,12,0.72) across the entire section — that is what
+   darkens all three photographs. Setting display:none on a ::before
+   is not supported; we override it to have no visible background. */
+
+.hero-layout1::before {
+  background: none;                             /* removes the dark brown gradient */
+}
+
+/* === Problem 2-B: Replace per-slide overlay with localized text-side gradient ===
+   Old rule: 180deg bottom-heavy gradient up to 0.82 opacity (too dark).
+   New rule: left-to-right gradient covering only the left/text side,
+   fading to transparent at centre-right. Text remains readable; right
+   portion of photograph is fully clear. */
+
+.jts-hero-slide__bg::after {
+  background: linear-gradient(
+    to right,
+    rgba(0,0,0,0.65) 0%,
+    rgba(0,0,0,0.30) 50%,
+    rgba(0,0,0,0)    100%
+  );
+}
+
+/* === Problem 3-A: Reduce hero heading size ===
+   Old --text-hero: clamp(2.5rem, 6vw, 4.5rem) = 40–72px.
+   New:              clamp(2rem,   4vw, 3.5rem) = 32–56px.
+   Keeps headings prominent without dominating the photograph. */
+
+.hero-layout1 .sec-title {
+  font-size: clamp(2rem, 4vw, 3.5rem);
+}
+
+/* === Problem 3-B: Vertically centre slide content ===
+   Old: align-items: flex-end (content stuck to bottom).
+   New: center with padding to clear the search panel overlap. */
+
+.jts-hero-slide {
+  align-items: center;                          /* was flex-end */
+}
+
+.jts-hero-slide__content {
+  padding-bottom: calc(var(--space-3xl) + 80px); /* 64px + 80px search panel clearance */
+  padding-top: var(--space-3xl);                /* 64px */
+}
+
+/* === Problem 3-C: Reduce hero CTA button size ===
+   .vs-btn.style6 from style.css: font-size:20px, padding:20px 40px.
+   Refined to match the cleaner token-based button sizing. */
+
+.hero-layout1 .vs-btn.style6 {
+  font-size: var(--text-btn);                   /* 0.9375rem = 15px */
+  padding: 13px 28px;
+  background-color: var(--color-accent);        /* #b05c14 — matches CTA system */
+  border-radius: var(--radius-md);
+}
+
+.hero-layout1 .vs-btn.style6:hover {
+  background-color: var(--color-accent-dark);   /* #8C4810 */
+}
+
+/* Outline-white CTA */
+.hero-layout1 .vs-btn--outline-white {
+  font-size: var(--text-btn);                   /* 0.9375rem */
+  padding: 11px 26px;                           /* 2px less to account for 2px border */
+}
+
+/* CTA wrapper bottom margin */
+.hero-layout1 .jts-hero-slide__content .title-area .d-flex.mb-5 {
+  margin-bottom: var(--space-xl) !important;    /* 32px, was 48px */
+}
+
+/* === Problem 3-D: Refine hero arrows and pagination on lighter hero ===
+   Arrows: add a slightly stronger border to stay legible on bright photos.
+   Pagination: dots use cream colour — ensure they remain visible. */
+
+.jts-hero-prev,
+.jts-hero-next {
+  border-color: rgba(255,255,255,0.55);         /* slightly more opaque than the 0.4 default */
+  background: rgba(0,0,0,0.20);                 /* dark tint rather than white tint */
+}
+
+.jts-hero-prev:hover,
+.jts-hero-next:hover {
+  background: rgba(0,0,0,0.42);
+  border-color: rgba(255,255,255,0.80);
+}
+
+.hero-swiper-pagination .swiper-pagination-bullet {
+  background: rgba(255,255,255,0.65);           /* slightly more visible on bright photo */
+}
+
+.hero-swiper-pagination .swiper-pagination-bullet-active {
+  background: #fff;                             /* fully white active dot */
+  width: 28px;                                  /* pill shape unchanged */
+}
+
+/* === Problem 4-A: Search panel — remove layered container, single clean surface ===
+   style.css .search-box: outer frosted glass shell with 15px 16px padding.
+   style.css .search-box form: near-opaque white inner with 20px 35px padding.
+   Both layers are replaced here with a single clean white/ivory surface. */
+
+.search-box {
+  background: transparent;                      /* remove grey outer shell */
+  backdrop-filter: none;                        /* remove blur */
+  padding: 0;                                   /* remove outer padding */
+  border-radius: 0;
+}
+
+.search-box form {
+  background: #ffffff;                          /* clean white — no opacity */
+  border: none;                                 /* remove white border */
+  border-radius: var(--radius-md);              /* 14px */
+  padding: 20px 24px;                           /* reduced from 20px 35px */
+  box-shadow: 0 8px 32px rgba(0,0,0,0.18);      /* single clear shadow */
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: end;
+  gap: 0;
+}
+
+/* === Problem 4-B: Search form field groups — reduce padding ===
+   Per-field padding was 0 24px, totalling 75px per side with outer layers.
+   Now outer layers are removed; keep 0 16px per field for internal spacing. */
+
+.search-box form .form-group {
+  padding: 8px 16px;
+  border-right: 1px solid var(--color-border);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.search-box form .form-group:first-child {
+  padding-left: 8px;
+  border-left: none;
+}
+
+.search-box form .form-group:last-child {
+  padding-right: 8px;
+  border-right: none;
+}
+
+/* Labels inside the search form */
+.search-box form .form-label {
+  color: var(--color-text-heading);             /* #1A2410 */
+  font-size: 0.8125rem;
+  font-weight: var(--fw-nav);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: 2px;
+}
+
+/* Select dropdowns inside the search form */
+.search-box form .form-select {
+  border: none;
+  background: transparent;
+  color: var(--color-text-heading);
+  font-size: 0.9375rem;
+  font-weight: var(--fw-body-medium);
+  padding: 4px 0;
+  appearance: auto;
+  height: auto;
+}
+
+.search-box form .form-select:focus {
+  box-shadow: none;
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+/* === Problem 4-C: Search button — CTA amber, reduced sizing ===
+   .vs-btn.style4 from style.css: font-size:20px, padding:21px 33px.
+   Override within the search form to match CTA token and panel height. */
+
+.search-box form .vs-btn.style4 {
+  background-color: var(--color-accent);        /* #b05c14 */
+  color: #fff;
+  font-size: var(--text-btn);                   /* 0.9375rem */
+  padding: 12px 24px;
+  min-height: auto;
+  border-radius: var(--radius-sm);              /* 8px */
+  width: 100%;
+  transition: background-color var(--transition-fast);
+}
+
+.search-box form .vs-btn.style4::before,
+.search-box form .vs-btn.style4::after {
+  display: none;                                /* disable template pseudo-element flip effect */
+}
+
+.search-box form .vs-btn.style4:hover {
+  background-color: var(--color-accent-dark);   /* #8C4810 */
+  color: #fff;
+}
+
+/* === Problem 4-D: Search panel — mobile stacked layout ===
+   Below 768px: single-column layout, fields stack vertically,
+   each field gets a bottom border instead of a right border. */
+
+@media (max-width: 767.98px) {
+  .search-box form {
+    grid-template-columns: 1fr;
+    padding: 16px;
+    gap: 0;
+  }
+
+  .search-box form .form-group {
+    padding: 10px 8px;
+    border-right: none;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .search-box form .form-group:last-child {
+    border-bottom: none;
+    padding-top: 14px;
+  }
+
+  .search-box form .form-select {
+    appearance: auto;
+    padding: 6px 0;
+  }
+
+  .jts-hero-search-wrap {
+    bottom: 40px;                               /* reduce from 80px on mobile */
+  }
+}
+
+@media (max-width: 575.98px) {
+  .jts-hero-search-wrap {
+    bottom: 20px;
+  }
+
+  .search-box form {
+    border-radius: var(--radius-sm);
+  }
+}

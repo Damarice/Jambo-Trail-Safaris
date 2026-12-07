@@ -221,64 +221,37 @@
     =================-->
     <header class="vs-header layout1 jts-nav-transparent">
       <div class="sticky-wrapper position-relative">
-        <!-- Top bar: phone / email / social via data-jts-* -->
-        <div class="header-top-wrap">
+        <!-- Slim contact bar: forest green strip, phone+email left, social icons right -->
+        <div class="jts-top-bar">
           <div class="container custom-container">
-            <div class="row">
-              <div class="col-lg-12">
-                <div class="header-top">
-                  <div class="row g-3 justify-content-between align-items-center">
-                    <div class="col-md-6 d-none d-md-block">
-                      <div class="contact-info">
-                        <ul class="custom-ul">
-                          <li>
-                            <i class="fa-solid fa-phone-volume"></i>
-                            <a data-jts-href="tel:site.whatsapp" data-jts-text="site.phone"></a>
-                          </li>
-                          <li>
-                            <svg xmlns="http://www.w3.org/2000/svg" width="4" height="22" viewBox="0 0 4 22" fill="none">
-                              <line x1="0.75" y1="2.774e-08" x2="0.749999" y2="21.6114" stroke="white"
-                                stroke-opacity="0.3" stroke-width="1.5"></line>
-                              <line x1="3.5" y1="3.92926" x2="3.5" y2="17.682" stroke="white" stroke-opacity="0.3"></line>
-                            </svg>
-                          </li>
-                          <li>
-                            <i class="fa-solid fa-envelope"></i>
-                            <a data-jts-href="mailto:site.email" data-jts-text="site.email"></a>
-                          </li>
-                        </ul>
-                      </div>
-                    </div>
-                    <div class="col-md-6">
-                      <div class="social-share">
-                        <span class="info-share">Follow on:</span>
-                        <svg xmlns="http://www.w3.org/2000/svg" width="4" height="22" viewBox="0 0 4 22" fill="none">
-                          <line x1="0.75" y1="2.774e-08" x2="0.749999" y2="21.6114" stroke="white"
-                            stroke-opacity="0.3" stroke-width="1.5"></line>
-                          <line x1="3.5" y1="3.92941" x2="3.5" y2="17.6821" stroke="white" stroke-opacity="0.3"></line>
-                        </svg>
-                        <ul class="custom-ul">
-                          <li>
-                            <a href="https://x.com/" data-pending="social" title="X / Twitter — link coming soon" target="_blank" rel="noopener">
-                              <i class="fa-brands fa-x-twitter"></i>
-                            </a>
-                          </li>
-                          <li>
-                            <a href="https://www.facebook.com/" data-pending="social" title="Facebook — link coming soon" target="_blank" rel="noopener">
-                              <i class="fab fa-facebook-f"></i>
-                            </a>
-                          </li>
-                          <li>
-                            <a href="https://www.linkedin.com/" data-pending="social" title="LinkedIn — link coming soon" target="_blank" rel="noopener">
-                              <i class="fab fa-linkedin-in"></i>
-                            </a>
-                          </li>
-                        </ul>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
+            <div class="d-flex justify-content-between align-items-center">
+              <ul class="jts-top-bar__contact">
+                <li>
+                  <i class="fa-solid fa-phone-volume"></i>
+                  <a data-jts-href="tel:site.whatsapp" data-jts-text="site.phone"></a>
+                </li>
+                <li>
+                  <i class="fa-solid fa-envelope"></i>
+                  <a data-jts-href="mailto:site.email" data-jts-text="site.email"></a>
+                </li>
+              </ul>
+              <ul class="jts-top-bar__social">
+                <li>
+                  <a href="https://x.com/" data-pending="social" title="X / Twitter — link coming soon" target="_blank" rel="noopener">
+                    <i class="fa-brands fa-x-twitter"></i>
+                  </a>
+                </li>
+                <li>
+                  <a href="https://www.facebook.com/" data-pending="social" title="Facebook — link coming soon" target="_blank" rel="noopener">
+                    <i class="fab fa-facebook-f"></i>
+                  </a>
+                </li>
+                <li>
+                  <a href="https://www.linkedin.com/" data-pending="social" title="LinkedIn — link coming soon" target="_blank" rel="noopener">
+                    <i class="fab fa-linkedin-in"></i>
+                  </a>
+                </li>
+              </ul>
             </div>
           </div>
         </div>
