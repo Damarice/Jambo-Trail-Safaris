@@ -201,7 +201,7 @@
     {
       id: "maasai-mara", name: "Maasai Mara", region: "Narok",
       strapline: "The Great Migration", featured: true,
-      fromPriceKes: 42500, durationText: '3–5 days',
+      fromPriceKes: 42500, durationText: '3 days',
       url: 'destination-details.html?destination=maasai-mara',
       image: "assets/img/jts/wildebeest-migration.jpg",
       alt: "Wildebeest on the Maasai Mara",
@@ -310,9 +310,9 @@
     {
       id: "diani-beach", name: "Diani Beach", region: "Kwale",
       strapline: "White sand & reef", featured: true,
-      fromPriceKes: 28900, durationText: '3–5 days',
+      fromPriceKes: 28900, durationText: '3 days',
       url: 'destination-details.html?destination=diani-beach',
-      image: "assets/img/jts/pool-coast.jpg",
+      image: "assets/img/jts/sea-cliff.jpg",
       alt: "The Diani coast",
       mapQuery: "Diani Beach, Kwale County, Kenya", mapZoom: 12,
       detail: {
@@ -420,7 +420,7 @@
       strapline: "Flamingos & rhino",
       fromPriceKes: 25000, durationText: '2–3 days',
       url: 'destination-details.html?destination=lake-nakuru',
-      image: "assets/img/jts/horse-riding.jpg",
+      image: "assets/img/jts/rhino-scenery-tree-tsavo-west-national-park.jpg",
       alt: "Grassland at Lake Nakuru",
       mapQuery: "Lake Nakuru National Park, Kenya", mapZoom: 11,
       detail: {
@@ -517,7 +517,7 @@
       strapline: "Swahili heritage",
       fromPriceKes: 45000, durationText: '3–5 days',
       url: 'destination-details.html?destination=lamu-island',
-      image: "assets/img/jts/Lamu-Island-in-Kenya-offers-a-captivating-blend-of-Swahili-heritage-and-pristine-natural-beauty.jpg",
+      image: "assets/img/jts/camel-caravan.jpg",
       alt: "The coast at Lamu",
       mapQuery: "Lamu Old Town, Lamu Island, Kenya", mapZoom: 12,
       detail: {
@@ -565,7 +565,7 @@
       strapline: "Trekking & peaks",
       fromPriceKes: 32000, durationText: '4–5 days',
       url: 'destination-details.html?destination=mount-kenya',
-      image: "assets/img/jts/mount-kenya-getty.jpg",
+      image: "assets/img/jts/acacia-park.jpg",
       alt: "Mount Kenya",
       mapQuery: "Mount Kenya National Park, Kenya", mapZoom: 10,
       detail: {
@@ -613,7 +613,7 @@
       strapline: "Marine park",
       fromPriceKes: 22000, durationText: '3 days',
       url: 'destination-details.html?destination=watamu',
-      image: "assets/img/jts/pool-friends.jpg",
+      image: "assets/img/jts/sea-cliff.jpg",
       alt: "The reef at Watamu",
       mapQuery: "Watamu Marine National Park, Kenya", mapZoom: 12,
       detail: {
@@ -660,8 +660,8 @@
       strapline: "Boats & Crescent Island",
       fromPriceKes: 16500, durationText: '2 days',
       url: 'destination-details.html?destination=lake-naivasha',
-      image: "assets/img/jts/quad-bikes.jpg",
-      alt: "Quad biking near Lake Naivasha",
+      image: "assets/img/jts/acacia-park.jpg",
+      alt: "Acacia country at Lake Naivasha",
       mapQuery: "Lake Naivasha, Kenya", mapZoom: 11,
       detail: {
         heroTitle: "Lake Naivasha",
@@ -838,7 +838,7 @@
       title: "3 Days Diani Beach Escape by Road",
       destinationId: "diani-beach", location: "Diani, Kwale",
       days: 3, price: 28900, was: 34500, featured: true,
-      image: "assets/img/jts/pool-coast.jpg",
+      image: "assets/img/jts/sea-cliff.jpg",
       alt: "3 Days Diani Beach Escape by Road"
     },
     {
@@ -847,7 +847,7 @@
       title: "2 Days Naivasha & Hell's Gate Getaway",
       destinationId: "lake-naivasha", location: "Naivasha, Nakuru",
       days: 2, price: 16500, was: 21000, featured: true,
-      image: "assets/img/jts/quad-bikes.jpg",
+      image: "assets/img/jts/acacia-park.jpg",
       alt: "2 Days Naivasha and Hell's Gate Getaway"
     },
     {
@@ -1003,7 +1003,7 @@
     },
     {
       id: "cultural-visits", title: "Cultural visits", strapline: "Maasai & Samburu",
-      image: "assets/img/jts/group-friends.jpg", alt: "Cultural visits"
+      image: "assets/img/jts/guides.jpg", alt: "Cultural visits"
     }
   ];
 

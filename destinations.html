@@ -349,53 +349,261 @@
       <!--================= Breadcrumb Area end =================-->
 
       <!--================= Destinations Page =================-->
-      <section class="vs-destination space" style="background:#FAF6EE;">
+      <section class="jts-section" style="background:#FAF6EE;">
         <div class="container">
 
           <!-- Page intro -->
           <div class="row justify-content-center mb-5">
-            <div class="col-lg-8 text-center">
+            <div class="col-lg-10 text-center">
               <span class="sec-subtitle">where we go</span>
               <h1 class="sec-title mt-2 mb-3">Safari Destinations in Kenya</h1>
-              <p style="color:#5a4b3c;font-size:1rem;line-height:1.7;">
-                Customized wildlife safaris and coast holidays across Kenya and East Africa.
-                All prices are starting prices per person — your exact quote is confirmed on WhatsApp before any payment.
+              <p style="color:#5a4b3c;font-size:1.05rem;line-height:1.7;">
+                Explore Kenya's most spectacular wildlife reserves and pristine coastal beaches. 
+                Every destination offers unique experiences, from witnessing the Great Migration in the Maasai Mara 
+                to relaxing on the white sands of Diani Beach. All prices shown are starting rates per person — 
+                your exact quote will be confirmed before booking.
               </p>
             </div>
           </div>
 
-          <!-- Comparison table -->
-          <div class="jts-compare-wrap mb-5">
-            <h2 class="jts-section-heading mb-3">All destinations at a glance</h2>
-            <div style="overflow-x:auto;">
-              <table class="jts-dest-compare-table">
-                <thead>
-                  <tr>
-                    <th>Destination</th>
-                    <th>Duration</th>
-                    <th>From (per person)</th>
-                  </tr>
-                </thead>
-                <tbody data-jts="destinations" data-jts-card="destination-row">
-                </tbody>
-              </table>
+          <!-- Destinations grid with PRICING -->
+          <div class="row g-4 mb-5">
+            <!-- Maasai Mara -->
+            <div class="col-md-6 col-lg-4">
+              <div class="jts-dest-card">
+                <div class="jts-dest-card__img">
+                  <img src="assets/img/jts/wildebeest-migration.jpg" alt="Maasai Mara" class="w-100">
+                  <div class="jts-dest-card__overlay"></div>
+                </div>
+                <div class="jts-dest-card__content">
+                  <div class="jts-dest-card__header">
+                    <h3 class="jts-dest-card__title">Maasai Mara</h3>
+                    <p class="jts-dest-card__strapline">The Great Migration</p>
+                  </div>
+                  <div class="jts-dest-card__price">
+                    <span class="jts-dest-card__price-label">From</span>
+                    <span class="jts-dest-card__price-amount">KSh 42,500</span>
+                    <span class="jts-dest-card__price-unit">per person</span>
+                  </div>
+                  <p class="jts-dest-card__duration"><i class="far fa-clock"></i> 3 days</p>
+                  <a href="destination-details.html?destination=maasai-mara" class="jts-dest-card__btn">Explore Destination</a>
+                </div>
+              </div>
+            </div>
+
+            <!-- Amboseli -->
+            <div class="col-md-6 col-lg-4">
+              <div class="jts-dest-card">
+                <div class="jts-dest-card__img">
+                  <img src="assets/img/jts/acacia-park.jpg" alt="Amboseli" class="w-100">
+                  <div class="jts-dest-card__overlay"></div>
+                </div>
+                <div class="jts-dest-card__content">
+                  <div class="jts-dest-card__header">
+                    <h3 class="jts-dest-card__title">Amboseli</h3>
+                    <p class="jts-dest-card__strapline">Elephants & Kilimanjaro</p>
+                  </div>
+                  <div class="jts-dest-card__price">
+                    <span class="jts-dest-card__price-label">From</span>
+                    <span class="jts-dest-card__price-amount">KSh 49,000</span>
+                    <span class="jts-dest-card__price-unit">per person</span>
+                  </div>
+                  <p class="jts-dest-card__duration"><i class="far fa-clock"></i> 4 days</p>
+                  <a href="destination-details.html?destination=amboseli" class="jts-dest-card__btn">Explore Destination</a>
+                </div>
+              </div>
+            </div>
+
+            <!-- Diani Beach -->
+            <div class="col-md-6 col-lg-4">
+              <div class="jts-dest-card">
+                <div class="jts-dest-card__img">
+                  <img src="assets/img/jts/sea-cliff.jpg" alt="Diani Beach" class="w-100">
+                  <div class="jts-dest-card__overlay"></div>
+                </div>
+                <div class="jts-dest-card__content">
+                  <div class="jts-dest-card__header">
+                    <h3 class="jts-dest-card__title">Diani Beach</h3>
+                    <p class="jts-dest-card__strapline">White sand & reef</p>
+                  </div>
+                  <div class="jts-dest-card__price">
+                    <span class="jts-dest-card__price-label">From</span>
+                    <span class="jts-dest-card__price-amount">KSh 28,900</span>
+                    <span class="jts-dest-card__price-unit">per person</span>
+                  </div>
+                  <p class="jts-dest-card__duration"><i class="far fa-clock"></i> 3 days</p>
+                  <a href="destination-details.html?destination=diani-beach" class="jts-dest-card__btn">Explore Destination</a>
+                </div>
+              </div>
+            </div>
+
+            <!-- Samburu -->
+            <div class="col-md-6 col-lg-4">
+              <div class="jts-dest-card">
+                <div class="jts-dest-card__img">
+                  <img src="assets/img/jts/Samburu_National_Reserve_Kenya.jpg" alt="Samburu" class="w-100">
+                  <div class="jts-dest-card__overlay"></div>
+                </div>
+                <div class="jts-dest-card__content">
+                  <div class="jts-dest-card__header">
+                    <h3 class="jts-dest-card__title">Samburu</h3>
+                    <p class="jts-dest-card__strapline">The Special Five</p>
+                  </div>
+                  <div class="jts-dest-card__price">
+                    <span class="jts-dest-card__price-label">From</span>
+                    <span class="jts-dest-card__price-amount">KSh 38,000</span>
+                    <span class="jts-dest-card__price-unit">per person</span>
+                  </div>
+                  <p class="jts-dest-card__duration"><i class="far fa-clock"></i> 3 days</p>
+                  <a href="destination-details.html?destination=samburu" class="jts-dest-card__btn">Explore Destination</a>
+                </div>
+              </div>
+            </div>
+
+            <!-- Lake Nakuru -->
+            <div class="col-md-6 col-lg-4">
+              <div class="jts-dest-card">
+                <div class="jts-dest-card__img">
+                  <img src="assets/img/jts/rhino-scenery-tree-tsavo-west-national-park.jpg" alt="Lake Nakuru" class="w-100">
+                  <div class="jts-dest-card__overlay"></div>
+                </div>
+                <div class="jts-dest-card__content">
+                  <div class="jts-dest-card__header">
+                    <h3 class="jts-dest-card__title">Lake Nakuru</h3>
+                    <p class="jts-dest-card__strapline">Flamingos & rhino</p>
+                  </div>
+                  <div class="jts-dest-card__price">
+                    <span class="jts-dest-card__price-label">From</span>
+                    <span class="jts-dest-card__price-amount">KSh 25,000</span>
+                    <span class="jts-dest-card__price-unit">per person</span>
+                  </div>
+                  <p class="jts-dest-card__duration"><i class="far fa-clock"></i> 2–3 days</p>
+                  <a href="destination-details.html?destination=lake-nakuru" class="jts-dest-card__btn">Explore Destination</a>
+                </div>
+              </div>
+            </div>
+
+            <!-- Tsavo -->
+            <div class="col-md-6 col-lg-4">
+              <div class="jts-dest-card">
+                <div class="jts-dest-card__img">
+                  <img src="assets/img/jts/T-East.jpg" alt="Tsavo" class="w-100">
+                  <div class="jts-dest-card__overlay"></div>
+                </div>
+                <div class="jts-dest-card__content">
+                  <div class="jts-dest-card__header">
+                    <h3 class="jts-dest-card__title">Tsavo</h3>
+                    <p class="jts-dest-card__strapline">Red elephants</p>
+                  </div>
+                  <div class="jts-dest-card__price">
+                    <span class="jts-dest-card__price-label">From</span>
+                    <span class="jts-dest-card__price-amount">KSh 35,000</span>
+                    <span class="jts-dest-card__price-unit">per person</span>
+                  </div>
+                  <p class="jts-dest-card__duration"><i class="far fa-clock"></i> 3–4 days</p>
+                  <a href="destination-details.html?destination=tsavo" class="jts-dest-card__btn">Explore Destination</a>
+                </div>
+              </div>
+            </div>
+
+            <!-- Lake Naivasha -->
+            <div class="col-md-6 col-lg-4">
+              <div class="jts-dest-card">
+                <div class="jts-dest-card__img">
+                  <img src="assets/img/jts/acacia-park.jpg" alt="Lake Naivasha" class="w-100">
+                  <div class="jts-dest-card__overlay"></div>
+                </div>
+                <div class="jts-dest-card__content">
+                  <div class="jts-dest-card__header">
+                    <h3 class="jts-dest-card__title">Lake Naivasha</h3>
+                    <p class="jts-dest-card__strapline">Boats & Crescent Island</p>
+                  </div>
+                  <div class="jts-dest-card__price">
+                    <span class="jts-dest-card__price-label">From</span>
+                    <span class="jts-dest-card__price-amount">KSh 16,500</span>
+                    <span class="jts-dest-card__price-unit">per person</span>
+                  </div>
+                  <p class="jts-dest-card__duration"><i class="far fa-clock"></i> 2 days</p>
+                  <a href="destination-details.html?destination=lake-naivasha" class="jts-dest-card__btn">Explore Destination</a>
+                </div>
+              </div>
+            </div>
+
+            <!-- Lamu Island -->
+            <div class="col-md-6 col-lg-4">
+              <div class="jts-dest-card">
+                <div class="jts-dest-card__img">
+                  <img src="assets/img/jts/camel-caravan.jpg" alt="Lamu Island" class="w-100">
+                  <div class="jts-dest-card__overlay"></div>
+                </div>
+                <div class="jts-dest-card__content">
+                  <div class="jts-dest-card__header">
+                    <h3 class="jts-dest-card__title">Lamu Island</h3>
+                    <p class="jts-dest-card__strapline">Swahili heritage</p>
+                  </div>
+                  <div class="jts-dest-card__price">
+                    <span class="jts-dest-card__price-label">From</span>
+                    <span class="jts-dest-card__price-amount">KSh 45,000</span>
+                    <span class="jts-dest-card__price-unit">per person</span>
+                  </div>
+                  <p class="jts-dest-card__duration"><i class="far fa-clock"></i> 3–5 days</p>
+                  <a href="destination-details.html?destination=lamu-island" class="jts-dest-card__btn">Explore Destination</a>
+                </div>
+              </div>
+            </div>
+
+            <!-- Mount Kenya -->
+            <div class="col-md-6 col-lg-4">
+              <div class="jts-dest-card">
+                <div class="jts-dest-card__img">
+                  <img src="assets/img/jts/acacia-park.jpg" alt="Mount Kenya" class="w-100">
+                  <div class="jts-dest-card__overlay"></div>
+                </div>
+                <div class="jts-dest-card__content">
+                  <div class="jts-dest-card__header">
+                    <h3 class="jts-dest-card__title">Mount Kenya</h3>
+                    <p class="jts-dest-card__strapline">Trekking & peaks</p>
+                  </div>
+                  <div class="jts-dest-card__price">
+                    <span class="jts-dest-card__price-label">From</span>
+                    <span class="jts-dest-card__price-amount">KSh 32,000</span>
+                    <span class="jts-dest-card__price-unit">per person</span>
+                  </div>
+                  <p class="jts-dest-card__duration"><i class="far fa-clock"></i> 4–5 days</p>
+                  <a href="destination-details.html?destination=mount-kenya" class="jts-dest-card__btn">Explore Destination</a>
+                </div>
+              </div>
+            </div>
+
+            <!-- Watamu -->
+            <div class="col-md-6 col-lg-4">
+              <div class="jts-dest-card">
+                <div class="jts-dest-card__img">
+                  <img src="assets/img/jts/sea-cliff.jpg" alt="Watamu" class="w-100">
+                  <div class="jts-dest-card__overlay"></div>
+                </div>
+                <div class="jts-dest-card__content">
+                  <div class="jts-dest-card__header">
+                    <h3 class="jts-dest-card__title">Watamu</h3>
+                    <p class="jts-dest-card__strapline">Marine park</p>
+                  </div>
+                  <div class="jts-dest-card__price">
+                    <span class="jts-dest-card__price-label">From</span>
+                    <span class="jts-dest-card__price-amount">KSh 22,000</span>
+                    <span class="jts-dest-card__price-unit">per person</span>
+                  </div>
+                  <p class="jts-dest-card__duration"><i class="far fa-clock"></i> 3 days</p>
+                  <a href="destination-details.html?destination=watamu" class="jts-dest-card__btn">Explore Destination</a>
+                </div>
+              </div>
             </div>
           </div>
 
-          <!-- Card grid -->
-          <h2 class="jts-section-heading mb-4">Pick your destination</h2>
-          <div class="row g-4"
-               data-jts="destinations"
-               data-jts-card="destination-card"
-               data-jts-col="col-sm-6 col-lg-4">
-          </div>
-
           <!-- Bottom WhatsApp CTA -->
-          <div class="jts-wa-cta mt-5 text-center">
-            <p style="font-size:1.05rem;color:#FAF6EE;margin-bottom:1rem;">
-              Not sure which destination is right for you?
-            </p>
-            <a href="https://wa.me/254711163396?text=Hi%2C+I%27d+like+help+choosing+a+destination" target="_blank" rel="noopener" class="jts-wa-cta__btn">
+          <div class="text-center p-5" style="background:#1E4D2B;border-radius:15px;">
+            <h3 class="text-white mb-3">Not sure which destination is right for you?</h3>
+            <p class="text-white mb-4" style="opacity:0.9;">Our safari experts are on WhatsApp ready to help you choose the perfect adventure.</p>
+            <a href="https://wa.me/254711163396?text=Hi%2C+I%27d+like+help+choosing+a+destination" target="_blank" rel="noopener" class="vs-btn style6">
               <i class="fa-brands fa-whatsapp"></i> Ask us on WhatsApp
             </a>
           </div>
