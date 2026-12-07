@@ -114,40 +114,36 @@
         '</div>';
     },
 
-    /* Destinations page card. */
+    /* Destinations page card — full-bleed image with overlay price badge */
     "destination-card": function (d) {
-      var price = d.fromPriceKes
-        ? 'From KSh ' + Number(d.fromPriceKes).toLocaleString('en-KE')
-        : '';
+      var priceNum = d.fromPriceKes ? Number(d.fromPriceKes) : 0;
+      var priceStr = priceNum ? 'From KSh\u00a0' + priceNum.toLocaleString() : '';
+      var url = d.url || ('destination-details.html?destination=' + d.id);
       return '' +
-        '<div class="jts-dest-card">' +
-          '<figure class="jts-dest-card__img">' +
+        '<a class="jts-dest-card" href="' + esc(url) + '">' +
+          '<div class="jts-dest-card__img-wrap">' +
             '<img src="' + esc(d.image) + '" alt="' + esc(d.alt) + '" loading="lazy">' +
-          '</figure>' +
-          '<div class="jts-dest-card__body">' +
-            '<h3 class="jts-dest-card__name">' +
-              '<a href="' + esc(d.url || ('destination-details.html?destination=' + d.id)) + '">' +
-                esc(d.name) +
-              '</a>' +
-            '</h3>' +
-            (d.durationText ? '<p class="jts-dest-card__duration"><i class="fa-regular fa-clock"></i> ' + esc(d.durationText) + '</p>' : '') +
-            (price ? '<p class="jts-dest-card__price">' + esc(price) + '</p>' : '') +
-            '<p class="jts-dest-card__strapline">' + esc(d.strapline) + '</p>' +
-            '<a class="jts-dest-card__link" href="' + esc(d.url || ('destination-details.html?destination=' + d.id)) + '">View packages <i class="fa-solid fa-arrow-right"></i></a>' +
+            (priceStr ? '<span class="jts-dest-card__price-badge">' + esc(priceStr) + '</span>' : '') +
+            (d.durationText ? '<span class="jts-dest-card__dur-badge"><i class="fa-regular fa-clock"></i>&nbsp;' + esc(d.durationText) + '</span>' : '') +
           '</div>' +
-        '</div>';
+          '<div class="jts-dest-card__body">' +
+            '<h3 class="jts-dest-card__name">' + esc(d.name) + '</h3>' +
+            '<p class="jts-dest-card__strapline">' + esc(d.strapline) + '</p>' +
+            '<span class="jts-dest-card__cta">View packages <i class="fa-solid fa-arrow-right"></i></span>' +
+          '</div>' +
+        '</a>';
     },
 
     /* Destinations compare table row. */
     "destination-row": function (d) {
-      var price = d.fromPriceKes
-        ? 'KSh ' + Number(d.fromPriceKes).toLocaleString('en-KE')
-        : '—';
+      var priceNum = d.fromPriceKes ? Number(d.fromPriceKes) : 0;
+      var priceStr = priceNum ? 'KSh\u00a0' + priceNum.toLocaleString() : '\u2014';
+      var url = d.url || ('destination-details.html?destination=' + d.id);
       return '' +
         '<tr class="jts-compare-row">' +
-          '<td><a href="' + esc(d.url || ('destination-details.html?destination=' + d.id)) + '">' + esc(d.name) + '</a></td>' +
-          '<td>' + esc(d.durationText || '—') + '</td>' +
-          '<td class="jts-compare-price">' + esc(price) + '</td>' +
+          '<td><a href="' + esc(url) + '">' + esc(d.name) + '</a></td>' +
+          '<td>' + esc(d.durationText || '\u2014') + '</td>' +
+          '<td class="jts-compare-price">' + esc(priceStr) + '</td>' +
         '</tr>';
     },
 
