@@ -116,16 +116,39 @@
 
     /* Destinations page card. */
     "destination-card": function (d) {
+      var price = d.fromPriceKes
+        ? 'From KSh ' + Number(d.fromPriceKes).toLocaleString('en-KE')
+        : '';
       return '' +
-        '<div class="destination-box-2">' +
-          '<figure class="destination-thumb">' +
-            '<img src="' + esc(d.image) + '" alt="' + esc(d.alt) + '" class="w-100">' +
+        '<div class="jts-dest-card">' +
+          '<figure class="jts-dest-card__img">' +
+            '<img src="' + esc(d.image) + '" alt="' + esc(d.alt) + '" loading="lazy">' +
           '</figure>' +
-          '<div class="destination-content">' +
-            '<h5 class="title"><a href="' + esc(d.url) + '">' + esc(d.name) + '</a></h5>' +
-            '<span class="info">' + esc(d.strapline) + '</span>' +
+          '<div class="jts-dest-card__body">' +
+            '<h3 class="jts-dest-card__name">' +
+              '<a href="' + esc(d.url || ('destination-details.html?destination=' + d.id)) + '">' +
+                esc(d.name) +
+              '</a>' +
+            '</h3>' +
+            (d.durationText ? '<p class="jts-dest-card__duration"><i class="fa-regular fa-clock"></i> ' + esc(d.durationText) + '</p>' : '') +
+            (price ? '<p class="jts-dest-card__price">' + esc(price) + '</p>' : '') +
+            '<p class="jts-dest-card__strapline">' + esc(d.strapline) + '</p>' +
+            '<a class="jts-dest-card__link" href="' + esc(d.url || ('destination-details.html?destination=' + d.id)) + '">View packages <i class="fa-solid fa-arrow-right"></i></a>' +
           '</div>' +
         '</div>';
+    },
+
+    /* Destinations compare table row. */
+    "destination-row": function (d) {
+      var price = d.fromPriceKes
+        ? 'KSh ' + Number(d.fromPriceKes).toLocaleString('en-KE')
+        : '—';
+      return '' +
+        '<tr class="jts-compare-row">' +
+          '<td><a href="' + esc(d.url || ('destination-details.html?destination=' + d.id)) + '">' + esc(d.name) + '</a></td>' +
+          '<td>' + esc(d.durationText || '—') + '</td>' +
+          '<td class="jts-compare-price">' + esc(price) + '</td>' +
+        '</tr>';
     },
 
     /* Home page package slide. */

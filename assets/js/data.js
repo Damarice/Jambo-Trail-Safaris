@@ -201,6 +201,8 @@
     {
       id: "maasai-mara", name: "Maasai Mara", region: "Narok",
       strapline: "The Great Migration", featured: true,
+      fromPriceKes: 42500, durationText: '3–5 days',
+      url: 'destination-details.html?destination=maasai-mara',
       image: "assets/img/jts/wildebeest-migration.jpg",
       alt: "Wildebeest on the Maasai Mara",
       mapQuery: "Maasai Mara National Reserve, Kenya", mapZoom: 9,
@@ -255,6 +257,8 @@
     {
       id: "amboseli", name: "Amboseli", region: "Kajiado",
       strapline: "Elephants & Kilimanjaro", featured: true,
+      fromPriceKes: 49000, durationText: '4 days',
+      url: 'destination-details.html?destination=amboseli',
       image: "assets/img/jts/acacia-park.jpg",
       alt: "Acacia country in Amboseli",
       mapQuery: "Amboseli National Park, Kenya", mapZoom: 10,
@@ -306,6 +310,8 @@
     {
       id: "diani-beach", name: "Diani Beach", region: "Kwale",
       strapline: "White sand & reef", featured: true,
+      fromPriceKes: 28900, durationText: '3–5 days',
+      url: 'destination-details.html?destination=diani-beach',
       image: "assets/img/jts/pool-coast.jpg",
       alt: "The Diani coast",
       mapQuery: "Diani Beach, Kwale County, Kenya", mapZoom: 12,
@@ -358,6 +364,8 @@
     {
       id: "samburu", name: "Samburu", region: "Isiolo",
       strapline: "The Special Five", featured: true,
+      fromPriceKes: 38000, durationText: '3 days',
+      url: 'destination-details.html?destination=samburu',
       image: "assets/img/jts/Samburu_National_Reserve_Kenya.jpg",
       alt: "Camel country in Samburu",
       mapQuery: "Samburu National Reserve, Kenya", mapZoom: 10,
@@ -410,6 +418,8 @@
     {
       id: "lake-nakuru", name: "Lake Nakuru", region: "Nakuru",
       strapline: "Flamingos & rhino",
+      fromPriceKes: 25000, durationText: '2–3 days',
+      url: 'destination-details.html?destination=lake-nakuru',
       image: "assets/img/jts/horse-riding.jpg",
       alt: "Grassland at Lake Nakuru",
       mapQuery: "Lake Nakuru National Park, Kenya", mapZoom: 11,
@@ -457,6 +467,8 @@
     {
       id: "tsavo", name: "Tsavo", region: "Taita-Taveta",
       strapline: "Red elephants",
+      fromPriceKes: 35000, durationText: '3–4 days',
+      url: 'destination-details.html?destination=tsavo',
       image: "assets/img/jts/T-East.jpg",
       alt: "Arid country in Tsavo",
       mapQuery: "Tsavo East National Park, Kenya", mapZoom: 9,
@@ -503,6 +515,8 @@
     {
       id: "lamu-island", name: "Lamu Island", region: "Lamu",
       strapline: "Swahili heritage",
+      fromPriceKes: 45000, durationText: '3–5 days',
+      url: 'destination-details.html?destination=lamu-island',
       image: "assets/img/jts/Lamu-Island-in-Kenya-offers-a-captivating-blend-of-Swahili-heritage-and-pristine-natural-beauty.jpg",
       alt: "The coast at Lamu",
       mapQuery: "Lamu Old Town, Lamu Island, Kenya", mapZoom: 12,
@@ -549,6 +563,8 @@
     {
       id: "mount-kenya", name: "Mount Kenya", region: "Nyeri",
       strapline: "Trekking & peaks",
+      fromPriceKes: 32000, durationText: '4–5 days',
+      url: 'destination-details.html?destination=mount-kenya',
       image: "assets/img/jts/mount-kenya-getty.jpg",
       alt: "Mount Kenya",
       mapQuery: "Mount Kenya National Park, Kenya", mapZoom: 10,
@@ -595,6 +611,8 @@
     {
       id: "watamu", name: "Watamu", region: "Kilifi",
       strapline: "Marine park",
+      fromPriceKes: 22000, durationText: '3 days',
+      url: 'destination-details.html?destination=watamu',
       image: "assets/img/jts/pool-friends.jpg",
       alt: "The reef at Watamu",
       mapQuery: "Watamu Marine National Park, Kenya", mapZoom: 12,
@@ -640,6 +658,8 @@
     {
       id: "lake-naivasha", name: "Lake Naivasha", region: "Nakuru",
       strapline: "Boats & Crescent Island",
+      fromPriceKes: 16500, durationText: '2 days',
+      url: 'destination-details.html?destination=lake-naivasha',
       image: "assets/img/jts/quad-bikes.jpg",
       alt: "Quad biking near Lake Naivasha",
       mapQuery: "Lake Naivasha, Kenya", mapZoom: 11,
