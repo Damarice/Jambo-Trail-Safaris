@@ -468,12 +468,14 @@
 /* ------------------------------------------------------------------
    4. Footer
    ------------------------------------------------------------------ */
-
-/* Footer CTA band and bottom bar â€” forest green */
+/* Footer CTA band — ivory bg (not green) */
 .footer-cta,
-.footer-bottom,
 .bg-third-theme-color {
-  background-color: var(--color-forest);
+  background-color: #FAF6EE;
+}
+
+.footer-bottom {
+  background-color: #111108;                    /* near-black base */
 }
 
 /* Footer body text â€” warm cream-grey */
@@ -4322,9 +4324,9 @@ section#cta p {
   color: rgba(255,255,255,0.80);
 }
 
-/* --- 6.7 Blog section alternate bg --- */
+/* --- 6.7 Blog section ivory bg (flip from cream) --- */
 section.blog-style1 {
-  background-color: #F0E9D6;
+  background-color: #FAF6EE;
 }
 
 /* --- 6.8 Packages section alternate bg --- */
@@ -4337,9 +4339,9 @@ section#activities {
   background-color: #FAF6EE !important;
 }
 
-/* --- 6.10 Gallery header strip --- */
+/* --- 6.10 Gallery header strip — cream alternate --- */
 .jts-gallery-header {
-  background-color: #FAF6EE;
+  background-color: #F0E9D6;
   padding: 40px 20px;
 }
 
@@ -4465,3 +4467,104 @@ section.blog-style1 {
     padding-top: 0.5rem;
   }
 }
+
+
+/* ==========================================================================
+   Colour Consistency Round 3 — reduce green/brown overuse
+   ========================================================================== */
+
+/* --- Footer CTA band: ivory bg, dark text, forest-green icon circles --- */
+.footer-cta {
+  border-radius: 12px;
+  box-shadow: 0 4px 24px rgba(30,77,43,0.10);
+}
+
+.footer-cta .info-title,
+.footer-cta h5.info-title {
+  color: #2a1c0c !important;                   /* dark heading, not white */
+  font-size: 0.875rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.footer-cta p,
+.footer-cta a {
+  color: #5a4b3c !important;
+}
+
+.footer-cta a:hover {
+  color: #1E4D2B !important;
+}
+
+/* Icon circle inside footer CTA band */
+.footer-cta .contact-item .icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background-color: #1E4D2B;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  flex-shrink: 0;
+}
+
+/* Footer CTA button on ivory bg */
+.footer-cta .vs-btn.style6 {
+  background-color: #1E4D2B;
+  color: #ffffff;
+  border-color: #1E4D2B;
+}
+
+.footer-cta .vs-btn.style6:hover {
+  background-color: #163d22;
+  border-color: #163d22;
+}
+
+/* --- Footer bottom bar text colour on near-black --- */
+.footer-bottom,
+.footer-bottom p,
+.footer-bottom a {
+  color: rgba(255,255,255,0.65) !important;
+}
+
+.footer-bottom a:hover {
+  color: #ffffff !important;
+}
+
+.footer-bottom .text-theme-color {
+  color: rgba(255,255,255,0.90) !important;
+}
+
+/* --- Strip brown/accent from non-button elements --- */
+/* Price tags & tour card labels use forest green, not brown */
+.tour-price,
+.package-price,
+.jts-price,
+.price {
+  color: #1E4D2B;
+}
+
+/* Section subtitle dots/lines — forest green accent, not brown */
+.sec-subtitle::before,
+.sec-subtitle::after {
+  background-color: #1E4D2B;
+}
+
+/* Destination badge stays green */
+.destination-box .destination-label,
+.destination-box .destination-badge {
+  background-color: rgba(30,77,43,0.85);
+  color: #ffffff;
+}
+
+/* --- Section background rhythm (definitive) ---
+   Ivory  #FAF6EE → Cream  #F0E9D6 → Ivory → Green CTA → Cream → Ivory  */
+section#destinations  { background-color: #FAF6EE !important; }
+section#packages      { background-color: #F0E9D6 !important; }
+section#activities    { background-color: #FAF6EE !important; }
+section#cta           { background-color: #1E4D2B !important; }
+section#why-choose    { background-color: #F0E9D6 !important; }
+section.blog-style1   { background-color: #FAF6EE !important; }
+.jts-gallery-header   { background-color: #F0E9D6; }
