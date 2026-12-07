@@ -222,6 +222,27 @@
             '<img src="' + esc(p.image) + '" alt="' + esc(p.alt) + '" class="w-100">' +
           '</div>' +
           '<div class="tour-package-content">' +
+            '<div class="location">' +
+              '<i class="fa-sharp fa-light fa-location-dot"></i>' +
+              '<span>' + esc(p.location) + '</span>' +
+            '</div>' +
+            '<h5 class="title line-clamp-2">' +
+              '<a href="' + esc(p.url) + '">' + esc(p.title) + '</a>' +
+            '</h5>' +
+            '<div class="tour-package-footer">' +
+              '<div class="tour-duration">' + CLOCK_SVG +
+                '<span>' + esc(p.durationShort) + '</span>' +
+              '</div>' +
+              '<div class="pricing-info fw-medium">From ' +
+                (p.wasText
+                  ? '<del class="text-theme-color fw-semibold">' + esc(p.wasText) + '</del>'
+                  : "") +
+                '<h5 class="new-price">' + esc(p.priceText) + '</h5>' +
+              '</div>' +
+            '</div>' +
+          '</div>' +
+        '</div>';
+    },
 
     /* Premium package card for packages.html - modern design matching destinations */
     "package-card-premium": function (p) {
@@ -252,27 +273,6 @@
             (daysText ? 
               '<p class="jts-dest-card__duration"><i class="far fa-clock"></i> ' + esc(daysText) + '</p>' : '') +
             '<a href="' + esc(url) + '" class="jts-dest-card__btn">View Package</a>' +
-          '</div>' +
-        '</div>';
-    },
-            '<div class="location">' +
-              '<i class="fa-sharp fa-light fa-location-dot"></i>' +
-              '<span>' + esc(p.location) + '</span>' +
-            '</div>' +
-            '<h5 class="title line-clamp-2">' +
-              '<a href="' + esc(p.url) + '">' + esc(p.title) + '</a>' +
-            '</h5>' +
-            '<div class="tour-package-footer">' +
-              '<div class="tour-duration">' + CLOCK_SVG +
-                '<span>' + esc(p.durationShort) + '</span>' +
-              '</div>' +
-              '<div class="pricing-info fw-medium">From ' +
-                (p.wasText
-                  ? '<del class="text-theme-color fw-semibold">' + esc(p.wasText) + '</del>'
-                  : "") +
-                '<h5 class="new-price">' + esc(p.priceText) + '</h5>' +
-              '</div>' +
-            '</div>' +
           '</div>' +
         '</div>';
     },
