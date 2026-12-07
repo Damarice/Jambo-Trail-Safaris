@@ -5091,3 +5091,523 @@ section.blog-style1 { background-color: #F0E9D6 !important; }
 .jts-footer-bar a:hover {
   color: #ffffff !important;
 }
+
+/* ==========================================================================
+   TASK 1 — Equal-height package cards
+   Forces every Swiper slide + card to stretch to the tallest card in the row,
+   with price/button always pinned to the bottom of the card.
+   ========================================================================== */
+
+/* 1. Slide fills the row height */
+.tour-package-slider .swiper-slide {
+  display: flex;
+  height: auto;
+}
+
+/* 2. Wrapper stretches slides to equal height */
+.tour-package-slider .swiper-wrapper {
+  align-items: stretch;
+}
+
+/* 3. Card occupies full slide area and stacks as a column */
+.tour-package-slider .swiper-slide .tour-package-box {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  width: 100%;
+}
+
+/* 4. Content area grows to fill remaining space */
+.tour-package-box .tour-package-content {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+/* 5. Pricing + button pushed to card bottom */
+.tour-package-box .tour-package-content .pricing-container {
+  margin-top: auto;
+}
+
+/* 6. Uniform image height */
+.tour-package-slider .swiper-slide .tour-package-box .tour-package-thumb img {
+  height: 220px;
+  object-fit: cover;
+  width: 100%;
+}
+
+/* ==========================================================================
+   TASK 2 — Full mobile responsiveness
+   ========================================================================== */
+
+/* --- Global mobile safety net --- */
+body {
+  overflow-x: hidden;
+}
+img {
+  max-width: 100%;
+}
+.row {
+  --bs-gutter-x: 1.5rem;
+}
+
+/* Ensure sections that could overflow are clipped */
+section,
+.space,
+.vs-destination-gallery-style1,
+.jts-gallery-header,
+.hero-wrapper,
+.vs-hero-wrapper {
+  overflow-x: hidden;
+}
+
+/* Touch-friendly minimum heights for all buttons */
+.vs-btn,
+button,
+input[type="submit"],
+input[type="button"],
+a.vs-btn {
+  min-height: 44px;
+}
+
+/* Tables with price layouts: scroll horizontally */
+.table-responsive,
+.price-table-wrap {
+  overflow-x: auto;
+}
+
+/* ==========================================================================
+   Tablet — max 991.98px
+   ========================================================================== */
+@media (max-width: 991.98px) {
+  /* Section spacing */
+  .space,
+  section.space {
+    padding-top: 60px;
+    padding-bottom: 60px;
+  }
+
+  /* Section titles */
+  .sec-title {
+    font-size: clamp(1.4rem, 4vw, 2rem);
+  }
+  .sec-subtitle {
+    font-size: 0.85rem;
+  }
+
+  /* Navigation */
+  .vs-header .vs-nav {
+    overflow-x: hidden;
+  }
+  .hamburger-btn,
+  .vs-menu-toggle,
+  [class*="menu-toggle"] {
+    min-width: 44px;
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .sticky-wrapper .sticky-active .header-logo img,
+  .header-logo img {
+    max-height: 56px;
+    width: auto;
+  }
+
+  /* Hero */
+  .hero-layout1,
+  .jts-hero-section {
+    min-height: 85vh;
+  }
+  .hero-title,
+  .jts-hero__title {
+    font-size: clamp(1.6rem, 5vw, 2.4rem);
+  }
+  .hero-text,
+  .jts-hero__subtitle {
+    font-size: 1rem;
+  }
+  /* Swiper arrows: smaller on tablet */
+  .swiper-button-next,
+  .swiper-button-prev {
+    width: 36px;
+    height: 36px;
+  }
+
+  /* Packages — 2 cards on tablet */
+  .tour-package-slider .swiper-slide .tour-package-box .tour-package-thumb img {
+    height: 200px;
+  }
+  .tour-package-box .tour-package-content {
+    padding: 20px;
+  }
+
+  /* Activities */
+  .activities-box .activities-thumb img {
+    height: 200px;
+    object-fit: cover;
+  }
+
+  /* Blog */
+  .vs-blog-box .blog-thumb img {
+    height: 200px;
+  }
+
+  /* CTA band */
+  .jts-cta-band,
+  [class*="cta-band"],
+  [class*="cta-section"] {
+    padding: 48px 0;
+  }
+
+  /* Why Choose — 2 columns on tablet */
+  .jts-why-choose .row > [class*="col-"],
+  .why-choose-section .row > [class*="col-"] {
+    flex: 0 0 50%;
+    max-width: 50%;
+  }
+
+  /* Footer widgets */
+  .footer-widget {
+    margin-bottom: 32px;
+  }
+}
+
+/* ==========================================================================
+   Large phone / landscape — max 767.98px
+   ========================================================================== */
+@media (max-width: 767.98px) {
+  /* Section spacing */
+  .space,
+  section.space {
+    padding-top: 48px;
+    padding-bottom: 48px;
+  }
+
+  /* Section titles */
+  .sec-title {
+    font-size: clamp(1.4rem, 5vw, 1.8rem);
+  }
+
+  /* Header always white bg on mobile */
+  .vs-header,
+  .sticky-wrapper .sticky-active {
+    background-color: #ffffff !important;
+  }
+
+  /* Hero */
+  .hero-layout1,
+  .jts-hero-section {
+    min-height: 85vh;
+  }
+  .hero-title,
+  .jts-hero__title {
+    font-size: clamp(1.6rem, 6vw, 2.2rem);
+  }
+  /* Hero search: stack to column */
+  .hero-filter-form,
+  .jts-hero-search,
+  .vs-hero-search {
+    flex-direction: column !important;
+    gap: 10px;
+  }
+  .hero-filter-form .form-group,
+  .jts-hero-search .form-group,
+  .vs-hero-search input,
+  .vs-hero-search select {
+    width: 100% !important;
+    min-width: unset !important;
+  }
+  .hero-filter-form .vs-btn,
+  .jts-hero-search .vs-btn {
+    width: 100%;
+  }
+  /* Swiper arrows: small */
+  .swiper-button-next,
+  .swiper-button-prev {
+    width: 32px;
+    height: 32px;
+  }
+  .swiper-button-next::after,
+  .swiper-button-prev::after {
+    font-size: 14px;
+  }
+
+  /* Destinations: 1 visible slide on mobile */
+  .destination-slider .swiper-slide,
+  .jts-destination-slider .swiper-slide {
+    width: 100% !important;
+  }
+
+  /* Package slider: 1.2 peek on mobile */
+  .tour-package-slider .swiper-slide .tour-package-box .tour-package-thumb img {
+    height: 180px;
+  }
+  .tour-package-box .tour-package-content {
+    padding: 18px;
+  }
+
+  /* Activities — single column */
+  .jts-activities-row > [class*="col-"],
+  section#activities .row > [class*="col-"] {
+    flex: 0 0 100%;
+    max-width: 100%;
+  }
+
+  /* CTA band: single column */
+  .jts-cta-band .row,
+  [class*="cta-band"] .row,
+  [class*="cta-section"] .row {
+    flex-direction: column;
+  }
+  .jts-cta-band .vs-btn,
+  [class*="cta-band"] .vs-btn {
+    width: 100%;
+    display: block;
+    text-align: center;
+  }
+
+  /* Why Choose: single column */
+  .jts-why-choose .row > [class*="col-"],
+  .why-choose-section .row > [class*="col-"] {
+    flex: 0 0 100%;
+    max-width: 100%;
+  }
+
+  /* Blog: single column */
+  .blog-section .row > [class*="col-"],
+  section#blog .row > [class*="col-"] {
+    flex: 0 0 100%;
+    max-width: 100%;
+  }
+  .vs-blog-box .blog-thumb img {
+    height: 200px;
+    object-fit: cover;
+  }
+
+  /* Gallery header */
+  .jts-gallery-header {
+    padding: 48px 20px;
+    text-align: center;
+  }
+
+  /* Footer CTA strip: single column */
+  .footer-cta,
+  .jts-footer-cta {
+    flex-direction: column !important;
+    align-items: center !important;
+    text-align: center;
+  }
+  .footer-cta .footer-info-item,
+  .footer-contact-item {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    margin-bottom: 20px;
+  }
+
+  /* Footer widgets: single column */
+  .footer-widget-wrap .row > [class*="col-"],
+  .footer-top .row > [class*="col-"],
+  .widget-area .row > [class*="col-"] {
+    flex: 0 0 100%;
+    max-width: 100%;
+    margin-bottom: 28px;
+  }
+
+  /* Newsletter: stacked */
+  .newsletter-form,
+  .jts-newsletter-form {
+    flex-direction: column;
+    gap: 10px;
+  }
+  .newsletter-form input,
+  .jts-newsletter-form input {
+    width: 100% !important;
+    border-radius: 4px !important;
+  }
+  .newsletter-form .vs-btn,
+  .jts-newsletter-form .vs-btn {
+    width: 100%;
+    border-radius: 4px !important;
+  }
+
+  /* Instagram grid: 2×3 on mobile */
+  .instagram-wrap,
+  .footer-instagram {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 4px;
+  }
+  .instagram-wrap a,
+  .footer-instagram a {
+    display: block;
+  }
+
+  /* Footer bottom: copyright above links */
+  .footer-bottom .row {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 10px;
+  }
+  .footer-bottom [class*="col-"] {
+    flex: 0 0 100%;
+    max-width: 100%;
+    text-align: center !important;
+  }
+
+  /* Social icons: evenly spaced, tap-friendly */
+  .social-links,
+  .footer-social {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .social-links a,
+  .footer-social a {
+    min-width: 44px;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+}
+
+/* ==========================================================================
+   Small phone / portrait — max 575.98px
+   ========================================================================== */
+@media (max-width: 575.98px) {
+  /* Header: hide karibu subtitle if present */
+  .jts-header-tagline,
+  .header-top .karibu-text,
+  .vs-header .jts-karibu-subtitle {
+    display: none;
+  }
+
+  /* Hero */
+  .hero-layout1,
+  .jts-hero-section {
+    min-height: 85vh;
+  }
+  .hero-title,
+  .jts-hero__title {
+    font-size: clamp(1.4rem, 7vw, 2rem);
+  }
+  .hero-text,
+  .jts-hero__subtitle {
+    font-size: 0.9rem;
+  }
+
+  /* Package cards: 1 per view */
+  .tour-package-slider .swiper-slide .tour-package-box .tour-package-thumb img {
+    height: 180px;
+  }
+
+  /* Price text: prevent overflow */
+  .tour-package-box .tour-package-content .pricing-container .price h6,
+  .tour-package-box .pricing-info .new-price {
+    font-size: 1.1rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  /* Section titles */
+  .sec-title {
+    font-size: clamp(1.3rem, 6vw, 1.6rem);
+  }
+
+  /* Activities: single column, full width */
+  section#activities .row > [class*="col-"],
+  .jts-activities-row > [class*="col-"] {
+    flex: 0 0 100%;
+    max-width: 100%;
+  }
+
+  /* CTA band */
+  .jts-cta-band,
+  [class*="cta-band"] {
+    padding: 48px 16px;
+  }
+  .jts-cta-band .vs-btn {
+    width: 100%;
+  }
+
+  /* Why choose: single column */
+  .jts-why-choose .row > [class*="col-"],
+  .why-choose-section .row > [class*="col-"] {
+    flex: 0 0 100%;
+    max-width: 100%;
+  }
+
+  /* Icon + text horizontal layout when icon is small */
+  .jts-advantage-item,
+  .why-choose-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+  }
+  .jts-advantage-item .icon,
+  .why-choose-item .icon {
+    flex-shrink: 0;
+  }
+
+  /* Blog: single column */
+  .blog-section .row > [class*="col-"],
+  section#blog .row > [class*="col-"] {
+    flex: 0 0 100%;
+    max-width: 100%;
+  }
+}
+
+/* ==========================================================================
+   Small phone edge cases — max 390px
+   ========================================================================== */
+@media (max-width: 390px) {
+  /* Hero title: even smaller */
+  .hero-title,
+  .jts-hero__title {
+    font-size: 1.3rem;
+  }
+
+  /* Section titles */
+  .sec-title {
+    font-size: 1.25rem;
+  }
+
+  /* FAB cluster: smaller buttons, reduce gap */
+  .jts-fab-cluster,
+  .vs-back-to-top,
+  .jts-fab-wrap {
+    gap: 6px;
+  }
+  .jts-fab-btn,
+  .vs-back-to-top a,
+  .jts-whatsapp-fab {
+    width: 42px !important;
+    height: 42px !important;
+    min-width: 42px;
+    min-height: 42px;
+  }
+  /* Keep FABs from blowing horizontally */
+  .jts-fab-cluster,
+  .jts-floating-buttons,
+  .vs-back-to-top {
+    max-width: calc(100vw - 20px);
+  }
+
+  /* Package content */
+  .tour-package-box .tour-package-content {
+    padding: 14px;
+  }
+
+  /* Buttons: full width for very small screens */
+  .hero-filter-form .vs-btn,
+  .jts-cta-band .vs-btn {
+    padding-left: 12px;
+    padding-right: 12px;
+    font-size: 0.85rem;
+  }
+}
