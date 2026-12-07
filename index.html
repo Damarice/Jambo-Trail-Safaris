@@ -472,6 +472,58 @@
     </section>
     <!--================= Hero Area end =================-->
 
+    <!-- Mobile-only search bar (shown below hero on small screens) -->
+    <div class="jts-mobile-search d-none">
+      <div class="container">
+        <div class="search-box">
+          <form id="hero-search-form-mobile" action="#packages" class="align-items-center">
+            <div class="form-group ps-0">
+              <label class="form-label d-flex align-items-center">
+                <i class="fa-solid fa-location-dot me-2"></i> Destination
+              </label>
+              <select name="division" class="form-select">
+                <option value="">Any Destination</option>
+                <option value="Maasai Mara">Maasai Mara</option>
+                <option value="Amboseli">Amboseli</option>
+                <option value="Diani Beach">Diani Beach</option>
+                <option value="Samburu">Samburu</option>
+                <option value="Lake Nakuru">Lake Nakuru</option>
+                <option value="Tsavo">Tsavo</option>
+                <option value="Lamu Island">Lamu Island</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label d-flex align-items-center">
+                <i class="fa-regular fa-calendar-days me-2"></i> Duration
+              </label>
+              <select name="duration" class="form-select">
+                <option value="">Any Duration</option>
+                <option value="1-2">1–2 Days</option>
+                <option value="3">3 Days</option>
+                <option value="4-5">4–5 Days</option>
+                <option value="6+">6+ Days</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label d-flex align-items-center">
+                <i class="fa-regular fa-wallet me-2"></i> Budget
+              </label>
+              <select name="budget" class="form-select">
+                <option value="">Any Budget</option>
+                <option value="budget">Budget</option>
+                <option value="mid">Mid-range</option>
+                <option value="luxury">Luxury</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <button type="submit" class="vs-btn style4 w-100">Search</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+    <!--================= Mobile search end =================-->
+
     <!--=================
         E. Destinations — render.js / data.js (4 featured: Maasai Mara, Amboseli, Diani, Samburu)
     =================-->
