@@ -1852,3 +1852,176 @@ if (
 
 })();
 // ===== END JAMBO ANIMATIONS BLOCK =====
+// ==========================================================================
+// INTERACTIVITY OVERHAUL — appended
+// ==========================================================================
+
+// --------------------------------------------------------------------------
+// Task 3A — Scroll-triggered reveal animations (IntersectionObserver)
+// --------------------------------------------------------------------------
+(function() {
+  if (typeof IntersectionObserver === 'undefined') { return; }
+
+  // Staggered groups — multiple items per observed entry
+  var staggerSelectors = [
+    '.tour-package-box',
+    '.jts-advantage-card',
+    '.blog-style1 article'
+  ];
+
+  // Single-item reveal
+  var singleSelectors = [
+    '.sec-title',
+    '.sec-subtitle',
+    '.fade-anim',
+    '.move-anim'
+  ];
+
+  function revealObserver(selector, stagger) {
+    var els = document.querySelectorAll(selector);
+    if (!els.length) { return; }
+    var observer = new IntersectionObserver(function(entries) {
+      entries.forEach(function(entry) {
+        if (entry.isIntersecting) {
+          if (stagger) {
+            // Find siblings in the same parent group
+            var parent = entry.target.parentElement;
+            var siblings = parent ? parent.querySelectorAll(selector) : [entry.target];
+            var idx = Array.prototype.indexOf.call(siblings, entry.target);
+            setTimeout(function() {
+              entry.target.classList.add('is-visible');
+            }, idx * 100);
+          } else {
+            entry.target.classList.add('is-visible');
+          }
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15 });
+    els.forEach(function(el) { observer.observe(el); });
+  }
+
+  singleSelectors.forEach(function(sel) { revealObserver(sel, false); });
+  staggerSelectors.forEach(function(sel) { revealObserver(sel, true); });
+}());
+
+// --------------------------------------------------------------------------
+// Task 3C — Destinations Swiper (init after render.js injects tiles)
+// --------------------------------------------------------------------------
+(function() {
+  function initDestinationsSwiper() {
+    var wrapper = document.querySelector('.destinations-swiper .swiper-wrapper');
+    if (!wrapper) { return; }
+    // Ensure each child has swiper-slide class (render.js may add its own wrapper class)
+    Array.prototype.forEach.call(wrapper.children, function(child) {
+      if (!child.classList.contains('swiper-slide')) {
+        child.classList.add('swiper-slide');
+      }
+    });
+    if (document.querySelector('.destinations-swiper') && typeof Swiper !== 'undefined') {
+      new Swiper('.destinations-swiper', {
+        slidesPerView: 1,
+        spaceBetween: 24,
+        loop: true,
+        autoplay: { delay: 4000, disableOnInteraction: false },
+        navigation: { prevEl: '.jts-dest-prev', nextEl: '.jts-dest-next' },
+        breakpoints: {
+          640: { slidesPerView: 2 },
+          1024: { slidesPerView: 3 }
+        }
+      });
+    }
+  }
+  // Run after DOM ready + small delay to let render.js inject tiles
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', function() { setTimeout(initDestinationsSwiper, 300); });
+  } else {
+    setTimeout(initDestinationsSwiper, 300);
+  }
+}());
+
+// --------------------------------------------------------------------------
+// Task 3D — Number counter animation (GSAP ScrollTrigger)
+// --------------------------------------------------------------------------
+(function() {
+  if (typeof gsap === 'undefined' || typeof ScrollTrigger === 'undefined') { return; }
+  var counterEls = document.querySelectorAll('.counter, .stat-number, .odometer, [data-count], [data-counter]');
+  counterEls.forEach(function(el) {
+    var target = parseFloat(el.getAttribute('data-count') || el.getAttribute('data-to') || el.textContent.replace(/[^0-9.]/g,'')) || 0;
+    if (!target) { return; }
+    el.textContent = '0';
+    ScrollTrigger.create({
+      trigger: el,
+      start: 'top 85%',
+      once: true,
+      onEnter: function() {
+        gsap.to({ val: 0 }, {
+          val: target,
+          duration: 1.8,
+          ease: 'power2.out',
+          onUpdate: function() {
+            el.textContent = Math.round(this.targets()[0].val).toLocaleString();
+          }
+        });
+      }
+    });
+  });
+}());
+
+// --------------------------------------------------------------------------
+// Task 3E — Section entrance animations (GSAP ScrollTrigger)
+// --------------------------------------------------------------------------
+(function() {
+  if (typeof gsap === 'undefined' || typeof ScrollTrigger === 'undefined') { return; }
+  gsap.utils.toArray('section .sec-subtitle').forEach(function(el) {
+    gsap.from(el, {
+      x: -60, opacity: 0, duration: 0.7, ease: 'power2.out',
+      scrollTrigger: { trigger: el, start: 'top 85%' }
+    });
+  });
+  gsap.utils.toArray('section .sec-title h2').forEach(function(el) {
+    gsap.from(el, {
+      x: 60, opacity: 0, duration: 0.7, ease: 'power2.out', delay: 0.15,
+      scrollTrigger: { trigger: el, start: 'top 85%' }
+    });
+  });
+}());
+
+// --------------------------------------------------------------------------
+// Task 3F — Smooth parallax on hero
+// --------------------------------------------------------------------------
+window.addEventListener('scroll', function() {
+  var scrollY = window.pageYOffset;
+  var activeBg = document.querySelector('.jts-hero-slide.swiper-slide-active .jts-hero-slide__bg');
+  if (activeBg && scrollY < window.innerHeight) {
+    var offset = Math.min(scrollY * 0.3, 60);
+    activeBg.style.transform = 'translateY(' + offset + 'px)';
+  }
+});
+
+// --------------------------------------------------------------------------
+// Task 3G — Navigation active-link highlight on scroll
+// --------------------------------------------------------------------------
+(function() {
+  var sections = document.querySelectorAll('section[id]');
+  if (!sections.length) { return; }
+  var navObserver = new IntersectionObserver(function(entries) {
+    entries.forEach(function(entry) {
+      if (entry.isIntersecting) {
+        var id = entry.target.getAttribute('id');
+        document.querySelectorAll('nav a[href*="#' + id + '"]').forEach(function(link) {
+          link.classList.add('active');
+        });
+        sections.forEach(function(sec) {
+          if (sec.getAttribute('id') !== id) {
+            var otherId = sec.getAttribute('id');
+            document.querySelectorAll('nav a[href*="#' + otherId + '"]').forEach(function(link) {
+              link.classList.remove('active');
+            });
+          }
+        });
+      }
+    });
+  }, { threshold: 0.5 });
+  sections.forEach(function(sec) { navObserver.observe(sec); });
+}());

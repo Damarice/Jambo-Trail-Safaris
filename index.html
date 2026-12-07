@@ -346,42 +346,41 @@
       <div class="swiper hero-swiper">
         <div class="swiper-wrapper">
 
-          <!-- Slide 1: Flagship hero -->
+          <!-- Slide 1: Samburu -->
           <div class="swiper-slide jts-hero-slide">
-            <div class="jts-hero-slide__bg" style="background-image:url('./assets/img/jts/wildebeest-migration.jpg')"></div>
+            <div class="jts-hero-slide__bg" style="background-image:url('./assets/img/jts/Samburu_National_Reserve_Kenya.jpg')"></div>
             <div class="jts-hero-slide__content">
               <img src="assets/img/icons/hero-sun.png" alt="" class="jts-hero-sun">
               <div class="title-area text-center">
-                <span class="sec-subtitle mb-0">karibu kenya</span>
+                <span class="sec-subtitle mb-0">samburu reserve</span>
                 <h1 class="sec-title text-white-color">
-                  Your Kenyan safari <br class="d-none d-xxl-block">
-                  starts here
+                  Kenya's wildest places, yours to explore
                 </h1>
               </div>
             </div>
           </div>
 
-          <!-- Slide 2: Coast & Beach -->
-          <div class="swiper-slide jts-hero-slide">
-            <div class="jts-hero-slide__bg" style="background-image:url('./assets/img/jts/pool-coast.jpg')"></div>
-            <div class="jts-hero-slide__content">
-              <div class="title-area text-center">
-                <span class="sec-subtitle mb-0">diani beach</span>
-                <h1 class="sec-title text-white-color">
-                  Safari meets the Indian Ocean
-                </h1>
-              </div>
-            </div>
-          </div>
-
-          <!-- Slide 3: Tsavo West -->
+          <!-- Slide 2: Tsavo West -->
           <div class="swiper-slide jts-hero-slide">
             <div class="jts-hero-slide__bg" style="background-image:url('./assets/img/jts/rhino-scenery-tree-tsavo-west-national-park.jpg')"></div>
             <div class="jts-hero-slide__content">
               <div class="title-area text-center">
                 <span class="sec-subtitle mb-0">tsavo west</span>
                 <h1 class="sec-title text-white-color">
-                  Kenya beyond the well-worn path
+                  Rhinos, zebras and open skies
+                </h1>
+              </div>
+            </div>
+          </div>
+
+          <!-- Slide 3: Maasai Mara Migration -->
+          <div class="swiper-slide jts-hero-slide">
+            <div class="jts-hero-slide__bg" style="background-image:url('./assets/img/jts/wildebeest-migration.jpg')"></div>
+            <div class="jts-hero-slide__content">
+              <div class="title-area text-center">
+                <span class="sec-subtitle mb-0">maasai mara</span>
+                <h1 class="sec-title text-white-color">
+                  Witness the Great Migration
                 </h1>
               </div>
             </div>
@@ -492,8 +491,12 @@
         <div class="row">
           <div class="col-12">
             <!-- render.js destination-tile template, filtered to featured:true -->
-            <div class="destination-box-wrapper" data-jts="destinations" data-jts-card="destination-tile"
-              data-jts-filter="featured">
+            <div class="swiper destinations-swiper">
+              <div class="swiper-wrapper destination-box-wrapper" data-jts="destinations" data-jts-card="destination-tile"
+                data-jts-col="swiper-slide" data-jts-filter="featured">
+              </div>
+              <div class="swiper-button-prev jts-dest-prev"></div>
+              <div class="swiper-button-next jts-dest-next"></div>
             </div>
             <div class="text-center mt-50 btn-trigger">
               <a href="destinations.html" class="vs-btn style4 btn-bounce">
@@ -1024,11 +1027,11 @@
       var prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       new Swiper('.hero-swiper', {
         loop: true,
-        speed: prefersReduced ? 0 : 1200,
+        speed: prefersReduced ? 0 : 800,
         effect: 'fade',
         fadeEffect: { crossFade: true },
         autoplay: prefersReduced ? false : {
-          delay: 5500,
+          delay: 3000,
           disableOnInteraction: false,
           pauseOnMouseEnter: true
         },

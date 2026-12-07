@@ -4840,3 +4840,183 @@ div.bg-third-theme-color:not(.footer-cta) {
   padding-top: var(--space-xl, 80px);
   padding-bottom: var(--space-xl, 80px);
 }
+
+/* ==========================================================================
+   INTERACTIVITY OVERHAUL — appended
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   Task 1 — Copyright bar visibility
+   -------------------------------------------------------------------------- */
+.jts-footer-clean .footer-bottom,
+.footer-bottom.bg-third-theme-color {
+  background-color: #111111 !important;
+  color: rgba(255,255,255,0.75) !important;
+}
+.footer-copyright,
+.footer-menu a,
+.footer-bottom * {
+  text-transform: none !important;
+}
+
+/* --------------------------------------------------------------------------
+   Task 2 — Hero overlay gradient + text shadow
+   -------------------------------------------------------------------------- */
+.jts-hero-slide__bg::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(0,0,0,0.08) 0%, rgba(0,0,0,0.20) 50%, rgba(0,0,0,0.65) 100%);
+  pointer-events: none;
+}
+.jts-hero-slide__content h1,
+.jts-hero-slide__content .sec-subtitle {
+  text-shadow: 0 2px 20px rgba(0,0,0,0.5);
+}
+
+/* --------------------------------------------------------------------------
+   Task 3A — Scroll-triggered reveal animations (initial hidden state)
+   -------------------------------------------------------------------------- */
+.sec-title,
+.sec-subtitle,
+.fade-anim,
+.move-anim,
+.tour-package-box,
+.jts-advantage-card,
+.blog-style1 article {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.sec-title.is-visible,
+.sec-subtitle.is-visible,
+.fade-anim.is-visible,
+.move-anim.is-visible,
+.tour-package-box.is-visible,
+.jts-advantage-card.is-visible,
+.blog-style1 article.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* --------------------------------------------------------------------------
+   Task 3B — Card hover effects
+   -------------------------------------------------------------------------- */
+/* Tour package box */
+.tour-package-box {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  overflow: hidden;
+}
+.tour-package-box:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 16px 40px rgba(0,0,0,0.18);
+}
+.tour-package-box .package-img-wrap,
+.tour-package-box .thumb,
+.tour-package-box .package-thumb {
+  overflow: hidden;
+}
+.tour-package-box img,
+.tour-package-box .package-img {
+  transition: transform 0.3s ease;
+}
+.tour-package-box:hover img,
+.tour-package-box:hover .package-img {
+  transform: scale(1.05);
+}
+
+/* Destination box */
+.destination-box {
+  overflow: hidden;
+}
+.destination-box .destination-thumb img {
+  transition: transform 0.3s ease;
+}
+.destination-box:hover .destination-thumb img {
+  transform: scale(1.08);
+}
+
+/* Blog / post card */
+.blog-card,
+.post-card {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.blog-card:hover,
+.post-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 32px rgba(0,0,0,0.14);
+}
+
+/* Advantage card */
+.jts-advantage-card {
+  transition: border-left 0.3s ease, background 0.3s ease;
+}
+.jts-advantage-card:hover {
+  border-left: 3px solid #1E4D2B;
+  background: #fff;
+}
+
+/* --------------------------------------------------------------------------
+   Task 3C — Destinations Swiper navigation arrows (smaller than hero)
+   -------------------------------------------------------------------------- */
+.jts-dest-prev,
+.jts-dest-next {
+  width: 32px !important;
+  height: 32px !important;
+}
+.jts-dest-prev::after,
+.jts-dest-next::after {
+  font-size: 14px !important;
+}
+
+/* --------------------------------------------------------------------------
+   Task 3H — CTA section pulsing border
+   -------------------------------------------------------------------------- */
+@keyframes jts-cta-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(30,77,43,0.4); }
+  50% { box-shadow: 0 0 0 12px rgba(30,77,43,0); }
+}
+.jts-cta-band {
+  animation: jts-cta-pulse 2.5s ease-in-out infinite;
+  border: 2px dashed rgba(30,77,43,0.3);
+}
+
+/* --------------------------------------------------------------------------
+   Task 4 — Section flow polish
+   -------------------------------------------------------------------------- */
+section {
+  padding-top: 80px;
+  padding-bottom: 80px;
+}
+section#destinations { background-color: #FAF6EE !important; }
+section#packages { background-color: #F0E9D6 !important; }
+section#activities { background-color: #FAF6EE !important; }
+.jts-cta-band { background-color: #F0E9D6 !important; }
+section#why-choose { background-color: #FAF6EE !important; }
+section.blog-style1 { background-color: #F0E9D6 !important; }
+
+/* --------------------------------------------------------------------------
+   Task 5 — Footer final fix
+   -------------------------------------------------------------------------- */
+.jts-footer-clean { background-color: #1a1a1a !important; }
+.jts-footer-clean .footer-bottom {
+  background-color: #111111 !important;
+  color: rgba(255,255,255,0.75) !important;
+}
+.jts-footer-clean * { text-transform: none !important; }
+.jts-footer-clean .social-btn,
+.jts-footer-clean a[class*="social"] {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid rgba(255,255,255,0.2);
+  transition: background 0.3s ease, border-color 0.3s ease;
+}
+.jts-footer-clean .social-btn:hover,
+.jts-footer-clean a[class*="social"]:hover {
+  background: #1E4D2B;
+  border-color: #1E4D2B;
+}
