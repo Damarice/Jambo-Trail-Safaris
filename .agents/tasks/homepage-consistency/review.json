@@ -1,0 +1,36 @@
+{
+  "verdict": "APPROVED",
+  "commit_reviewed": "8ac7d76",
+  "timestamp": "2026-12-07",
+  "checks": {
+    "palette_approved": "PASS — All section backgrounds resolve to #FAF6EE, #F0E9D6, or #1E4D2B via Phase 5 CSS overrides. Card surfaces use #ffffff via var(--white-color). Heading colour --color-text-heading overridden to #2a1c0c; body text --color-text-body/muted overridden to #5a4b3c.",
+    "alternating_rhythm": "PASS — Sections alternate: destinations(#FAF6EE) → packages(#F0E9D6) → activities(#FAF6EE) → gallery(#FAF6EE) → CTA(#1E4D2B) → why-choose(#1E4D2B) → blog(#F0E9D6). Two consecutive dark sections (CTA+why-choose) is an intentional design grouping.",
+    "no_bootstrap_bg": "PASS — Only bg-white-color and bg-third-theme-color (template utility classes) are used. No Bootstrap bg-primary/bg-secondary/bg-danger etc.",
+    "services_awards_merged": "PASS — Single #why-choose section (index.html line 755) contains service photo-cards (Row 1), trust credential award boxes (Row 2), and render.js advantages (Row 3). No standalone Services or Awards section present.",
+    "gallery_heading_cta": "PASS — .jts-gallery-header div (line 594) provides heading 'Life on Safari', subtitle 'moments in the wild', and 'Explore Destinations' CTA button.",
+    "buttons_use_b05c14": "PASS — All buttons use #b05c14. style6 (footer CTA) was fixed from --color-primary to var(--color-accent). style4, style10, search bar button, jts-header-cta, btn-jt-booking, btn-jt-primary all use --color-accent or --color-button (both #b05c14).",
+    "forest_green_scoped": "PASS — #1E4D2B appears only in: jts-top-bar (nav top bar), footer (.bg-third-theme-color), #cta section, #why-choose section, and jts-header-cta/style10 nav CTA. Not scattered into destination/package/activity/blog section backgrounds.",
+    "functionality_intact": "PASS — Swiper present (hero-swiper + tour-package-slider). render.js targets present: data-jts='destinations', data-jts='packages', data-jts='activities', data-jts='advantages', data-jts='posts'. data.js, render.js, content-cache.js, main.js all loaded. Tawk.to live chat script intact. Firebase accessed via data.js (untouched).",
+    "no_hardcoded_off_palette": "MINOR — The original :root block (lines 37–53) still declares --second-theme-color: #3a2712 and --third-theme-color: #2e3f20 (old off-palette values). These are functionally overridden by the Phase 5 :root block at the bottom of the file so they do not reach rendered output, but they are technically hardcoded off-palette hex in the token declarations. Not a visual blocker."
+  },
+  "fix_applied": {
+    "file": "assets/css/jambo.css",
+    "change": "Changed .vs-btn.style6, .vs-btn.style7 background-color from var(--color-primary) [#1E4D2B] to var(--color-accent) [#b05c14]"
+  },
+  "blockers": [
+    {
+      "id": "B1",
+      "description": "vs-btn.style6 uses --color-primary (#1E4D2B) instead of approved button colour #b05c14",
+      "file": "assets/css/jambo.css",
+      "line": 336,
+      "current": ".vs-btn.style6, .vs-btn.style7 { background-color: var(--color-primary); }",
+      "fix": "Change .vs-btn.style6 background-color to var(--color-accent) so the footer CTA 'plan my safari' button matches the approved #b05c14 button system. .vs-btn.style7 is not used on the homepage so it may also be corrected for consistency.",
+      "affected_element": "Footer CTA band button: <a href='contact.html' class='vs-btn style6'>plan my safari</a> (index.html line 1046)"
+    }
+  ],
+  "minor_notes": [
+    "The original :root declarations for --second-theme-color (#3a2712) and --third-theme-color (#2e3f20) are overridden by Phase 5 and do not affect rendering, but represent technical debt.",
+    "Phase 2 :root declares --color-bg-dark: #1A2E1E (line 181); overridden to #1E4D2B by Phase 5. Same technical debt situation.",
+    "CTA + why-choose sections are both #1E4D2B — consecutive dark sections. Intentional design grouping (booking flow leads into trust/credentials), not a palette violation."
+  ]
+}

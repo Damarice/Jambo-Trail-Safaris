@@ -332,10 +332,10 @@
   background-color: var(--color-dark);
 }
 
-/* Orange accent for style6 and other explicitly orange variants */
+/* style6/style7 — CTA amber, consistent with the button palette (#b05c14) */
 .vs-btn.style6,
 .vs-btn.style7 {
-  background-color: var(--color-primary);
+  background-color: var(--color-accent);
 }
 
 /* style10 uses orange fill, inverts to white on hover â€” keep existing */
