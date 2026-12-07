@@ -134,6 +134,35 @@
         '</a>';
     },
 
+    /* Modern destination card with pricing details - matches premium redesign */
+    "destination-card-modern": function (d) {
+      var priceNum = d.fromPriceKes ? Number(d.fromPriceKes) : 0;
+      var priceFormatted = priceNum ? 'KSh ' + priceNum.toLocaleString() : '';
+      var url = d.url || ('destination-details.html?destination=' + d.id);
+      return '' +
+        '<div class="jts-dest-card">' +
+          '<div class="jts-dest-card__img">' +
+            '<img src="' + esc(d.image) + '" alt="' + esc(d.alt) + '" class="w-100">' +
+            '<div class="jts-dest-card__overlay"></div>' +
+          '</div>' +
+          '<div class="jts-dest-card__content">' +
+            '<div class="jts-dest-card__header">' +
+              '<h3 class="jts-dest-card__title">' + esc(d.name) + '</h3>' +
+              '<p class="jts-dest-card__strapline">' + esc(d.strapline) + '</p>' +
+            '</div>' +
+            (priceFormatted ? 
+              '<div class="jts-dest-card__price">' +
+                '<span class="jts-dest-card__price-label">From</span>' +
+                '<span class="jts-dest-card__price-amount">' + esc(priceFormatted) + '</span>' +
+                '<span class="jts-dest-card__price-unit">per person</span>' +
+              '</div>' : '') +
+            (d.durationText ? 
+              '<p class="jts-dest-card__duration"><i class="far fa-clock"></i> ' + esc(d.durationText) + '</p>' : '') +
+            '<a href="' + esc(url) + '" class="jts-dest-card__btn">Explore Destination</a>' +
+          '</div>' +
+        '</div>';
+    },
+
     /* Destinations compare table row. */
     "destination-row": function (d) {
       var priceNum = d.fromPriceKes ? Number(d.fromPriceKes) : 0;
@@ -193,6 +222,39 @@
             '<img src="' + esc(p.image) + '" alt="' + esc(p.alt) + '" class="w-100">' +
           '</div>' +
           '<div class="tour-package-content">' +
+
+    /* Premium package card for packages.html - modern design matching destinations */
+    "package-card-premium": function (p) {
+      var priceNum = p.price ? Number(p.price) : 0;
+      var priceFormatted = priceNum ? 'KSh ' + priceNum.toLocaleString() : '';
+      var daysText = p.days ? p.days + ' Days' : '';
+      var url = p.url || ('safari.html?package=' + p.id);
+      var discount = p.was && p.price ? Math.round((1 - p.price / p.was) * 100) : 0;
+      
+      return '' +
+        '<div class="jts-dest-card">' +
+          '<div class="jts-dest-card__img">' +
+            '<img src="' + esc(p.image) + '" alt="' + esc(p.alt) + '" class="w-100">' +
+            '<div class="jts-dest-card__overlay"></div>' +
+            (discount > 0 ? '<span class="jts-dest-card__discount-badge">' + discount + '% OFF</span>' : '') +
+          '</div>' +
+          '<div class="jts-dest-card__content">' +
+            '<div class="jts-dest-card__header">' +
+              '<h3 class="jts-dest-card__title">' + esc(p.title) + '</h3>' +
+              '<p class="jts-dest-card__strapline"><i class="fa-solid fa-location-dot"></i> ' + esc(p.location) + '</p>' +
+            '</div>' +
+            (priceFormatted ? 
+              '<div class="jts-dest-card__price">' +
+                '<span class="jts-dest-card__price-label">From</span>' +
+                '<span class="jts-dest-card__price-amount">' + esc(priceFormatted) + '</span>' +
+                '<span class="jts-dest-card__price-unit">per person</span>' +
+              '</div>' : '') +
+            (daysText ? 
+              '<p class="jts-dest-card__duration"><i class="far fa-clock"></i> ' + esc(daysText) + '</p>' : '') +
+            '<a href="' + esc(url) + '" class="jts-dest-card__btn">View Package</a>' +
+          '</div>' +
+        '</div>';
+    },
             '<div class="location">' +
               '<i class="fa-sharp fa-light fa-location-dot"></i>' +
               '<span>' + esc(p.location) + '</span>' +
