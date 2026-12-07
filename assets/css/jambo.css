@@ -4269,3 +4269,17 @@ nav a {
 .jts-fab--chat i {
   font-size: 20px;
 }
+
+/* Restored call and email FAB buttons */
+.jts-fab--call,
+.jts-fab--email {
+  background: #ffffff;
+  color: #1E4D2B;
+  border: 1px solid #e4d9c8;
+}
+.jts-fab--call:hover,
+.jts-fab--email:hover {
+  background: #f5f5f5;
+  transform: scale(1.08);
+  box-shadow: 0 6px 20px rgba(0,0,0,0.12);
+}
