@@ -1350,8 +1350,14 @@ label,
 
 /* Scrolled / sticky state applied by GSAP */
 #navbars.jts-nav-scrolled {
-  background: var(--color-surface, #fdf8f0);
-  box-shadow: var(--shadow-elevated);
+  background: #ffffff;
+  box-shadow: 0 2px 16px rgba(0,0,0,0.10);
+}
+
+/* Nav row always white when not transparent (layout2 or scrolled) */
+.vs-header.layout1 .header-bottom,
+.vs-header.layout2 .header-bottom {
+  background: #ffffff;
 }
 
 /* Desktop nav link with green hover (placed after Phase 1 to win cascade) */
@@ -3918,4 +3924,70 @@ label,
 
 .jts-top-bar__social a:hover {
   color: #f7921e !important;
+}
+
+/* ==========================================================================
+   Round 3 visual corrections
+   ========================================================================== */
+
+/* 1. Nav white background — layout1 transparent header solid on scroll */
+.vs-header.layout1 #navbars,
+.vs-header.layout2 #navbars {
+  background: #ffffff;
+}
+.jts-nav-transparent.vs-header.layout1 #navbars {
+  background: transparent;
+}
+#navbars.jts-nav-scrolled {
+  background: #ffffff !important;
+  box-shadow: 0 2px 16px rgba(0,0,0,0.10) !important;
+}
+
+/* 2. Remove dropdown chevron/arrow indicators from nav items */
+.main-menu .menu-item-has-children > a::after,
+.main-menu .menu-item-has-children > a::before,
+.main-menu li.menu-item-has-children > a .dropdown-arrow,
+.main-menu > ul > li > a[href]::after {
+  display: none !important;
+  content: none !important;
+}
+
+/* 3. "Karibu Kenya" subtitle — make clearly visible on hero */
+.jts-hero-slide__content .sec-subtitle,
+.hero-layout1 .sec-subtitle {
+  color: #ffffff !important;
+  background: rgba(0,0,0,0.30) !important;
+  padding: 4px 16px !important;
+  border-radius: 999px !important;
+  display: inline-block !important;
+  font-size: 0.8rem !important;
+  letter-spacing: 0.12em !important;
+  text-transform: uppercase !important;
+  border-left: 3px solid var(--theme-color) !important;
+  margin-bottom: 12px !important;
+  backdrop-filter: blur(4px);
+}
+
+/* 4. Pagination dots — single clean style, no duplicates */
+.hero-swiper-pagination .swiper-pagination-bullet {
+  width: 8px !important;
+  height: 8px !important;
+  border-radius: 50% !important;
+  background: rgba(255,255,255,0.55) !important;
+  opacity: 1 !important;
+  transition: all 0.3s ease !important;
+  margin: 0 4px !important;
+}
+.hero-swiper-pagination .swiper-pagination-bullet-active {
+  width: 24px !important;
+  height: 8px !important;
+  border-radius: 999px !important;
+  background: #ffffff !important;
+}
+
+/* 5. Nav links — ensure no caps bleed from style.css on mobile nav too */
+.vs-mobile-menu ul li a,
+.vs-mobile-menu a,
+nav a {
+  text-transform: none !important;
 }
