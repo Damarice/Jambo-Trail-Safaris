@@ -4213,3 +4213,39 @@ nav a {
   .jts-fab--whatsapp { animation: none; }
 }
 
+
+/* ==========================================================================
+   NAV WHITE — DEFINITIVE FIX
+   style.css sets .vs-header.layout1 { position: absolute } which lets the
+   hero image show through. Override the whole header to position: relative
+   so it sits in normal flow above the hero, always white.
+   ========================================================================== */
+.vs-header.layout1,
+.vs-header.layout2,
+.vs-header {
+  position: relative !important;
+  top: auto !important;
+  left: auto !important;
+  right: auto !important;
+  background: #ffffff !important;
+  z-index: 100 !important;
+}
+
+.vs-header .header-bottom,
+.vs-header.layout1 .header-bottom,
+.jts-nav-transparent.vs-header.layout1 .header-bottom,
+.header-bottom {
+  background: #ffffff !important;
+  position: relative !important;
+}
+
+/* Nav links always dark on white */
+.main-menu a,
+.main-menu ul li a,
+.vs-header .main-menu a {
+  color: #2a1c0c !important;
+}
+.main-menu a:hover,
+.vs-header .main-menu a:hover {
+  color: #1E4D2B !important;
+}
