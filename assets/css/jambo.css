@@ -4249,3 +4249,23 @@ nav a {
 .vs-header .main-menu a:hover {
   color: #1E4D2B !important;
 }
+
+/* Chat FAB button (Tawk.to trigger) */
+.jts-fab--chat {
+  background: #1E4D2B;
+  color: #fff;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+}
+.jts-fab--chat:hover {
+  background: #153821;
+  transform: scale(1.08);
+  box-shadow: 0 6px 20px rgba(30,77,43,0.35);
+}
+.jts-fab--chat i {
+  font-size: 20px;
+}
