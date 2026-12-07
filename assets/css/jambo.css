@@ -5611,3 +5611,291 @@ a.vs-btn {
     font-size: 0.85rem;
   }
 }
+
+
+/* ==========================================================================
+   MOBILE RESPONSIVE — targeted fixes for actual class names in the HTML
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. HERO — search bar, headline visibility, arrow positioning
+   -------------------------------------------------------------------------- */
+
+/* On mobile the search wrap must NOT be absolute-positioned over the hero.
+   Move it below the hero slide entirely so the image is fully visible. */
+@media (max-width: 767.98px) {
+  /* Hero section: shorter so search bar has room below */
+  .hero-layout1,
+  .jts-hero-section,
+  section.z-index-common.hero-layout1 {
+    min-height: 60vh !important;
+  }
+
+  /* Hero slide content: move up, make headline big and clear */
+  .jts-hero-slide {
+    min-height: 60vh !important;
+    align-items: center !important;
+  }
+
+  .jts-hero-slide__content {
+    padding-bottom: 20px !important;
+    padding-top: 20px !important;
+  }
+
+  .jts-hero-slide__content h1.sec-title {
+    font-size: clamp(1.5rem, 6vw, 2rem) !important;
+    line-height: 1.2;
+    margin-bottom: 0.5rem;
+    text-shadow: 0 2px 16px rgba(0,0,0,0.7), 0 0 40px rgba(0,0,0,0.5) !important;
+  }
+
+  .jts-hero-slide__content .sec-subtitle {
+    font-size: 0.75rem !important;
+    letter-spacing: 0.12em;
+    text-shadow: 0 1px 8px rgba(0,0,0,0.6) !important;
+  }
+
+  /* Hero overlay — slightly darker so text reads well on mobile */
+  .jts-hero-slide__bg::after {
+    background: linear-gradient(
+      180deg,
+      rgba(0,0,0,0.15) 0%,
+      rgba(0,0,0,0.35) 50%,
+      rgba(0,0,0,0.70) 100%
+    ) !important;
+  }
+
+  /* Search wrap: pull OUT of absolute positioning, become normal flow below hero */
+  .jts-hero-search-wrap {
+    position: relative !important;
+    bottom: auto !important;
+    left: auto !important;
+    right: auto !important;
+    z-index: 10;
+    padding: 0 16px;
+    margin-top: -4px;
+  }
+
+  /* Search box: stack fields vertically */
+  .search-box {
+    border-radius: 12px;
+    overflow: hidden;
+  }
+
+  .search-box form {
+    display: flex !important;
+    flex-direction: column !important;
+    grid-template-columns: unset !important;
+    gap: 0 !important;
+    padding: 16px !important;
+  }
+
+  .search-box form .form-group {
+    padding: 10px 8px !important;
+    border-right: none !important;
+    border-bottom: 1px solid rgba(0,0,0,0.08) !important;
+    width: 100% !important;
+  }
+
+  .search-box form .form-group:last-of-type {
+    border-bottom: none !important;
+  }
+
+  .search-box form .vs-btn.style4 {
+    width: 100% !important;
+    margin-top: 12px !important;
+    border-radius: 8px !important;
+  }
+
+  /* Hero arrows: smaller, don't overlap text */
+  .jts-hero-prev,
+  .jts-hero-next {
+    width: 36px !important;
+    height: 36px !important;
+    font-size: 0.8rem !important;
+    top: 30% !important;
+  }
+
+  .jts-hero-prev { left: 8px !important; }
+  .jts-hero-next { right: 8px !important; }
+
+  /* FAB cluster: move left so it clears the search bar on mobile */
+  .jts-fab-cluster {
+    right: 0.75rem !important;
+    bottom: 5rem !important;
+    gap: 0.5rem !important;
+  }
+
+  .jts-fab {
+    width: 42px !important;
+    height: 42px !important;
+    font-size: 1rem !important;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   2. FOOTER CTA STRIP — fix ALL CAPS and mobile layout
+   -------------------------------------------------------------------------- */
+
+/* Strip uppercase from footer CTA contact info */
+.footer-cta .info-title,
+.footer-cta h5,
+.footer-cta .contact-item h5 {
+  text-transform: none !important;
+  font-size: 0.8rem !important;
+  letter-spacing: 0.04em !important;
+  font-weight: 600;
+  color: #2a1c0c !important;
+}
+
+@media (max-width: 767.98px) {
+  /* Footer CTA: stack contact items vertically, left-aligned */
+  .footer-cta .row {
+    flex-direction: column !important;
+    gap: 1.5rem;
+  }
+
+  .footer-cta .cta-contact-items {
+    flex-direction: column !important;
+    gap: 1.25rem !important;
+    align-items: flex-start !important;
+  }
+
+  .footer-cta .contact-item {
+    flex-direction: row !important;
+    align-items: flex-start !important;
+    gap: 0.75rem !important;
+    text-align: left !important;
+  }
+
+  .footer-cta .vs-btn.style6 {
+    width: 100% !important;
+    text-align: center !important;
+    justify-content: center !important;
+  }
+
+  /* Footer widgets: single column */
+  .jts-footer-clean .footer-widgets,
+  .jts-footer-clean .col-md-6,
+  .jts-footer-clean .col-lg-4,
+  .jts-footer-clean .col-lg-3 {
+    width: 100% !important;
+    max-width: 100% !important;
+    flex: 0 0 100% !important;
+  }
+
+  /* Newsletter: stacked */
+  .newsletter form {
+    flex-direction: column !important;
+    gap: 8px !important;
+  }
+
+  .newsletter form input {
+    width: 100% !important;
+    border-radius: 6px !important;
+  }
+
+  .newsletter form button {
+    width: 100% !important;
+    justify-content: center !important;
+    border-radius: 6px !important;
+  }
+
+  /* Footer bottom: copyright above links */
+  .jts-footer-bar .row {
+    flex-direction: column-reverse !important;
+    gap: 0.75rem;
+    text-align: center !important;
+  }
+
+  .jts-footer-bar .footer-menu ul {
+    justify-content: center !important;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   3. NAV — mobile header
+   -------------------------------------------------------------------------- */
+@media (max-width: 991.98px) {
+  /* Header always full width, logo readable */
+  .vs-header .logo img {
+    max-height: 48px !important;
+  }
+
+  /* Hamburger tap target */
+  .vs-menu-toggle,
+  .navbar-toggler {
+    min-width: 44px !important;
+    min-height: 44px !important;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   4. SECTIONS — fix padding and content on mobile
+   -------------------------------------------------------------------------- */
+@media (max-width: 767.98px) {
+  /* Section padding tighter on mobile */
+  section,
+  .space {
+    padding-top: 50px !important;
+    padding-bottom: 50px !important;
+  }
+
+  /* Section titles scale */
+  .sec-title {
+    font-size: clamp(1.3rem, 5vw, 1.8rem) !important;
+  }
+
+  /* CTA band: single column, full-width buttons */
+  .jts-cta-band .col-lg-6,
+  .jts-cta-band .col-lg-5 {
+    width: 100% !important;
+    max-width: 100% !important;
+    flex: 0 0 100% !important;
+  }
+
+  .jts-cta-band .d-flex.flex-wrap {
+    flex-direction: column !important;
+    gap: 0.75rem !important;
+  }
+
+  .jts-cta-band .vs-btn,
+  .jts-cta-band .btn-jt-whatsapp-outline {
+    width: 100% !important;
+    text-align: center !important;
+    justify-content: center !important;
+  }
+
+  /* Gallery header: compact on mobile */
+  .jts-gallery-header {
+    padding: 32px 16px !important;
+  }
+
+  /* Blog cards: 1 column on mobile */
+  .blog-style1 .col-md-6,
+  .blog-style1 .col-lg-4 {
+    width: 100% !important;
+    max-width: 100% !important;
+    flex: 0 0 100% !important;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   5. GLOBAL — prevent horizontal overflow on all screens
+   -------------------------------------------------------------------------- */
+html, body {
+  overflow-x: hidden !important;
+  max-width: 100vw !important;
+}
+
+section,
+.container,
+.container-fluid,
+.row {
+  max-width: 100% !important;
+}
+
+img {
+  max-width: 100% !important;
+  height: auto;
+}
