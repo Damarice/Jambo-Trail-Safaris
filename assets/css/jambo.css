@@ -4568,3 +4568,275 @@ section#cta           { background-color: #1E4D2B !important; }
 section#why-choose    { background-color: #F0E9D6 !important; }
 section.blog-style1   { background-color: #FAF6EE !important; }
 .jts-gallery-header   { background-color: #F0E9D6; }
+
+
+/* ==========================================================================
+   FINAL COLOUR RESET — no green, no brown section backgrounds
+   Every background is ivory, cream, white, or dark-charcoal (footer only).
+   Green and brown are accent colours for text, icons, and buttons only.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. HERO — neutral black overlay, images fully visible
+   -------------------------------------------------------------------------- */
+
+/* Kill the green-tinted gradient that made slides look dark-green */
+.jts-hero-slide__bg::after,
+.hero-layout1::before {
+  background: linear-gradient(
+    180deg,
+    rgba(0,0,0,0.10) 0%,
+    rgba(0,0,0,0.30) 55%,
+    rgba(0,0,0,0.60) 100%
+  ) !important;
+}
+
+/* Earlier Phase 3 override that also set a green-tinted gradient */
+.jts-hero-slide__bg::after {
+  background: linear-gradient(
+    180deg,
+    rgba(0,0,0,0.10) 0%,
+    rgba(0,0,0,0.30) 55%,
+    rgba(0,0,0,0.60) 100%
+  ) !important;
+}
+
+/* Hero CTA button — white outlined, no brown fill */
+.hero-layout1 .vs-btn.style6,
+.jts-hero-slide__content .vs-btn.style6 {
+  background-color: transparent !important;
+  border: 2px solid #ffffff !important;
+  color: #ffffff !important;
+  font-size: var(--text-btn, 0.9375rem);
+  padding: 13px 28px;
+}
+
+.hero-layout1 .vs-btn.style6:hover,
+.jts-hero-slide__content .vs-btn.style6:hover {
+  background-color: #ffffff !important;
+  color: #2a1c0c !important;
+}
+
+/* --------------------------------------------------------------------------
+   2. SECTION BACKGROUNDS — strict ivory / cream alternation, nothing else
+   -------------------------------------------------------------------------- */
+
+/* Destinations — ivory */
+section#destinations {
+  background-color: #FAF6EE !important;
+  background-image: none !important;
+}
+
+/* Packages — cream */
+section#packages,
+section.vs-tour-package {
+  background-color: #F0E9D6 !important;
+  background-image: none !important;
+}
+
+/* Activities — ivory */
+section#activities {
+  background-color: #FAF6EE !important;
+  background-image: none !important;
+}
+
+/* CTA section — cream (NO green, NO brown) */
+section#cta,
+.jts-cta-band {
+  background-color: #F0E9D6 !important;
+  background-image: none !important;
+}
+
+/* CTA step numbers — green ring, transparent fill */
+.jts-cta-step-num {
+  background-color: transparent !important;
+  border: 2px solid #1E4D2B;
+  color: #1E4D2B !important;
+  font-weight: 700;
+}
+
+/* CTA WhatsApp outline button — green outlined, no brown */
+.btn-jt-whatsapp-outline {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 12px 24px;
+  border: 2px solid #1E4D2B;
+  color: #1E4D2B;
+  font-family: var(--font-heading, 'Plus Jakarta Sans', sans-serif);
+  font-size: var(--text-btn, 0.9375rem);
+  font-weight: 600;
+  border-radius: var(--radius-sm, 8px);
+  text-decoration: none;
+  background: transparent;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.btn-jt-whatsapp-outline:hover {
+  background-color: #1E4D2B;
+  color: #ffffff;
+}
+
+/* CTA section text — dark on light bg */
+section#cta .sec-title,
+.jts-cta-band .sec-title {
+  color: #2a1c0c !important;
+}
+
+section#cta .sec-subtitle,
+.jts-cta-band .sec-subtitle {
+  color: #1E4D2B !important;
+}
+
+section#cta p,
+.jts-cta-band p,
+.jts-cta-step-mini {
+  color: #5a4b3c !important;
+}
+
+/* Why Choose — ivory (alternates with cream above) */
+section#why-choose {
+  background-color: #FAF6EE !important;
+  background-image: none !important;
+}
+
+/* Blog — cream */
+section.blog-style1 {
+  background-color: #F0E9D6 !important;
+  background-image: none !important;
+}
+
+/* Gallery header — ivory */
+.jts-gallery-header {
+  background-color: #FAF6EE !important;
+  background-image: none !important;
+}
+
+/* Kill any residual bg-third-theme-color green on sections */
+section.bg-third-theme-color,
+div.bg-third-theme-color:not(.footer-cta) {
+  background-color: #FAF6EE !important;
+}
+
+/* --------------------------------------------------------------------------
+   3. FOOTER — charcoal dark, no brown, no green
+   -------------------------------------------------------------------------- */
+
+/* Full footer body — dark charcoal background */
+.jts-footer-clean,
+.jts-footer-clean .footer-top,
+.jts-footer-clean .footer-center {
+  background-color: #1c1c1c !important;
+  background-image: none !important;
+}
+
+/* Footer CTA contact strip — slightly lighter charcoal card */
+.jts-footer-clean .footer-cta,
+.jts-footer-clean .bg-third-theme-color {
+  background-color: #2a2a2a !important;
+  background-image: none !important;
+  border-radius: 10px;
+  box-shadow: none;
+}
+
+/* Footer CTA text — white on dark */
+.jts-footer-clean .footer-cta .info-title,
+.jts-footer-clean .footer-cta h5 {
+  color: #ffffff !important;
+}
+
+.jts-footer-clean .footer-cta p,
+.jts-footer-clean .footer-cta a {
+  color: rgba(255,255,255,0.75) !important;
+}
+
+.jts-footer-clean .footer-cta a:hover {
+  color: #ffffff !important;
+}
+
+/* Footer CTA icon circles — green */
+.jts-footer-clean .footer-cta .contact-item .icon {
+  background-color: #1E4D2B !important;
+  color: #ffffff;
+}
+
+/* Footer CTA button — solid green */
+.jts-footer-clean .footer-cta .vs-btn.style6 {
+  background-color: #1E4D2B !important;
+  border-color: #1E4D2B !important;
+  color: #ffffff !important;
+}
+
+.jts-footer-clean .footer-cta .vs-btn.style6:hover {
+  background-color: #163d22 !important;
+  border-color: #163d22 !important;
+}
+
+/* Footer widget text */
+.jts-footer-clean .vs-footer,
+.jts-footer-clean .footer-widget,
+.jts-footer-clean .footer-widget p,
+.jts-footer-clean .footer-widgets p {
+  color: rgba(255,255,255,0.65) !important;
+  background-color: transparent !important;
+}
+
+/* Footer widget titles */
+.jts-footer-clean .footer-widget .widget_title,
+.jts-footer-clean .widgets-title,
+.jts-footer-clean .footer-widget h5 {
+  color: #ffffff !important;
+}
+
+/* Footer links */
+.jts-footer-clean .footer-widget a,
+.jts-footer-clean .footer-links a,
+.jts-footer-clean .vs-footer a {
+  color: rgba(255,255,255,0.65) !important;
+}
+
+.jts-footer-clean .footer-widget a:hover,
+.jts-footer-clean .footer-links a:hover {
+  color: #ffffff !important;
+}
+
+/* Newsletter input */
+.jts-footer-clean .newsletter .form-control {
+  background-color: rgba(255,255,255,0.08);
+  border-color: rgba(255,255,255,0.20);
+  color: #ffffff;
+}
+
+/* Footer bottom bar — deeper charcoal */
+.jts-footer-clean .footer-bottom {
+  background-color: #111111 !important;
+  background-image: none !important;
+}
+
+.jts-footer-clean .footer-bottom,
+.jts-footer-clean .footer-bottom p,
+.jts-footer-clean .footer-bottom a,
+.jts-footer-clean .footer-copyright {
+  color: rgba(255,255,255,0.55) !important;
+}
+
+.jts-footer-clean .footer-bottom a:hover,
+.jts-footer-clean .footer-bottom .text-theme-color {
+  color: rgba(255,255,255,0.90) !important;
+}
+
+/* --------------------------------------------------------------------------
+   4. GLOBAL — strip green/brown from ALL section backgrounds
+   -------------------------------------------------------------------------- */
+
+/* Blanket kill: any element using the old third-theme or forest vars
+   as a section background gets ivory instead */
+.section-bg-dark {
+  background-color: #2a2a2a !important;    /* dark charcoal only for explicit dark sections */
+}
+
+/* Remove the old CTA section padding override that expected dark bg */
+#cta.space {
+  padding-top: var(--space-xl, 80px);
+  padding-bottom: var(--space-xl, 80px);
+}
