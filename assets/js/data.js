@@ -1173,6 +1173,21 @@
       dest.packages = packages.filter(function (pkg) {
         return pkg.destinationId === dest.id || pkg.destinationId === dest.slug;
       });
+      var packagePrice = dest.packages.reduce(function (lowest, pkg) {
+        var price = Number(pkg.price);
+        return price > 0 && price < lowest ? price : lowest;
+      }, Number.MAX_VALUE);
+      if (packagePrice < Number.MAX_VALUE) {
+        dest.fromPriceKes = packagePrice;
+      } else if (!(Number(dest.fromPriceKes) > 0)) {
+        var seedDestinations = JTS.seed && JTS.seed.destinations || [];
+        var seedDestination = seedDestinations.filter(function (item) {
+          return keyOf(item) === keyOf(dest);
+        })[0];
+        if (seedDestination && Number(seedDestination.fromPriceKes) > 0) {
+          dest.fromPriceKes = Number(seedDestination.fromPriceKes);
+        }
+      }
       dest.packageCount = dest.packages.length;
       dest.relatedHeading = dest.packageCount
         ? "Trips to " + dest.name

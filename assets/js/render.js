@@ -69,10 +69,6 @@
   var usdRateDate = "";
 
   function destinationPrice(record) {
-    if (record.price && Number(record.price) > 0) {
-      return Number(record.price);
-    }
-
     var linked = (JTS.data.packages || []).filter(function (pkg) {
       return (pkg.destinationId === record.id ||
         (record.slug && pkg.destinationId === record.slug)) && Number(pkg.price) > 0;
@@ -85,7 +81,11 @@
       }, Number.MAX_VALUE);
     }
 
-    return Number(record.fromPriceKes) > 0 ? Number(record.fromPriceKes) : 0;
+    if (Number(record.fromPriceKes) > 0) {
+      return Number(record.fromPriceKes);
+    }
+
+    return Number(record.price) > 0 ? Number(record.price) : 0;
   }
 
   function loadUsdRate() {
@@ -268,7 +268,7 @@
 
     /* Destinations page card — full-bleed image with overlay price badge */
     "destination-card": function (d) {
-      var priceNum = d.fromPriceKes ? Number(d.fromPriceKes) : 0;
+      var priceNum = destinationPrice(d);
       var priceStr = priceNum ? 'From KSh\u00a0' + priceNum.toLocaleString() : '';
       var url = d.url || ('/destination-details?destination=' + d.id);
       return '' +
@@ -327,7 +327,7 @@
 
     /* Destinations compare table row. */
     "destination-row": function (d) {
-      var priceNum = d.fromPriceKes ? Number(d.fromPriceKes) : 0;
+      var priceNum = destinationPrice(d);
       var priceStr = priceNum ? 'KSh\u00a0' + priceNum.toLocaleString() : '\u2014';
       var url = d.url || ('/destination-details?destination=' + d.id);
       return '' +
