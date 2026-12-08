@@ -890,7 +890,10 @@
     if (!record) { return; }
 
     var isDestination = JTS.collection === "destinations";
+    var isPackage = JTS.collection === "packages";
+    var isDetailPage = isDestination || isPackage;
     if (document.body) {
+      document.body.classList.toggle("jts-detail-page", isDetailPage);
       document.body.classList.toggle("jts-destination-detail", isDestination);
     }
 
@@ -907,18 +910,18 @@
       }
     );
 
-    if (isDestination) {
+    if (isDetailPage) {
       var faqList = scope.querySelector("#jtsFaq");
       var faqSection = faqList && faqList.closest("section");
-      if (faqSection && !faqSection.closest(".jts-destination-faq-row")) {
+      if (faqSection && !faqSection.closest(".jts-detail-faq-row")) {
         var detailRow = faqSection.closest(".row");
         if (detailRow && detailRow.parentNode) {
           var faqRow = document.createElement("div");
           var faqColumn = document.createElement("div");
-          faqRow.className = "row mt-2 jts-destination-faq-row";
+          faqRow.className = "row mt-2 jts-detail-faq-row";
           faqRow.setAttribute("data-jts-when", "detail.faqs");
           faqColumn.className = "col-12";
-          faqSection.classList.add("jts-destination-faq-panel");
+          faqSection.classList.add("jts-detail-faq-panel");
           faqColumn.appendChild(faqSection);
           faqRow.appendChild(faqColumn);
           detailRow.parentNode.insertBefore(faqRow, detailRow.nextSibling);

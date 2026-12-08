@@ -436,7 +436,9 @@
           var pillsEl = document.getElementById('jts-stat-pills');
           var facts = r.detail && r.detail.facts;
           if (pillsEl && facts && facts.length) {
-            var pillFacts = window.JTS.collection === 'destinations'
+            var isDestinationOrPackage = window.JTS.collection === 'destinations' ||
+              window.JTS.collection === 'packages';
+            var pillFacts = isDestinationOrPackage
               ? facts.filter(function (fact) { return fact.label === 'Best Season'; }).slice(0, 1)
               : facts.slice(0, 4);
             var iconMap = {

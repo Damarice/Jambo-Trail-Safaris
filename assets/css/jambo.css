@@ -7545,13 +7545,13 @@ img {
   }
 }
 
-/* Destination detail pages: image-led layout. */
-.jts-destination-detail .jts-detail-hero {
+/* Destination and safari-package detail pages: image-led layout. */
+.jts-detail-page .jts-detail-hero {
   height: clamp(320px, calc(100vh - 190px), 640px);
   height: clamp(320px, calc(100svh - 190px), 640px);
 }
 
-.jts-destination-detail .jts-detail-hero__img {
+.jts-detail-page .jts-detail-hero__img {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -7560,7 +7560,7 @@ img {
   object-position: center 45%;
 }
 
-.jts-destination-detail .jts-detail-hero__overlay {
+.jts-detail-page .jts-detail-hero__overlay {
   align-items: flex-start;
   padding: clamp(24px, 5vw, 72px) clamp(20px, 7vw, 100px);
   background:
@@ -7568,7 +7568,7 @@ img {
     linear-gradient(0deg, rgba(20, 33, 22, .42), transparent 62%);
 }
 
-.jts-destination-detail .jts-price-badge {
+.jts-detail-page .jts-price-badge {
   align-self: flex-start;
   width: fit-content;
   max-width: 100%;
@@ -7578,50 +7578,50 @@ img {
   backdrop-filter: blur(8px);
 }
 
-.jts-destination-detail .jts-detail-hero h1 {
+.jts-detail-page .jts-detail-hero h1 {
   max-width: 900px;
   margin-bottom: 4px;
   font-size: clamp(2.6rem, 7vw, 5.5rem);
   line-height: 1.04;
 }
 
-.jts-destination-detail .jts-detail-hero__tagline {
+.jts-detail-page .jts-detail-hero__tagline {
   margin: 0 0 20px;
   color: rgba(255, 255, 255, .9);
   font-size: clamp(1rem, 1.8vw, 1.3rem);
   font-weight: 500;
 }
 
-.jts-destination-detail .jts-detail-hero__tagline:empty {
+.jts-detail-page .jts-detail-hero__tagline:empty {
   display: none;
 }
 
-.jts-destination-detail .jts-stat-pills {
+.jts-detail-page .jts-stat-pills {
   max-width: 900px;
   gap: 8px;
 }
 
-.jts-destination-detail .jts-stat-pills:empty {
+.jts-detail-page .jts-stat-pills:empty {
   display: none;
 }
 
-.jts-destination-detail .jts-stat-pill {
+.jts-detail-page .jts-stat-pill {
   border-radius: 12px;
   background: rgba(255, 255, 255, .14);
   backdrop-filter: blur(8px);
 }
 
-.jts-destination-detail .jts-detail-wrap {
+.jts-detail-page .jts-detail-wrap {
   padding: clamp(24px, 4vw, 48px) 0 clamp(36px, 5vw, 64px);
   background: var(--color-bg-main, #faf6ee);
 }
 
-.jts-destination-detail .jts-detail-wrap > .container > .row {
+.jts-detail-page .jts-detail-wrap > .container > .row {
   --bs-gutter-x: clamp(16px, 3vw, 36px);
   --bs-gutter-y: 20px;
 }
 
-.jts-destination-detail .jts-destination-faq-panel {
+.jts-detail-page .jts-detail-faq-panel {
   padding: clamp(22px, 3vw, 34px);
   border: 1px solid rgba(58, 39, 18, .08);
   border-radius: 20px;
@@ -7629,7 +7629,7 @@ img {
   box-shadow: 0 12px 36px rgba(40, 35, 25, .045);
 }
 
-.jts-destination-detail .jts-detail-wrap .col-lg-8 > section {
+.jts-detail-page .jts-detail-wrap .col-lg-8 > section {
   margin-bottom: 18px !important;
   padding: clamp(22px, 3vw, 34px);
   border: 1px solid rgba(58, 39, 18, .08);
@@ -7638,13 +7638,13 @@ img {
   box-shadow: 0 12px 36px rgba(40, 35, 25, .045);
 }
 
-.jts-destination-detail .jts-detail-wrap .jts-section-heading {
+.jts-detail-page .jts-detail-wrap .jts-section-heading {
   margin-bottom: 14px;
   color: var(--color-primary, #1e4d2b);
   font-size: clamp(1.35rem, 2.2vw, 1.8rem);
 }
 
-.jts-destination-detail [data-jts-each="detail.overview.paragraphs"] p {
+.jts-detail-page [data-jts-each="detail.overview.paragraphs"] p {
   max-width: 68ch;
   margin-bottom: 0;
   color: var(--color-text-body, #3e4a32);
@@ -7652,17 +7652,17 @@ img {
   line-height: 1.7;
 }
 
-.jts-destination-detail [data-jts-each="detail.overview.paragraphs"] p + p {
+.jts-detail-page [data-jts-each="detail.overview.paragraphs"] p + p {
   margin-top: 14px;
 }
 
-.jts-destination-detail .jts-destination-highlights {
+.jts-detail-page .jts-destination-highlights {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 10px;
 }
 
-.jts-destination-detail .jts-destination-highlights li {
+.jts-detail-page .jts-destination-highlights li {
   min-height: 54px;
   padding: 12px 14px;
   border-radius: 12px;
@@ -7671,36 +7671,36 @@ img {
   font-size: .92rem;
 }
 
-.jts-destination-detail .jts-destination-highlights li i {
+.jts-detail-page .jts-destination-highlights li i {
   flex: 0 0 auto;
   color: var(--color-primary, #1e4d2b);
 }
 
-.jts-destination-detail .jts-destination-faq .accordion-item {
+.jts-detail-page .jts-itinerary-day .accordion-item {
   margin-bottom: 8px;
   border: 1px solid rgba(58, 39, 18, .1);
   border-radius: 12px;
   background: #fff;
 }
 
-.jts-destination-detail .jts-destination-faq .accordion-button {
+.jts-detail-page .jts-itinerary-day .accordion-button {
   padding: 16px 18px;
   border-radius: 12px;
   background: #fff;
   color: var(--color-text-heading, #1a2410);
 }
 
-.jts-destination-detail .jts-destination-faq .accordion-button:not(.collapsed) {
+.jts-detail-page .jts-itinerary-day .accordion-button:not(.collapsed) {
   background: #f7f5ef;
   color: var(--color-primary, #1e4d2b);
 }
 
-.jts-destination-detail .jts-destination-faq .accordion-body {
+.jts-detail-page .jts-itinerary-day .accordion-body {
   padding: 0 18px 18px;
   color: var(--color-text-body, #3e4a32);
 }
 
-.jts-destination-detail .jts-sidebar-quote {
+.jts-detail-page .jts-sidebar-quote {
   top: 108px;
   padding: clamp(22px, 3vw, 30px);
   border: 1px solid rgba(58, 39, 18, .08);
@@ -7713,41 +7713,41 @@ img {
 }
 
 @media (max-width: 991.98px) {
-  .jts-destination-detail .jts-detail-wrap .col-lg-4 {
+  .jts-detail-page .jts-detail-wrap .col-lg-4 {
     order: -1;
   }
 }
 
 @media (max-width: 767.98px) {
-  .jts-destination-detail .jts-detail-hero {
+  .jts-detail-page .jts-detail-hero {
     height: clamp(300px, calc(100vh - 180px), 500px);
     height: clamp(300px, calc(100svh - 180px), 500px);
   }
 
-  .jts-destination-detail .jts-detail-hero__overlay {
+  .jts-detail-page .jts-detail-hero__overlay {
     justify-content: flex-end;
     padding: 24px clamp(18px, 5vw, 34px);
     background:
       linear-gradient(0deg, rgba(20, 33, 22, .82), rgba(20, 33, 22, .08) 100%);
   }
 
-  .jts-destination-detail .jts-stat-pills {
+  .jts-detail-page .jts-stat-pills {
     gap: 6px;
   }
 
-  .jts-destination-detail .jts-stat-pill {
+  .jts-detail-page .jts-stat-pill {
     padding: 6px 10px;
     font-size: .75rem;
   }
 }
 
 @media (max-width: 575.98px) {
-  .jts-destination-detail .jts-detail-hero {
+  .jts-detail-page .jts-detail-hero {
     height: clamp(280px, calc(100vh - 170px), 440px);
     height: clamp(280px, calc(100svh - 170px), 440px);
   }
 
-  .jts-destination-detail .jts-destination-highlights {
+  .jts-detail-page .jts-destination-highlights {
     grid-template-columns: 1fr;
   }
 }

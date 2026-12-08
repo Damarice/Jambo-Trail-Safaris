@@ -820,9 +820,8 @@
       priceChild: 34000, wasChild: 42000,
       image: "assets/img/jts/wildebeest-migration.jpg",
       alt: "3 Days Maasai Mara Great Migration Safari",
-      /* The only package written up in full. Packages without a detail
-         record fall back to an enquiry panel rather than borrowing
-         another trip's itinerary. */
+      /* This is the only package with a day-by-day itinerary and inclusion
+         list. Other packages use their own overview and FAQs. */
       detail: {
         "heroTitle": "Maasai Mara Safari",
         "facts": [
@@ -866,7 +865,9 @@
         "overview": {
           "paragraphs": [
             "The Maasai Mara National Reserve sits in the south-west of Kenya and covers 1,510 square kilometres of open plain, riverine forest and rolling grassland. It holds an exceptional year-round concentration of game, and between July and October it takes on the wildebeest, zebra and antelope of the Great Migration.",
-            "Elephant, buffalo, giraffe, lion and cheetah are common here. Leopards are seen often, black rhino keep to the dense thickets, and the Mara River holds large pods of hippo and very big crocodile. For photographers and birders it is among the best three days in East Africa."
+            "Elephant, buffalo, giraffe, lion and cheetah are common here. Leopards are seen often, black rhino keep to the dense thickets, and the Mara River holds large pods of hippo and very big crocodile. For photographers and birders it is among the best three days in East Africa.",
+            "This three-day road safari is designed to give you time in the reserve as well as the journey from Nairobi. The first afternoon and final morning can include game viewing when timing allows, with the full day in between reserved for exploring further afield with your guide.",
+            "The Migration is a natural movement, not a scheduled event, so river crossings cannot be promised on a particular date. Your guide follows recent wildlife reports and adjusts the route to conditions. Balloon flights and cultural visits are optional extras; ask us to confirm their availability and cost for your dates."
           ],
           "highlights": [
             "Depart Nairobi by road and enter through Sekenani Gate",
@@ -938,7 +939,39 @@
       destinationId: "diani-beach", location: "Diani, Kwale",
       days: 3, price: 28900, was: 34500, featured: true,
       image: "assets/img/jts/sea-cliff.jpg",
-      alt: "3 Days Diani Beach Escape by Road"
+      alt: "3 Days Diani Beach Escape by Road",
+      detail: {
+        heroTitle: "Diani Beach Escape",
+        facts: [
+          { label: "Best Season", value: "Dec - Mar, Jul - Oct" },
+          { label: "Getting there", value: "About 8 hrs by road from Nairobi" },
+          { label: "Beach length", value: "About 17 km" }
+        ],
+        overview: {
+          paragraphs: [
+            "This three-day package is a road-based coast break in Diani, on Kenya's south coast. The drive from Nairobi takes most of a day, so the trip suits travellers who want a beach stay without taking a domestic flight and are happy to make the journey part of the experience.",
+            "Diani's long white-sand shoreline is protected by an offshore reef, with warm Indian Ocean water and coastal forest behind the beach. The area has a wide choice of places to stay, from smaller guest houses to full-service resorts, and a relaxed pace that contrasts with a busy safari itinerary.",
+            "Snorkelling, diving and kitesurfing are popular ways to spend time on the water. Conditions change with the tide, wind and season, so activities are best arranged locally after checking the day's conditions. Beach walks and time at the resort are easy alternatives when you want a slower day.",
+            "There is more to explore beyond the shoreline: Shimba Hills is inland, while Wasini Island and the Kisite area are reached by boat from the south coast. These are possible add-on excursions rather than assumed inclusions; tell us what interests you and we can confirm options and costs."
+          ],
+          highlights: [
+            "Three-day coast break reached by road",
+            "Long, reef-protected Diani shoreline",
+            "Optional snorkelling, diving and kitesurfing",
+            "Possible day trips to Shimba Hills or Wasini"
+          ]
+        },
+        faqs: [
+          {
+            question: "How long is the drive from Nairobi?",
+            answer: "The drive is around eight hours in typical conditions, but traffic and stops can change the total time. We will confirm the pickup plan and expected journey for your travel date."
+          },
+          {
+            question: "Are water sports included in the package price?",
+            answer: "The package is listed as a beach escape by road; individual water sports and excursions may cost extra. Ask us to confirm what is included in the current quote before booking."
+          }
+        ]
+      }
     },
     {
       id: "naivasha-hells-gate-2d",
@@ -947,7 +980,39 @@
       destinationId: "lake-naivasha", location: "Naivasha, Nakuru",
       days: 2, price: 16500, was: 21000, featured: true,
       image: "assets/img/jts/acacia-park.jpg",
-      alt: "2 Days Naivasha and Hell's Gate Getaway"
+      alt: "2 Days Naivasha and Hell's Gate Getaway",
+      detail: {
+        heroTitle: "Naivasha & Hell's Gate Getaway",
+        facts: [
+          { label: "Best Season", value: "Year round" },
+          { label: "Getting there", value: "About 2 hrs by road from Nairobi" },
+          { label: "Setting", value: "Lake, cliffs and Rift Valley floor" }
+        ],
+        overview: {
+          paragraphs: [
+            "This two-day getaway combines Lake Naivasha's freshwater scenery with a visit to Hell's Gate National Park. It is an easy escape from Nairobi, with a shorter road journey than most wildlife safaris and a mix of lake, open country and dramatic Rift Valley cliffs.",
+            "A boat trip on the lake is a relaxed way to see the shoreline, waterbirds and hippos from the water. The lake is known for its birdlife, and its fever-tree edges create a very different landscape from the open savannah parks.",
+            "Hell's Gate is one of the few Kenyan parks where visitors can explore parts of the park by bicycle or on foot, subject to park rules and local conditions. Its cliffs, geothermal features and gorge make the visit active and scenic rather than a vehicle-only game drive.",
+            "The two days are best used at an unhurried pace: allow time for the road, the lake and the park instead of trying to fit in every nearby attraction. Crescent Island is another possible activity in the area; confirm availability and any additional costs when planning."
+          ],
+          highlights: [
+            "A short road escape from Nairobi",
+            "Boat trips and birdlife on Lake Naivasha",
+            "Cycling or walking options at Hell's Gate",
+            "Rift Valley cliffs and geothermal scenery"
+          ]
+        },
+        faqs: [
+          {
+            question: "Can I cycle inside Hell's Gate?",
+            answer: "Cycling is a popular way to explore parts of the park, subject to park rules and conditions on the day. Bike hire and other activity costs should be confirmed when you enquire."
+          },
+          {
+            question: "Is the boat trip included?",
+            answer: "The package listing does not specify every activity inclusion. Ask us to confirm whether the lake boat trip, park fees and equipment are included in your current quote."
+          }
+        ]
+      }
     },
     {
       id: "samburu-special-five-3d",
@@ -956,7 +1021,39 @@
       destinationId: "samburu", location: "Samburu, Isiolo",
       days: 3, price: 38000, was: 45000, featured: true,
       image: "assets/img/jts/Samburu_National_Reserve_Kenya.jpg",
-      alt: "3 Days Samburu Special Five Safari"
+      alt: "3 Days Samburu Special Five Safari",
+      detail: {
+        heroTitle: "Samburu Special Five Safari",
+        facts: [
+          { label: "Best Season", value: "Jun - Oct, Dec - Mar" },
+          { label: "Getting there", value: "About 6 hrs by road from Nairobi" },
+          { label: "Known for", value: "The Samburu Special Five" }
+        ],
+        overview: {
+          paragraphs: [
+            "This three-day safari heads north to Samburu, a dry-country reserve shaped by the Ewaso Ng'iro River. The river draws wildlife into a narrow band of greener vegetation, while the surrounding scrub, rocky hills and doum palms give the landscape a distinctive northern Kenya character.",
+            "Samburu is especially known for the Special Five: Grevy's zebra, reticulated giraffe, Beisa oryx, gerenuk and Somali ostrich. These species are adapted to the arid north and make the reserve a strong choice for travellers who have already seen the southern parks or want a different wildlife experience.",
+            "Game drives follow the river and nearby plains, where elephants, big cats and other wildlife are also found. Sightings depend on the season and animal movement, but the contrast between riverine habitat and dry scrub makes each drive varied even when the Special Five are not all seen.",
+            "The reserve is around six hours from Nairobi by road, and flights to the area can shorten the journey. Three days gives time for the transfer and several drives. Stays are available in and around the reserve; neighbouring Buffalo Springs and Shaba can also be added to a wider northern circuit."
+          ],
+          highlights: [
+            "Search for the Samburu Special Five",
+            "Game drives beside the Ewaso Ng'iro River",
+            "Distinctive northern Kenya landscapes",
+            "Possible extensions to Buffalo Springs and Shaba"
+          ]
+        },
+        faqs: [
+          {
+            question: "What are the Samburu Special Five?",
+            answer: "They are Grevy's zebra, reticulated giraffe, Beisa oryx, gerenuk and Somali ostrich. They are northern dry-country species, and sightings are never guaranteed on a particular drive."
+          },
+          {
+            question: "Can I fly to Samburu instead of driving?",
+            answer: "Flights serve the area and can reduce the time spent travelling overland. Availability and transfers depend on your dates and camp, so ask us to include the options in your quote."
+          }
+        ]
+      }
     },
     {
       id: "amboseli-tsavo-west-4d",
@@ -965,7 +1062,39 @@
       destinationId: "amboseli", location: "Amboseli, Tsavo West",
       days: 4, price: 49000, was: 58000, featured: true,
       image: "assets/img/jts/acacia-park.jpg",
-      alt: "4 Days Amboseli and Tsavo West Safari"
+      alt: "4 Days Amboseli and Tsavo West Safari",
+      detail: {
+        heroTitle: "Amboseli & Tsavo West Safari",
+        facts: [
+          { label: "Best Season", value: "Jun - Oct, Jan & Feb" },
+          { label: "Duration", value: "4 days" },
+          { label: "Parks", value: "Amboseli and Tsavo West" }
+        ],
+        overview: {
+          paragraphs: [
+            "This four-day safari links Amboseli's open basin with the varied terrain of Tsavo West. The two parks offer a strong contrast: Amboseli is known for elephant herds and views towards Mount Kilimanjaro, while Tsavo West is hillier, with volcanic scenery, springs and thicker vegetation.",
+            "In Amboseli, game viewing centres on the wetlands and open plains. Elephants are a major draw, and the mountain can be a striking backdrop when the weather is clear. Clouds often gather later in the day, so early morning is usually the best time to look for an unobstructed view.",
+            "Tsavo West adds a different set of landscapes and landmarks, including Mzima Springs and the park's volcanic hills. The springs are known for clear water and wildlife around the pools; the park's size means the route and lodge location matter when planning each day's drives.",
+            "Four days allows the trip to include both parks without treating either as a quick roadside stop. The exact order of visits and time in each park depends on the route and accommodation selected. Ask us to confirm the proposed itinerary, park fees and inclusions for your dates."
+          ],
+          highlights: [
+            "Two contrasting parks in one four-day safari",
+            "Amboseli elephants and possible Kilimanjaro views",
+            "Mzima Springs and volcanic scenery in Tsavo West",
+            "Game drives across wetlands, plains and hills"
+          ]
+        },
+        faqs: [
+          {
+            question: "Will I definitely see Mount Kilimanjaro?",
+            answer: "No. The mountain is often covered by cloud, especially later in the day. Early morning offers a better chance of a clear view, but visibility depends on the weather."
+          },
+          {
+            question: "What is the difference between the two parks?",
+            answer: "Amboseli is known for elephants, open plains and its Kilimanjaro backdrop. Tsavo West is more varied and hilly, with volcanic features and Mzima Springs. This package visits Tsavo West rather than Tsavo East."
+          }
+        ]
+      }
     },
     {
       id: "dubai-low-season-5d",
@@ -974,7 +1103,58 @@
       destinationId: null, location: "Dubai, UAE",
       days: 5, price: 165000, was: 195000, featured: true,
       image: "assets/img/jts/dubai-marina.jpg",
-      alt: "5 Days Dubai Low Season Package"
+      alt: "5 Days Dubai Low Season Package",
+      detail: {
+        heroTitle: "Dubai Low Season Holiday",
+        facts: [
+          { label: "Duration", value: "5 days" },
+          { label: "Destination", value: "Dubai, UAE" },
+          { label: "Package type", value: "Low-season holiday" }
+        ],
+        overview: {
+          paragraphs: [
+            "This five-day Dubai break is advertised as a low-season package and " +
+            "starts from KSh 165,000 per person. Travel dates, availability, " +
+            "airfare and hotel arrangements need to be confirmed in a dated quote.",
+            "Dubai combines modern districts and landmark architecture with " +
+            "older neighbourhoods around Dubai Creek. Depending on your interests " +
+            "and schedule, time in the city can be planned around landmarks, " +
+            "shopping, museums, beaches or guided tours.",
+            "Desert excursions, attraction tickets and transfers may be options " +
+            "to discuss, but they are not assumed to be included in the listed " +
+            "starting price. What fits depends on flight times and the hotel " +
+            "selected.",
+            "The package listing does not specify an airline, hotel category, " +
+            "meals, visa support or transfer arrangements. Before booking, ask " +
+            "for a written itinerary and itemized inclusions and exclusions for " +
+            "your exact dates."
+          ],
+          highlights: [
+            "Plan time around Dubai's skyline and landmark districts",
+            "Explore historic neighbourhoods around Dubai Creek",
+            "Choose shopping, beach or cultural stops to suit your trip",
+            "Ask about desert excursions and attraction tickets as options"
+          ]
+        },
+        faqs: [
+          {
+            question: "What does the starting price include?",
+            answer: "The listing shows a starting price only; it does not specify flights, hotel category, meals, transfers, visa support or attraction tickets. Request an itemized quote for your dates before booking."
+          },
+          {
+            question: "Are the desert safari and attraction tickets included?",
+            answer: "They are not confirmed as included in the listing. Ask which activities are available and whether they are included or separately priced in your quote."
+          },
+          {
+            question: "Which dates count as low season?",
+            answer: "The dates and availability can vary. Ask for the exact travel dates and price validity in your quote rather than assuming a fixed low-season period."
+          },
+          {
+            question: "Do I need a visa for Dubai?",
+            answer: "Entry requirements depend on your passport and can change. Check current UAE entry requirements for your nationality before booking."
+          }
+        ]
+      }
     }
   ];
 
@@ -1413,7 +1593,8 @@
   JTS.adopt = function (data, origin) {
     if (!data || !data.site) { return false; }
     JTS.currentSignature = JTS.signature(data);
-    hydrateDestinationCopy(data);
+    hydrateBundledDetails(data, "destinations");
+    hydrateBundledDetails(data, "packages");
     JTS.data = derive(data);
     JTS.origin = origin || "unknown";
     return true;
@@ -1423,22 +1604,30 @@
      snapshot instead - the two hold the same stored fields. */
   JTS.currentSignature = JTS.signature(JTS.seed);
 
-  /* Expand unchanged bundled destination copy in older cached/Firestore
-     records without replacing text that an editor has since revised. */
-  function hydrateDestinationCopy(data) {
-    var destinations = data.destinations || [];
-    var seedDestinations = JTS.seed.destinations || [];
+  /* Fill details from the bundle in older records, extending overview copy
+     only when its existing paragraphs still match the original seed. */
+  function hydrateBundledDetails(data, collection) {
+    var records = data[collection] || [];
+    var seedRecords = JTS.seed[collection] || [];
 
-    destinations.forEach(function (destination) {
-      var seed = seedDestinations.filter(function (item) {
-        return keyOf(item) === keyOf(destination);
+    records.forEach(function (record) {
+      var seed = seedRecords.filter(function (item) {
+        return keyOf(item) === keyOf(record);
       })[0];
-      var seedParagraphs = seed && seed.detail && seed.detail.overview &&
-        seed.detail.overview.paragraphs;
-      if (!seedParagraphs || !seedParagraphs.length) { return; }
+      if (!seed || !seed.detail) { return; }
 
-      var detail = destination.detail || (destination.detail = {});
-      var overview = detail.overview || (detail.overview = {});
+      var detail = record.detail || (record.detail = {});
+      Object.keys(seed.detail).forEach(function (key) {
+        if (typeof detail[key] === "undefined") {
+          detail[key] = JSON.parse(JSON.stringify(seed.detail[key]));
+        }
+      });
+
+      var seedOverview = seed.detail.overview;
+      var overview = detail.overview;
+      var seedParagraphs = seedOverview && seedOverview.paragraphs;
+      if (!overview || !seedParagraphs || !seedParagraphs.length) { return; }
+
       var paragraphs = overview.paragraphs || [];
       if (paragraphs.length > seedParagraphs.length) { return; }
       for (var i = 0; i < paragraphs.length; i++) {
