@@ -136,16 +136,25 @@
 
     /* Modern destination card with pricing details - matches premium redesign */
     "destination-card-modern": function (d) {
-      // Debug: log the destination data
-      console.log('Rendering destination:', d.name, 'Price:', d.fromPriceKes);
+      // Extract price - check multiple possible fields
+      var priceNum = 0;
+      if (d.fromPriceKes && !isNaN(Number(d.fromPriceKes))) {
+        priceNum = Number(d.fromPriceKes);
+      }
       
-      var priceNum = d.fromPriceKes ? Number(d.fromPriceKes) : 0;
-      var priceKes = priceNum > 0 ? 'KSh ' + priceNum.toLocaleString() : '';
-      var priceUsd = priceNum > 0 ? 'USD ' + Math.round(priceNum / 130).toLocaleString() : '';
+      console.log('Destination:', d.name, '| fromPriceKes:', d.fromPriceKes, '| priceNum:', priceNum);
+      
+      var priceKes = '';
+      var priceUsd = '';
+      if (priceNum && priceNum > 0) {
+        priceKes = 'KSh ' + priceNum.toLocaleString();
+        priceUsd = 'USD ' + Math.round(priceNum / 130).toLocaleString();
+      }
+      
       var url = d.url || ('destination-details.html?destination=' + d.id);
       
       var priceHtml = '';
-      if (priceKes) {
+      if (priceKes && priceUsd) {
         priceHtml = '<div style="background: #f8f6f0; padding: 16px; border-radius: 8px; margin-bottom: 16px;">' +
           '<div style="margin-bottom: 8px;">' +
             '<span style="display: block; color: #5a4b3c; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 4px;">Starting from</span>' +
