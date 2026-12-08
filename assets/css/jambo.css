@@ -7375,3 +7375,172 @@ img {
     padding: 2px 0;
   }
 }
+
+.jts-about-story {
+  padding: clamp(56px, 8vw, 104px) 0;
+  background: #f8f6f0;
+}
+
+.jts-about-story__heading {
+  max-width: 760px;
+  margin: 0 auto clamp(36px, 5vw, 64px);
+}
+
+.jts-about-story__heading .jts-label,
+.jts-about-story__copy .jts-label,
+.jts-about-includes__heading .jts-label {
+  display: inline-block;
+  margin-bottom: 12px;
+  color: var(--color-accent, #f7921e);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.jts-about-story__heading h2,
+.jts-about-includes__heading h2 {
+  margin: 0;
+  color: var(--color-primary, #1e4d2b);
+  font-size: clamp(2rem, 4vw, 3.25rem);
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.jts-about-story__copy h2 {
+  margin: 0 0 18px;
+  color: var(--color-primary, #1e4d2b);
+  font-size: clamp(1.7rem, 3vw, 2.4rem);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.jts-about-story__content {
+  color: var(--color-text-body, #5a4b3c);
+  font-size: 1rem;
+  line-height: 1.8;
+}
+
+.jts-about-story__content > p {
+  margin-bottom: 22px;
+}
+
+.jts-about-story__list {
+  display: grid;
+  gap: 12px;
+  margin: 0 0 28px;
+  padding: 0;
+  list-style: none;
+}
+
+.jts-about-story__list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.jts-about-story__list i {
+  margin-top: 6px;
+  color: var(--color-primary, #1e4d2b);
+}
+
+.jts-about-story__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 22px;
+  border-radius: 999px;
+  background: var(--color-primary, #1e4d2b);
+  color: #fff;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background-color 180ms ease, transform 180ms ease;
+}
+
+.jts-about-story__link:hover {
+  transform: translateY(-2px);
+  background: #163d22;
+  color: #fff;
+}
+
+.jts-about-story__image {
+  display: block;
+  width: 100%;
+  min-height: 320px;
+  max-height: 520px;
+  border-radius: 18px;
+  object-fit: cover;
+  box-shadow: 0 20px 50px rgba(27, 38, 29, 0.16);
+}
+
+.jts-about-includes {
+  padding: clamp(56px, 8vw, 96px) 0;
+  background: #fff;
+}
+
+.jts-about-includes__heading {
+  max-width: 760px;
+  margin: 0 auto 42px;
+  text-align: center;
+}
+
+.jts-about-trust-card {
+  height: 100%;
+  min-height: 220px;
+  padding: 28px 24px;
+  border: 1px solid rgba(30, 77, 43, 0.12);
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 8px 26px rgba(28, 48, 32, 0.07);
+  transition: transform 220ms ease, box-shadow 220ms ease, border-color 220ms ease;
+}
+
+.jts-about-trust-card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(30, 77, 43, 0.3);
+  box-shadow: 0 16px 36px rgba(28, 48, 32, 0.13);
+}
+
+.jts-about-trust-card__icon {
+  display: grid;
+  width: 48px;
+  height: 48px;
+  margin-bottom: 20px;
+  place-items: center;
+  border-radius: 50%;
+  background: rgba(30, 77, 43, 0.09);
+  color: var(--color-primary, #1e4d2b);
+  font-size: 1.15rem;
+}
+
+.jts-about-trust-card h3 {
+  margin: 0 0 8px;
+  color: var(--color-primary, #1e4d2b);
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.jts-about-trust-card p {
+  margin: 0;
+  color: var(--color-text-body, #5a4b3c);
+  line-height: 1.55;
+}
+
+.jts-about-trust-card .jts-about-trust-card__eyebrow {
+  margin-bottom: 4px;
+  color: var(--color-text-muted, #76736c);
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+@media (max-width: 575.98px) {
+  .jts-about-story__image {
+    min-height: 260px;
+  }
+
+  .jts-about-trust-card {
+    min-height: 190px;
+    padding: 22px;
+  }
+}

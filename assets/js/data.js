@@ -44,9 +44,9 @@
     email: "info@jambotrailsafaris.com",
     website: "www.jambotrailsafaris.com",
     address: {
-      building: "Pili Plaza",
-      street: "Mombasa Road",
-      landmark: "Next to Aggyle Hotel",
+      building: "Applewood",
+      street: "Ngong Road",
+      landmark: "",
       city: "Nairobi",
       country: "Kenya"
     },
