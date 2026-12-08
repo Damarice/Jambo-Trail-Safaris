@@ -140,28 +140,31 @@
       var priceKes = priceNum ? 'KSh ' + priceNum.toLocaleString() : '';
       var priceUsd = priceNum ? 'USD ' + Math.round(priceNum / 130).toLocaleString() : '';
       var url = d.url || ('destination-details.html?destination=' + d.id);
+      
       return '' +
-        '<div class="jts-dest-card-premium">' +
-          '<div class="jts-dest-card-premium__img">' +
-            '<img src="' + esc(d.image) + '" alt="' + esc(d.alt) + '" style="width: 100%; height: 280px; object-fit: cover; border-radius: 12px 12px 0 0;">' +
+        '<div class="jts-dest-card-premium" style="display: flex; flex-direction: column; height: 100%; border-radius: 12px; overflow: hidden; transition: all 0.3s; box-shadow: 0 4px 20px rgba(0,0,0,0.1);">' +
+          '<div class="jts-dest-card-premium__img" style="position: relative; overflow: hidden;">' +
+            '<img src="' + esc(d.image) + '" alt="' + esc(d.name) + '" style="width: 100%; height: 280px; object-fit: cover;">' +
           '</div>' +
-          '<div class="jts-dest-card-premium__content" style="padding: 20px; background: white; border-radius: 0 0 12px 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.1);">' +
-            '<h3 style="color: var(--primary-green, #2d5016); font-size: 1.5rem; font-weight: 700; margin-bottom: 8px;">' + esc(d.name) + '</h3>' +
-            '<p style="color: var(--text-secondary, #5a4b3c); margin-bottom: 16px;">' + esc(d.strapline) + '</p>' +
-            (priceKes ? 
-              '<div style="margin-bottom: 16px;">' +
-                '<div style="display: flex; align-items: baseline; gap: 8px; margin-bottom: 4px;">' +
-                  '<span style="color: var(--text-secondary, #5a4b3c); font-size: 0.875rem;">Starting from</span>' +
-                  '<span class="jts-price-kes" style="color: var(--primary-green, #2d5016); font-size: 1.5rem; font-weight: 700;">' + esc(priceKes) + '</span>' +
-                '</div>' +
-                '<div style="display: flex; align-items: baseline; gap: 8px;">' +
-                  '<span style="color: var(--text-secondary, #5a4b3c); font-size: 0.875rem;">Approx.</span>' +
-                  '<span class="jts-price-usd" style="color: var(--accent-gold, #d4af37); font-size: 1.25rem; font-weight: 600;">' + esc(priceUsd) + '</span>' +
-                '</div>' +
-              '</div>' : '') +
-            (d.durationText ? 
-              '<p style="color: var(--text-secondary, #5a4b3c); font-size: 0.875rem; margin-bottom: 16px;"><i class="far fa-clock"></i> ' + esc(d.durationText) + '</p>' : '') +
-            '<a href="' + esc(url) + '" style="display: block; text-align: center; padding: 12px 24px; background: var(--primary-green, #2d5016); color: white; border-radius: 50px; text-decoration: none; font-weight: 600; transition: all 0.3s;" onmouseover="this.style.background=\'var(--accent-gold, #d4af37)\'; this.style.color=\'var(--primary-green, #2d5016)\';" onmouseout="this.style.background=\'var(--primary-green, #2d5016)\'; this.style.color=\'white\';">Explore Destination</a>' +
+          '<div class="jts-dest-card-premium__content" style="padding: 24px; background: white; flex: 1; display: flex; flex-direction: column;">' +
+            '<h3 style="color: #2d5016; font-size: 1.5rem; font-weight: 700; margin: 0 0 8px 0;">' + esc(d.name) + '</h3>' +
+            '<p style="color: #5a4b3c; margin: 0 0 16px 0; font-size: 0.95rem;">' + esc(d.strapline) + '</p>' +
+            '<div style="margin-bottom: auto;">' +
+              (d.durationText ? '<p style="color: #5a4b3c; font-size: 0.875rem; margin-bottom: 16px;"><i class="far fa-clock"></i> ' + esc(d.durationText) + '</p>' : '') +
+              (priceKes ? 
+                '<div style="background: #f8f6f0; padding: 16px; border-radius: 8px; margin-bottom: 16px;">' +
+                  '<div style="margin-bottom: 8px;">' +
+                    '<span style="display: block; color: #5a4b3c; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 4px;">Starting from</span>' +
+                    '<span class="jts-price-kes" style="display: block; color: #2d5016; font-size: 1.75rem; font-weight: 700; line-height: 1.2;">' + esc(priceKes) + '</span>' +
+                  '</div>' +
+                  '<div class="jts-price-usd-container">' +
+                    '<span style="display: block; color: #5a4b3c; font-size: 0.75rem;">Approximately</span>' +
+                    '<span class="jts-price-usd" style="display: block; color: #d4af37; font-size: 1.25rem; font-weight: 600;">' + esc(priceUsd) + '</span>' +
+                  '</div>' +
+                '</div>' 
+              : '<div style="background: #f8f6f0; padding: 16px; border-radius: 8px; margin-bottom: 16px;"><span style="color: #5a4b3c;">Price on request</span></div>') +
+            '</div>' +
+            '<a href="' + esc(url) + '" style="display: block; text-align: center; padding: 14px 24px; background: #2d5016; color: white; border-radius: 50px; text-decoration: none; font-weight: 600; transition: all 0.3s;" onmouseover="this.style.background=\'#d4af37\'; this.style.color=\'#2d5016\';" onmouseout="this.style.background=\'#2d5016\'; this.style.color=\'white\';">Explore Destination</a>' +
           '</div>' +
         '</div>';
     },
