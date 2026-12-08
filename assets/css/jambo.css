@@ -7805,6 +7805,7 @@ img {
   letter-spacing: -.025em;
   line-height: 1.08;
   text-wrap: balance;
+  text-transform: none !important;
 }
 
 .vs-breadcrumb .breadcrumb-title,
@@ -7947,4 +7948,45 @@ textarea:focus-visible {
   .hero-swiper .jts-hero-slide__bg {
     transform: none !important;
   }
+}
+
+.jts-destinations-breadcrumb::after {
+  background-color: var(--color-primary);
+}
+
+.jts-destinations-page {
+  background: linear-gradient(180deg, var(--color-bg-main), var(--color-bg-secondary)) !important;
+}
+
+.jts-destinations-page .sec-subtitle {
+  color: var(--color-accent);
+}
+
+.jts-destinations-page .sec-title {
+  color: var(--color-forest);
+}
+
+.jts-destinations-intro__copy {
+  color: var(--color-mid);
+  font-size: 1.05rem;
+  line-height: 1.7;
+}
+
+.jts-destinations-page .jts-dest-card-premium {
+  background: var(--color-surface-raised);
+  border-color: rgba(46, 63, 32, .16);
+  box-shadow: 0 12px 30px rgba(42, 28, 12, .08);
+}
+
+.jts-destinations-page .jts-dest-card__pricing {
+  border-left: 3px solid var(--color-accent);
+  background: #edf0e5;
+}
+
+.jts-destinations-page .jts-dest-card__link {
+  background: var(--color-accent);
+}
+
+.jts-destinations-page .jts-dest-card__link:hover {
+  background: var(--color-accent-dark);
 }
