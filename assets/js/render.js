@@ -136,10 +136,31 @@
 
     /* Modern destination card with pricing details - matches premium redesign */
     "destination-card-modern": function (d) {
+      // Debug: log the destination data
+      console.log('Rendering destination:', d.name, 'Price:', d.fromPriceKes);
+      
       var priceNum = d.fromPriceKes ? Number(d.fromPriceKes) : 0;
-      var priceKes = priceNum ? 'KSh ' + priceNum.toLocaleString() : '';
-      var priceUsd = priceNum ? 'USD ' + Math.round(priceNum / 130).toLocaleString() : '';
+      var priceKes = priceNum > 0 ? 'KSh ' + priceNum.toLocaleString() : '';
+      var priceUsd = priceNum > 0 ? 'USD ' + Math.round(priceNum / 130).toLocaleString() : '';
       var url = d.url || ('destination-details.html?destination=' + d.id);
+      
+      var priceHtml = '';
+      if (priceKes) {
+        priceHtml = '<div style="background: #f8f6f0; padding: 16px; border-radius: 8px; margin-bottom: 16px;">' +
+          '<div style="margin-bottom: 8px;">' +
+            '<span style="display: block; color: #5a4b3c; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 4px;">Starting from</span>' +
+            '<span class="jts-price-kes" style="display: block; color: #2d5016; font-size: 1.75rem; font-weight: 700; line-height: 1.2;">' + esc(priceKes) + '</span>' +
+          '</div>' +
+          '<div class="jts-price-usd-container">' +
+            '<span style="display: block; color: #5a4b3c; font-size: 0.75rem;">Approximately</span>' +
+            '<span class="jts-price-usd" style="display: block; color: #d4af37; font-size: 1.25rem; font-weight: 600;">' + esc(priceUsd) + '</span>' +
+          '</div>' +
+        '</div>';
+      } else {
+        priceHtml = '<div style="background: #f8f6f0; padding: 16px; border-radius: 8px; margin-bottom: 16px;">' +
+          '<span style="color: #5a4b3c;">Price on request</span>' +
+        '</div>';
+      }
       
       return '' +
         '<div class="jts-dest-card-premium" style="display: flex; flex-direction: column; height: 100%; border-radius: 12px; overflow: hidden; transition: all 0.3s; box-shadow: 0 4px 20px rgba(0,0,0,0.1);">' +
@@ -151,18 +172,7 @@
             '<p style="color: #5a4b3c; margin: 0 0 16px 0; font-size: 0.95rem;">' + esc(d.strapline) + '</p>' +
             '<div style="margin-bottom: auto;">' +
               (d.durationText ? '<p style="color: #5a4b3c; font-size: 0.875rem; margin-bottom: 16px;"><i class="far fa-clock"></i> ' + esc(d.durationText) + '</p>' : '') +
-              (priceKes ? 
-                '<div style="background: #f8f6f0; padding: 16px; border-radius: 8px; margin-bottom: 16px;">' +
-                  '<div style="margin-bottom: 8px;">' +
-                    '<span style="display: block; color: #5a4b3c; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 4px;">Starting from</span>' +
-                    '<span class="jts-price-kes" style="display: block; color: #2d5016; font-size: 1.75rem; font-weight: 700; line-height: 1.2;">' + esc(priceKes) + '</span>' +
-                  '</div>' +
-                  '<div class="jts-price-usd-container">' +
-                    '<span style="display: block; color: #5a4b3c; font-size: 0.75rem;">Approximately</span>' +
-                    '<span class="jts-price-usd" style="display: block; color: #d4af37; font-size: 1.25rem; font-weight: 600;">' + esc(priceUsd) + '</span>' +
-                  '</div>' +
-                '</div>' 
-              : '<div style="background: #f8f6f0; padding: 16px; border-radius: 8px; margin-bottom: 16px;"><span style="color: #5a4b3c;">Price on request</span></div>') +
+              priceHtml +
             '</div>' +
             '<a href="' + esc(url) + '" style="display: block; text-align: center; padding: 14px 24px; background: #2d5016; color: white; border-radius: 50px; text-decoration: none; font-weight: 600; transition: all 0.3s;" onmouseover="this.style.background=\'#d4af37\'; this.style.color=\'#2d5016\';" onmouseout="this.style.background=\'#2d5016\'; this.style.color=\'white\';">Explore Destination</a>' +
           '</div>' +
