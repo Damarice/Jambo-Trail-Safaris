@@ -135,6 +135,7 @@
     },
 
     /* Modern destination card with pricing details - matches premium redesign */
+    /* Last updated: 2024-12-07 - Price display fix v3 */
     "destination-card-modern": function (d) {
       // Extract price - check multiple possible fields
       var priceNum = 0;
