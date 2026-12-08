@@ -1624,10 +1624,14 @@ if (
 
     if (prefersReduced || typeof SplitText === 'undefined') {
       // Show instantly — no split/stagger
+      gsap.killTweensOf(headline);
       gsap.set(headline, { opacity: 1, y: 0 });
       if (subtitle) gsap.set(subtitle, { opacity: 1, y: 0 });
       return;
     }
+
+    gsap.killTweensOf(headline);
+    gsap.set(headline, { opacity: 1, y: 0 });
 
     // Kill any prior split on this element
     if (headline._splitInstance) {

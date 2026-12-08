@@ -7979,8 +7979,23 @@ textarea:focus-visible {
 }
 
 .jts-destinations-page .jts-dest-card__pricing {
-  border-left: 3px solid var(--color-accent);
   background: #edf0e5;
+}
+
+.jts-destinations-page .jts-dest-card__price-label {
+  color: var(--color-accent);
+}
+
+.jts-destinations-page .jts-dest-card__price-amount {
+  color: var(--color-primary);
+}
+
+.jts-destinations-page .jts-dest-card__price-unit {
+  color: var(--color-dark);
+}
+
+.jts-destinations-page .jts-currency-status {
+  color: var(--color-mid);
 }
 
 .jts-destinations-page .jts-dest-card__link {
