@@ -1,6 +1,37 @@
 (function (document) {
   "use strict";
 
+  function labelTawkFrame(node) {
+    if (node.nodeType !== 1) {
+      return;
+    }
+
+    if (node.matches('iframe[title="Chat widget"]')) {
+      node.title = "Talk to us";
+    }
+
+    node.querySelectorAll('iframe[title="Chat widget"]').forEach(function (frame) {
+      frame.title = "Talk to us";
+    });
+  }
+
+  var tawkFrameObserver = new MutationObserver(function (mutations) {
+    mutations.forEach(function (mutation) {
+      if (mutation.type === "attributes") {
+        labelTawkFrame(mutation.target);
+      } else {
+        mutation.addedNodes.forEach(labelTawkFrame);
+      }
+    });
+  });
+  tawkFrameObserver.observe(document.documentElement, {
+    attributes: true,
+    attributeFilter: ["title"],
+    childList: true,
+    subtree: true
+  });
+  document.querySelectorAll('iframe[title="Chat widget"]').forEach(labelTawkFrame);
+
   var mount = document.querySelector("[data-jts-site-footer]");
   if (!mount) {
     throw new Error("Missing shared site footer mount point.");

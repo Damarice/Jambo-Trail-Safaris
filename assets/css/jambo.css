@@ -8035,6 +8035,10 @@ textarea:focus-visible {
   display: none !important;
 }
 
+iframe[title="Chat attention grabber"] {
+  display: none !important;
+}
+
 @media (max-width: 991.98px) {
   .jts-fab-cluster {
     display: none !important;
@@ -8042,5 +8046,22 @@ textarea:focus-visible {
 
   .jts-mobile-cta {
     padding-right: 84px;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .hero-layout1,
+  section.hero-layout1,
+  .hero-swiper,
+  .hero-swiper .swiper-container,
+  .hero-swiper .swiper-wrapper,
+  .jts-hero-slide {
+    height: 65vh !important;
+    min-height: 65vh !important;
+  }
+
+  .hero-layout1 .jts-hero-slide__content h1.sec-title {
+    font-size: clamp(2rem, 8.8vw, 2.4rem) !important;
+    line-height: 1.1 !important;
   }
 }
