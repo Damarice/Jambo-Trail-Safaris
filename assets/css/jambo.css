@@ -8005,3 +8005,42 @@ textarea:focus-visible {
 .jts-destinations-page .jts-dest-card__link:hover {
   background: var(--color-accent-dark);
 }
+
+/* Keep the rendered destination carousel in Swiper's horizontal layout. */
+.destinations-swiper > .destination-box-wrapper {
+  display: flex;
+  gap: 0;
+  grid-template-columns: none;
+}
+
+.destinations-swiper .swiper-slide {
+  flex-shrink: 0;
+  height: auto;
+}
+
+.destinations-swiper .destination-box .destination-thumb img {
+  height: 100%;
+}
+
+.preloader {
+  background-color: var(--color-bg-dark);
+}
+
+.preloader .loader:after {
+  box-shadow: 30px 0 0 var(--color-bg-dark);
+}
+
+.jts-floating-whatsapp,
+.jts-fab--chat {
+  display: none !important;
+}
+
+@media (max-width: 991.98px) {
+  .jts-fab-cluster {
+    display: none !important;
+  }
+
+  .jts-mobile-cta {
+    padding-right: 84px;
+  }
+}

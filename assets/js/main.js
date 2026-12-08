@@ -1595,6 +1595,7 @@ if (
 (function() {
   // Respect prefers-reduced-motion
   var prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var isMobile = window.matchMedia('(max-width: 767.98px)').matches;
 
   // Register GSAP plugins if not already registered
   if (typeof gsap !== 'undefined') {
@@ -1642,7 +1643,7 @@ if (
     if (subtitle) {
       gsap.fromTo(subtitle,
         { opacity: 0, scale: 0.95, y: 20 },
-        { opacity: 1, scale: 1, y: 0, duration: 0.5, ease: 'power3.out', delay: delay || 0 }
+        { opacity: 1, scale: 1, y: 0, duration: isMobile ? 0.3 : 0.5, ease: 'power3.out', delay: delay || 0 }
       );
     }
 
@@ -1654,10 +1655,10 @@ if (
       {
         y: 0,
         opacity: 1,
-        duration: 0.7,
-        stagger: 0.08,
+        duration: isMobile ? 0.45 : 0.7,
+        stagger: isMobile ? 0.04 : 0.08,
         ease: 'power3.out',
-        delay: (delay || 0) + 0.1
+        delay: (delay || 0) + (isMobile ? 0.03 : 0.1)
       }
     );
   }
@@ -1666,8 +1667,8 @@ if (
     if (!slideEl || prefersReduced) return;
     var headline = slideEl.querySelector('h1, .hero-title, [class*="hero"][class*="title"]');
     var subtitle = slideEl.querySelector('.hero-subtitle, [class*="hero"][class*="subtitle"], h1 span, h1 + p, h1 ~ p');
-    if (headline) gsap.to(headline, { opacity: 0, duration: 0.3, ease: 'power2.in' });
-    if (subtitle) gsap.to(subtitle, { opacity: 0, duration: 0.2, ease: 'power2.in' });
+    if (headline) gsap.to(headline, { opacity: 0, duration: isMobile ? 0.2 : 0.3, ease: 'power2.in' });
+    if (subtitle) gsap.to(subtitle, { opacity: 0, duration: isMobile ? 0.15 : 0.2, ease: 'power2.in' });
   }
 
   // Hook into existing Swiper instance
@@ -1676,7 +1677,7 @@ if (
     // Animate first slide on load
     var firstSlide = document.querySelector('.swiper-slide-active, .swiper .swiper-slide:first-child');
     if (firstSlide) {
-      animateHeroHeadline(firstSlide, 0.4);
+      animateHeroHeadline(firstSlide, isMobile ? 0.1 : 0.4);
     }
 
     // Hook Swiper callbacks via global Swiper instance

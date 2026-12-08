@@ -869,9 +869,10 @@
     (function () {
       if (!document.querySelector('.hero-swiper')) { return; }
       var prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var isMobile = window.matchMedia('(max-width: 767.98px)').matches;
       new Swiper('.hero-swiper', {
         loop: true,
-        speed: prefersReduced ? 0 : 800,
+        speed: prefersReduced ? 0 : (isMobile ? 450 : 800),
         effect: 'fade',
         fadeEffect: { crossFade: true },
         autoplay: prefersReduced ? false : {
