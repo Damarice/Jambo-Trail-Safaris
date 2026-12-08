@@ -968,20 +968,7 @@
         var path = el.getAttribute("data-jts-each");
         var list = fromRecord(record, path);
         var template = DOC_TEMPLATES[el.getAttribute("data-jts-card")];
-        if (isDestination && path === "detail.overview.paragraphs" && list && list.length) {
-          var words = String(list[0]).trim().split(/\s+/);
-          if (words.length > 44) {
-            var excerpt = words.slice(0, 44).join(" ");
-            var sentenceEnd = Math.max(
-              excerpt.lastIndexOf("."),
-              excerpt.lastIndexOf("!"),
-              excerpt.lastIndexOf("?")
-            );
-            list = [sentenceEnd >= 0 ? excerpt.slice(0, sentenceEnd + 1) : excerpt + "..."];
-          }
-        } else if (isDestination && path === "detail.overview.highlights" && list) {
-          list = list.slice(0, 3);
-        } else if (isDestination && path === "detail.faqs") {
+        if (isDestination && path === "detail.faqs") {
           el.classList.add("jts-destination-faq");
         }
         if (!list || !list.length || !template) { return; }

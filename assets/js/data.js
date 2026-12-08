@@ -227,7 +227,17 @@
             "and antelope of the Great Migration, and the Mara River crossings " +
             "draw visitors from all over the world. Outside those months the Mara " +
             "is quieter and cheaper, and the resident lion, leopard, cheetah, " +
-            "elephant and buffalo are no harder to find."
+            "elephant and buffalo are no harder to find.",
+            "Most journeys from Nairobi take around five to six hours by road, " +
+            "so a three-day visit allows time for the drive and at least two " +
+            "game-drive days. Early mornings and late afternoons are rewarding " +
+            "times to be out, but wildlife sightings are never guaranteed; guides " +
+            "use recent reports to decide where to look.",
+            "Places to stay range from full-service lodges to smaller tented " +
+            "camps inside the reserve and in neighbouring conservancies. Staying " +
+            "near the river can suit migration-focused trips, while conservancies " +
+            "often offer a quieter experience and activities such as guided walks " +
+            "or night drives where local rules allow them."
           ],
           highlights: [
             "River crossings on the Mara River, July to October",
@@ -281,7 +291,17 @@
             "Meltwater from Kilimanjaro feeds swamps in the middle of an " +
             "otherwise dry lake bed, and those swamps hold the elephants Amboseli " +
             "is known for - some of the largest and most studied herds in Africa. " +
-            "The open ground means very little is hidden from view."
+            "The open ground means very little is hidden from view.",
+            "The mountain is often clearest around sunrise, before clouds gather " +
+            "over the summit. Observation Hill gives visitors a broad view across " +
+            "the basin, while the park's tracks pass between open plains, seasonal " +
+            "lake bed and permanent swamps. The scenery changes noticeably between " +
+            "the dry country and the green wetlands.",
+            "A two- or three-night stay leaves room for more than one game drive " +
+            "and avoids turning the visit into a rushed stop. Camps and lodges sit " +
+            "both inside and outside the park, so check gate access when choosing " +
+            "where to stay. Amboseli also combines naturally with Tsavo for a " +
+            "longer southern Kenya safari."
           ],
           highlights: [
             "Large elephant herds against the Kilimanjaro backdrop",
@@ -335,7 +355,17 @@
             "The reef makes for easy snorkelling and diving, and the steady " +
             "afternoon wind has made Diani one of the better kitesurfing spots in " +
             "the region. Colobus monkeys live in the coastal forest behind the " +
-            "beach, and Shimba Hills National Reserve is close enough for a day trip."
+            "beach, and Shimba Hills National Reserve is close enough for a day trip.",
+            "The reef and tides shape the day's activities. Swimming and boat " +
+            "trips can be better at different points in the tide, so ask a local " +
+            "operator about conditions before setting out. Visitors can choose " +
+            "between relaxed beach time, snorkelling, diving, kite sports and " +
+            "short excursions inland.",
+            "Diani has accommodation for a range of budgets, from small guest " +
+            "houses to larger beach resorts, with restaurants and services along " +
+            "the coast. Three or four nights makes a restful beach stay; travellers " +
+            "with more time often pair it with a wildlife safari or a visit to " +
+            "Mombasa's historic Old Town."
           ],
           highlights: [
             "Reef-protected swimming and snorkelling",
@@ -388,7 +418,17 @@
             "The draw here is the species you do not see further south. The " +
             "Samburu Special Five - Grevy's zebra, reticulated giraffe, Beisa " +
             "oryx, gerenuk and Somali ostrich - are all northern specialists, and " +
-            "Samburu is the most reliable place in Kenya to find them together."
+            "Samburu is the most reliable place in Kenya to find them together.",
+            "Game viewing centres on the river and the open ground nearby, where " +
+            "animals come to drink and feed. The dry-country scenery, doum palms " +
+            "and rocky hills give the reserve a very different feel from the " +
+            "southern savannah parks. Birdlife is also rich, with many species " +
+            "adapted to the northern landscape.",
+            "A three-day trip gives time for several drives without spending the " +
+            "whole visit on the road. Samburu can be reached overland from Nairobi " +
+            "or by a scheduled flight to a local airstrip. Some itineraries include " +
+            "the neighbouring reserves of Buffalo Springs and Shaba, creating a " +
+            "broader northern circuit."
           ],
           highlights: [
             "Grevy's zebra and reticulated giraffe",
@@ -444,7 +484,16 @@
             "thousands. Water levels have risen over the past decade and many of " +
             "the birds have moved to other soda lakes, so flamingo numbers now " +
             "vary from year to year. The park's Rothschild's giraffe, buffalo, " +
-            "lion and leopard do not."
+            "lion and leopard do not.",
+            "The compact park is well suited to game drives between the lakeshore, " +
+            "woodland and open grassland. The changing habitats support a wide " +
+            "range of birds, while viewpoints above the lake offer a chance to " +
+            "take in the Rift Valley scenery. Wildlife sightings vary, so allow " +
+            "time for more than a quick drive through.",
+            "Lake Nakuru is an easy addition to a road itinerary from Nairobi and " +
+            "works well as a one- or two-night stop between Lake Naivasha and the " +
+            "Maasai Mara. Staying nearby makes it possible to enter early and " +
+            "spend a full day in the park rather than rushing back to the city."
           ],
           highlights: [
             "Black and white rhino in a protected sanctuary",
@@ -492,7 +541,17 @@
             "throw over themselves, which is where the red elephants come from. " +
             "Tsavo East is flatter and drier, with the Yatta Plateau and Lugard " +
             "Falls; Tsavo West is hillier and greener, with Mzima Springs and its " +
-            "underwater hippo viewing chamber."
+            "underwater hippo viewing chamber.",
+            "Because the protected area is so large, the best route depends on " +
+            "which side you want to explore and where you are travelling from. " +
+            "East offers broad open country and long views; West adds volcanic " +
+            "landscapes, springs and thicker vegetation. Lodges are spread across " +
+            "both parks, so distances between activities can be significant.",
+            "Give Tsavo at least two nights if you want time for game drives and " +
+            "a visit to one of its landmarks. It also makes a practical link " +
+            "between Nairobi and the coast, or can be paired with Amboseli for a " +
+            "longer southern circuit. Your route and accommodation location matter " +
+            "more here than in a compact park."
           ],
           highlights: [
             "Red-dusted elephant herds",
@@ -540,7 +599,17 @@
             "Shela, a short walk or boat ride from the town, has twelve " +
             "kilometres of open beach and most of the island's guest houses. Lamu " +
             "is a slower trip than Diani or Watamu and it suits travellers who " +
-            "want the culture as much as the sand."
+            "want the culture as much as the sand.",
+            "The old town is best explored on foot through its narrow lanes, " +
+            "waterfront and small courtyards. A dhow trip offers a different view " +
+            "of the channel and nearby islands, while Shela is the place for long " +
+            "beach walks and open sea. The pace is unhurried, with the day often " +
+            "built around the tide, meals and time on the water.",
+            "Visitors usually fly to Manda Island and continue by boat, then rely " +
+            "on walking and local boats rather than cars. Give the island several " +
+            "nights to enjoy both the heritage and the coast. Lamu has a strong " +
+            "Swahili and Muslim culture; dressing respectfully in town and asking " +
+            "before photographing people helps make visits considerate."
           ],
           highlights: [
             "Lamu Old Town, a UNESCO World Heritage Site",
@@ -587,7 +656,17 @@
             "The routes up pass through bamboo forest, then open moorland full of " +
             "giant lobelia and groundsel, then bare rock and glacier. Sirimon and " +
             "Chogoria are the most scenic and give the best acclimatisation; Naro " +
-            "Moru is the fastest and the hardest on the body."
+            "Moru is the fastest and the hardest on the body.",
+            "The landscape changes with altitude, from forest and bamboo to " +
+            "moorland, rocky ridges and high-altitude lakes. Point Lenana is " +
+            "normally reached before sunrise, when clear conditions can reveal " +
+            "the surrounding peaks. Weather can shift quickly on the mountain, " +
+            "so a flexible itinerary and proper cold-weather layers are important.",
+            "Most trekking itineraries take four or five days to build in time " +
+            "for acclimatisation. Route choice affects both the scenery and the " +
+            "effort involved, and a qualified mountain crew helps with navigation, " +
+            "camp logistics and a steady pace. Travellers should plan for the " +
+            "altitude as well as the distance, even on the non-technical route."
           ],
           highlights: [
             "Point Lenana at 4,985 metres without technical climbing",
@@ -635,7 +714,17 @@
             "It is quieter than Diani and better suited to a second coast trip. " +
             "Mida Creek behind the village is a mangrove system worth a morning " +
             "for the birdlife, and the Gede Ruins - an abandoned Swahili town in " +
-            "the forest - are a short drive inland."
+            "the forest - are a short drive inland.",
+            "Time on the water can include snorkelling, diving and guided trips " +
+            "through the marine park. Conditions depend on tide and sea state, " +
+            "so arrange activities with a local operator and check what is " +
+            "suitable on the day. On shore, Mida Creek's mangroves and the nearby " +
+            "Gede Ruins add variety to a beach-focused stay.",
+            "Watamu suits visitors looking for a quieter coast break with nature " +
+            "close at hand. A few nights allow time for the reef, a creek visit " +
+            "and a slow day on the beach without packing every hour. It also " +
+            "combines well with Malindi or a short inland safari, depending on " +
+            "how much time you have."
           ],
           highlights: [
             "Snorkelling and diving in the marine national park",
@@ -683,7 +772,17 @@
             "predators, so you can walk among giraffe, zebra and waterbuck on " +
             "foot. Hell's Gate National Park next door is one of the few Kenyan " +
             "parks you may cycle through, and its gorge walk is the other reason " +
-            "people come."
+            "people come.",
+            "Boat trips are a good way to see hippos and waterbirds, especially " +
+            "in the cooler parts of the day. On land, Crescent Island offers a " +
+            "guided walking experience among plains animals, while Hell's Gate " +
+            "has cycling routes, cliffs and a gorge. These activities make " +
+            "Naivasha different from a conventional vehicle-only safari.",
+            "The lake is about two hours from Nairobi, making it a popular " +
+            "weekend escape and a useful stop on a Rift Valley road trip. Lakeside " +
+            "lodges provide easy access to boat operators, and a two-night stay " +
+            "can include the lake, Crescent Island and Hell's Gate without " +
+            "rushing. It also pairs naturally with nearby Lake Nakuru."
           ],
           highlights: [
             "Boat rides among the hippo and fish eagles",
@@ -1314,6 +1413,7 @@
   JTS.adopt = function (data, origin) {
     if (!data || !data.site) { return false; }
     JTS.currentSignature = JTS.signature(data);
+    hydrateDestinationCopy(data);
     JTS.data = derive(data);
     JTS.origin = origin || "unknown";
     return true;
@@ -1322,6 +1422,31 @@
   /* The bundled set has already been derived, so sign the untouched seed
      snapshot instead - the two hold the same stored fields. */
   JTS.currentSignature = JTS.signature(JTS.seed);
+
+  /* Expand unchanged bundled destination copy in older cached/Firestore
+     records without replacing text that an editor has since revised. */
+  function hydrateDestinationCopy(data) {
+    var destinations = data.destinations || [];
+    var seedDestinations = JTS.seed.destinations || [];
+
+    destinations.forEach(function (destination) {
+      var seed = seedDestinations.filter(function (item) {
+        return keyOf(item) === keyOf(destination);
+      })[0];
+      var seedParagraphs = seed && seed.detail && seed.detail.overview &&
+        seed.detail.overview.paragraphs;
+      if (!seedParagraphs || !seedParagraphs.length) { return; }
+
+      var detail = destination.detail || (destination.detail = {});
+      var overview = detail.overview || (detail.overview = {});
+      var paragraphs = overview.paragraphs || [];
+      if (paragraphs.length > seedParagraphs.length) { return; }
+      for (var i = 0; i < paragraphs.length; i++) {
+        if (paragraphs[i] !== seedParagraphs[i]) { return; }
+      }
+      overview.paragraphs = seedParagraphs.slice();
+    });
+  }
 
   /* ------------------------------------------------------------------
      Loading

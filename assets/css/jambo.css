@@ -7545,11 +7545,7 @@ img {
   }
 }
 
-/* Destination detail pages: compact, image-led layout. */
-.jts-detail-hero__cta {
-  display: none;
-}
-
+/* Destination detail pages: image-led layout. */
 .jts-destination-detail .jts-detail-hero {
   height: clamp(320px, calc(100vh - 190px), 640px);
   height: clamp(320px, calc(100svh - 190px), 640px);
@@ -7605,30 +7601,14 @@ img {
   gap: 8px;
 }
 
+.jts-destination-detail .jts-stat-pills:empty {
+  display: none;
+}
+
 .jts-destination-detail .jts-stat-pill {
   border-radius: 12px;
   background: rgba(255, 255, 255, .14);
   backdrop-filter: blur(8px);
-}
-
-.jts-destination-detail .jts-detail-hero__cta {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  margin-top: 20px;
-  padding: 11px 18px;
-  border-radius: 999px;
-  background: #fff;
-  color: var(--color-primary, #1e4d2b);
-  font-weight: 700;
-  text-decoration: none;
-  transition: transform .2s ease, background .2s ease;
-}
-
-.jts-destination-detail .jts-detail-hero__cta:hover {
-  transform: translateY(-2px);
-  background: #f5ead7;
-  color: var(--color-primary-dark, #153821);
 }
 
 .jts-destination-detail .jts-detail-wrap {
@@ -7670,6 +7650,10 @@ img {
   color: var(--color-text-body, #3e4a32);
   font-size: 1.03rem;
   line-height: 1.7;
+}
+
+.jts-destination-detail [data-jts-each="detail.overview.paragraphs"] p + p {
+  margin-top: 14px;
 }
 
 .jts-destination-detail .jts-destination-highlights {
@@ -7761,10 +7745,6 @@ img {
   .jts-destination-detail .jts-detail-hero {
     height: clamp(280px, calc(100vh - 170px), 440px);
     height: clamp(280px, calc(100svh - 170px), 440px);
-  }
-
-  .jts-destination-detail .jts-detail-hero__cta {
-    margin-top: 14px;
   }
 
   .jts-destination-detail .jts-destination-highlights {

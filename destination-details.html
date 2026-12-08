@@ -320,9 +320,6 @@
           <div class="jts-stat-pills" id="jts-stat-pills">
             <!-- Filled by inline script below -->
           </div>
-          <a class="jts-detail-hero__cta" href="#destination-content">
-            Explore this destination <i class="fa-solid fa-arrow-down"></i>
-          </a>
         </div>
       </div>
       <!--================= Detail Hero end =================-->
@@ -439,9 +436,9 @@
           var pillsEl = document.getElementById('jts-stat-pills');
           var facts = r.detail && r.detail.facts;
           if (pillsEl && facts && facts.length) {
-            /* pick up to 4 key facts for the hero pills */
-            var pillLimit = window.JTS.collection === 'destinations' ? 3 : 4;
-            var pillFacts = facts.slice(0, pillLimit);
+            var pillFacts = window.JTS.collection === 'destinations'
+              ? facts.filter(function (fact) { return fact.label === 'Best Season'; }).slice(0, 1)
+              : facts.slice(0, 4);
             var iconMap = {
               'Best Season': 'fa-solid fa-sun',
               'Getting there': 'fa-solid fa-route',
