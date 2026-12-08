@@ -1227,7 +1227,7 @@
         var pkgId = '';
         var match = href.match(/package=([^&]+)/);
         if (match) pkgId = match[1];
-        var enquireHref = pkgId ? 'contact.html?package=' + pkgId : 'contact.html';
+        var enquireHref = pkgId ? '/contact?package=' + pkgId : '/contact';
         var enquireBtn = document.createElement('a');
         enquireBtn.href = enquireHref;
         enquireBtn.className = 'vs-btn vs-btn--outline jts-pkg-enquire mt-2';

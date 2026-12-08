@@ -36,7 +36,7 @@
                     </div>
                   </div>
                   <div class="col-lg-4 d-flex justify-content-center justify-content-lg-end btn-trigger btn-bounce">
-                    <a href="contact.html" class="vs-btn style6"><span>Plan my safari</span></a>
+                    <a href="/contact" class="vs-btn style6"><span>Plan my safari</span></a>
                   </div>
                 </div>
               </div>
@@ -49,7 +49,7 @@
           <div class="row gx-4 gy-4 gx-xl-2 justify-content-between">
             <div class="col-md-6 col-lg-4 col-xl-4">
               <div class="footer-widgets">
-                <a href="index.html" class="logo">
+                <a href="/" class="logo">
                   <img src="assets/img/logo-light.png" alt="Jambo Trail Safaris">
                 </a>
                 <div class="social-media">
@@ -64,7 +64,7 @@
                   Customized travel solutions across Kenya and East Africa. Seamless, memorable experiences for every traveller. Join our list for offers.
                 </p>
                 <div class="newsletter">
-                  <form action="index.html" class="w100" data-pending="newsletter">
+                  <form action="/" class="w100" data-pending="newsletter">
                     <input type="email" class="form-control" placeholder="Enter Email Address">
                     <button type="submit" class="text-uppercase text-color-5">
                       <i class="fa-solid fa-angles-right"></i>
@@ -82,21 +82,21 @@
                   <div class="col-md-6">
                     <div class="footer-links">
                       <ul class="custom-ul">
-                        <li><a href="tours.html"><i class="fa-solid fa-angles-right"></i> Tour Packages</a></li>
-                        <li><a href="about.html"><i class="fa-solid fa-angles-right"></i> About Us</a></li>
-                        <li><a href="contact.html"><i class="fa-solid fa-angles-right"></i> Contact Us</a></li>
-                        <li><a href="contact.html"><i class="fa-solid fa-angles-right"></i> Group &amp; Corporate Trips</a></li>
-                        <li><a href="blog.html"><i class="fa-solid fa-angles-right"></i> Travel Journal</a></li>
+                        <li><a href="/tours"><i class="fa-solid fa-angles-right"></i> Tour Packages</a></li>
+                        <li><a href="/about"><i class="fa-solid fa-angles-right"></i> About Us</a></li>
+                        <li><a href="/contact"><i class="fa-solid fa-angles-right"></i> Contact Us</a></li>
+                        <li><a href="/contact"><i class="fa-solid fa-angles-right"></i> Group &amp; Corporate Trips</a></li>
+                        <li><a href="/blog"><i class="fa-solid fa-angles-right"></i> Travel Journal</a></li>
                       </ul>
                     </div>
                   </div>
                   <div class="col-md-6">
                     <div class="footer-links">
                       <ul class="custom-ul">
-                        <li><a href="destination-details.html?destination=maasai-mara"><i class="fa-solid fa-angles-right"></i> Maasai Mara Safaris</a></li>
-                        <li><a href="destination-details.html?destination=diani-beach"><i class="fa-solid fa-angles-right"></i> Diani &amp; Coast Holidays</a></li>
-                        <li><a href="tours.html"><i class="fa-solid fa-angles-right"></i> Day Trips from Nairobi</a></li>
-                        <li><a href="destination-details.html?package=dubai-low-season-5d"><i class="fa-solid fa-angles-right"></i> International Packages</a></li>
+                        <li><a href="/destination-details?destination=maasai-mara"><i class="fa-solid fa-angles-right"></i> Maasai Mara Safaris</a></li>
+                        <li><a href="/destination-details?destination=diani-beach"><i class="fa-solid fa-angles-right"></i> Diani &amp; Coast Holidays</a></li>
+                        <li><a href="/tours"><i class="fa-solid fa-angles-right"></i> Day Trips from Nairobi</a></li>
+                        <li><a href="/destination-details?package=dubai-low-season-5d"><i class="fa-solid fa-angles-right"></i> International Packages</a></li>
                       </ul>
                     </div>
                   </div>
@@ -125,15 +125,15 @@
             <div class="col-md-6 order-2 order-md-1">
               <p class="footer-copyright text-center text-md-start">
                 &copy; <span class="current-year"></span>
-                <a href="index.html" title="Jambo Trail Safaris" class="text-theme-color">Jambo Trail Safaris</a>, All Rights Reserved.
+                <a href="/" title="Jambo Trail Safaris" class="text-theme-color">Jambo Trail Safaris</a>, All Rights Reserved.
               </p>
             </div>
             <div class="col-md-6 order-1 order-md-2">
               <div class="footer-menu">
                 <ul class="custom-ul justify-content-center justify-content-md-end">
-                  <li><a href="about.html">About Us</a></li>
-                  <li><a href="faq.html">FAQ</a></li>
-                  <li><a href="tours.html">Tours</a></li>
+                  <li><a href="/about">About Us</a></li>
+                  <li><a href="/faq">FAQ</a></li>
+                  <li><a href="/tours">Tours</a></li>
                 </ul>
               </div>
             </div>

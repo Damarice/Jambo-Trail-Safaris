@@ -270,7 +270,7 @@
     "destination-card": function (d) {
       var priceNum = d.fromPriceKes ? Number(d.fromPriceKes) : 0;
       var priceStr = priceNum ? 'From KSh\u00a0' + priceNum.toLocaleString() : '';
-      var url = d.url || ('destination-details.html?destination=' + d.id);
+      var url = d.url || ('/destination-details?destination=' + d.id);
       return '' +
         '<a class="jts-dest-card" href="' + esc(url) + '">' +
           '<div class="jts-dest-card__img-wrap">' +
@@ -289,7 +289,7 @@
     /* Modern destination card with destination-scoped currency conversion. */
     "destination-card-modern": function (d) {
       var priceNum = destinationPrice(d);
-      var url = d.url || ('destination-details.html?destination=' + d.id);
+      var url = d.url || ('/destination-details?destination=' + d.id);
       var priceHtml = priceNum
         ? '<div class="jts-dest-card__pricing">' +
             '<span class="jts-dest-card__price-label">Starting from</span>' +
@@ -329,7 +329,7 @@
     "destination-row": function (d) {
       var priceNum = d.fromPriceKes ? Number(d.fromPriceKes) : 0;
       var priceStr = priceNum ? 'KSh\u00a0' + priceNum.toLocaleString() : '\u2014';
-      var url = d.url || ('destination-details.html?destination=' + d.id);
+      var url = d.url || ('/destination-details?destination=' + d.id);
       return '' +
         '<tr class="jts-compare-row">' +
           '<td><a href="' + esc(url) + '">' + esc(d.name) + '</a></td>' +
@@ -411,7 +411,7 @@
       var priceNum = p.price ? Number(p.price) : 0;
       var priceFormatted = priceNum ? 'KSh ' + priceNum.toLocaleString() : '';
       var daysText = p.days ? p.days + ' Days' : '';
-      var url = p.url || ('safari.html?package=' + p.id);
+      var url = p.url || ('/safari?package=' + p.id);
       var discount = p.was && p.price ? Math.round((1 - p.price / p.was) * 100) : 0;
       
       return '' +
@@ -488,7 +488,7 @@
           '<div class="blog-content">' +
             '<div class="blog-meta">' +
               '<span class="blog-author">Written by:' +
-                '<a href="blog.html">' + esc(p.author) + '</a>' +
+                '<a href="/blog">' + esc(p.author) + '</a>' +
               '</span>' +
               '<span class="blog-date">' +
                 '<i class="fa-regular fa-calendar-days"></i>' + esc(p.dateLong) +
@@ -515,7 +515,7 @@
             '<img src="' + esc(a.image) + '" alt="' + esc(a.alt) + '" class="w-100">' +
           '</figure>' +
           '<div class="activities-content">' +
-            '<h5 class="title"><a href="activities.html">' + esc(a.title) + '</a></h5>' +
+            '<h5 class="title"><a href="/activities">' + esc(a.title) + '</a></h5>' +
             '<span class="info">' + esc(a.strapline) + '</span>' +
           '</div>' +
         '</div>';
@@ -570,7 +570,7 @@
           '</div>' +
           '<div class="media-body">' +
             '<div class="recent-post-meta">' +
-              '<a href="blog.html">' +
+              '<a href="/blog">' +
                 '<i class="fa-solid fa-calendar"></i>' + esc(p.dateLong) +
               '</a>' +
             '</div>' +
