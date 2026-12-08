@@ -4168,6 +4168,7 @@ nav a {
 .tour-package-box:hover .tour-package-thumb img {
   transform: scale(1.06);
 }
+
 .activities-box {
   overflow: hidden;
   position: relative;
@@ -7163,5 +7164,180 @@ img {
   
   .jts-price-usd {
     font-size: 1rem !important;
+  }
+}
+
+/* Destination pricing and currency controls */
+.jts-dest-card-premium {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-subtle);
+  transition: transform var(--transition-base), box-shadow var(--transition-base);
+}
+.jts-dest-card-premium:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-card-hover);
+}
+.jts-dest-card-premium__img {
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+}
+.jts-dest-card-premium__img img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.45s ease;
+}
+.jts-dest-card-premium:hover .jts-dest-card-premium__img img {
+  transform: scale(1.04);
+}
+.jts-dest-card-premium__content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: clamp(18px, 2.5vw, 26px);
+}
+.jts-dest-card-premium__content h3 {
+  margin: 0 0 8px;
+  color: var(--color-dark);
+  font-size: var(--text-h3);
+}
+.jts-dest-card__strapline,
+.jts-dest-card__duration {
+  color: var(--color-mid);
+}
+.jts-dest-card__meta {
+  margin-top: auto;
+  padding-top: var(--space-md);
+}
+.jts-dest-card__duration {
+  margin-bottom: var(--space-md);
+  font-size: var(--text-small);
+}
+.jts-dest-card__pricing {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-xs);
+  margin-bottom: var(--space-lg);
+  padding: var(--space-md);
+  border-radius: var(--radius-md);
+  background: var(--color-bg-main);
+}
+.jts-dest-card__price-label {
+  color: var(--color-mid);
+  font-size: var(--font-size-xs);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.jts-dest-card__price-amount {
+  color: var(--color-primary);
+  font-size: clamp(1.25rem, 3vw, 1.65rem);
+  line-height: 1.2;
+}
+.jts-dest-card__price-unavailable {
+  margin: 0 0 var(--space-lg);
+  color: var(--color-mid);
+  font-size: var(--text-small);
+}
+.jts-currency-toggle {
+  display: inline-flex;
+  gap: 4px;
+  padding: 4px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-pill);
+  background: var(--color-surface-raised);
+}
+.jts-currency-btn {
+  min-width: 56px;
+  padding: 6px 12px;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--color-primary);
+  font: inherit;
+  font-size: var(--font-size-sm);
+  font-weight: var(--fw-button);
+  cursor: pointer;
+}
+.jts-currency-btn.active,
+.jts-currency-btn:hover {
+  background: var(--color-primary);
+  color: #fff;
+}
+.jts-currency-btn:focus-visible {
+  outline: 3px solid var(--color-accent-bright);
+  outline-offset: 2px;
+}
+.jts-currency-status {
+  display: block;
+  max-width: 100%;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-xs);
+  line-height: 1.5;
+}
+.jts-dest-card__link {
+  display: block;
+  margin-top: auto;
+  padding: 12px 20px;
+  border-radius: var(--radius-pill);
+  background: var(--color-primary);
+  color: #fff;
+  font-weight: var(--fw-button);
+  text-align: center;
+  text-decoration: none;
+  transition: background var(--transition-base);
+}
+.jts-dest-card__link:hover {
+  background: var(--color-primary-dark);
+  color: #fff;
+}
+.jts-currency-toggle--detail {
+  margin: 0 0 var(--space-sm);
+}
+.jts-sidebar-quote__price {
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 767.98px) {
+  .jts-detail-hero__img {
+    height: clamp(280px, 62vw, 380px) !important;
+  }
+  .jts-detail-hero__overlay {
+    padding: 24px clamp(16px, 5vw, 32px);
+  }
+  .jts-detail-hero h1 {
+    font-size: clamp(1.7rem, 7vw, 2.5rem);
+  }
+  .jts-stat-pill {
+    white-space: normal;
+  }
+  .jts-sidebar-quote {
+    position: static;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .jts-detail-wrap {
+    padding-top: 32px;
+    padding-bottom: 40px;
+  }
+  .jts-stat-pills {
+    gap: 6px;
+  }
+  .jts-stat-pill {
+    padding: 5px 10px;
+    font-size: 0.75rem;
+  }
+  .jts-sidebar-quote {
+    padding: 18px;
+  }
+  .jts-dest-card__pricing {
+    width: 100%;
   }
 }

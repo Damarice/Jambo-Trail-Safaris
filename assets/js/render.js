@@ -64,6 +64,158 @@
     return node;
   }
 
+  var usdPerKes = null;
+  var usdRateRequest = null;
+  var usdRateDate = "";
+
+  function destinationPrice(record) {
+    if (record.price && Number(record.price) > 0) {
+      return Number(record.price);
+    }
+
+    var linked = (JTS.data.packages || []).filter(function (pkg) {
+      return (pkg.destinationId === record.id ||
+        (record.slug && pkg.destinationId === record.slug)) && Number(pkg.price) > 0;
+    });
+    if (linked.length) {
+      return linked.reduce(function (lowest, pkg) {
+        return Number(pkg.price) < lowest
+          ? Number(pkg.price)
+          : lowest;
+      }, Number.MAX_VALUE);
+    }
+
+    return Number(record.fromPriceKes) > 0 ? Number(record.fromPriceKes) : 0;
+  }
+
+  function loadUsdRate() {
+    if (usdPerKes) { return Promise.resolve(usdPerKes); }
+    if (usdRateRequest) { return usdRateRequest; }
+    if (!window.fetch) {
+      return Promise.reject(new Error("This browser does not support exchange-rate requests"));
+    }
+
+    usdRateRequest = window.fetch("https://open.er-api.com/v6/latest/KES")
+      .then(function (response) {
+        if (!response.ok) {
+          throw new Error("Exchange-rate service returned HTTP " + response.status);
+        }
+        return response.json();
+      })
+      .then(function (data) {
+        var rate = data && data.result === "success" &&
+          data.rates && Number(data.rates.USD);
+        if (!rate || !isFinite(rate)) {
+          throw new Error("Exchange-rate service returned no KES-to-USD rate");
+        }
+        usdPerKes = rate;
+        usdRateDate = data.time_last_update_utc || "";
+        return usdPerKes;
+      })
+      .catch(function (error) {
+        usdRateRequest = null;
+        throw error;
+      });
+
+    return usdRateRequest;
+  }
+
+  function formatPrice(amount, currency) {
+    var valueInCurrency = currency === "USD" ? Math.round(amount * usdPerKes) : amount;
+    return (currency === "USD" ? "USD " : "KSh ") +
+      valueInCurrency.toLocaleString("en-US");
+  }
+
+  function paintPriceScope(scope, currency) {
+    scope.setAttribute("data-current-currency", currency);
+    Array.prototype.forEach.call(
+      scope.querySelectorAll("[data-jts-price-value]"),
+      function (el) {
+        var amount = Number(el.getAttribute("data-price-kes"));
+        var prefix = el.getAttribute("data-price-prefix") || "";
+        var suffix = el.getAttribute("data-price-suffix") || "";
+        el.textContent = prefix + formatPrice(amount, currency) + suffix;
+      }
+    );
+    Array.prototype.forEach.call(
+      scope.querySelectorAll("[data-jts-currency]"),
+      function (button) {
+        var active = button.getAttribute("data-jts-currency") === currency;
+        button.classList.toggle("active", active);
+        button.setAttribute("aria-pressed", active ? "true" : "false");
+      }
+    );
+
+    var status = scope.querySelector("[data-jts-currency-status]");
+    if (status && currency === "USD") {
+      status.textContent = "Approximate conversion" +
+        (usdRateDate ? " using the exchange rate updated " + usdRateDate : "") + ".";
+    } else if (status) {
+      status.textContent = "USD conversion uses the latest available exchange rate.";
+    }
+  }
+
+  document.addEventListener("click", function (event) {
+    var target = event.target;
+    if (!target.closest) { return; }
+    var button = target.closest("[data-jts-currency]");
+    if (!button) { return; }
+
+    var scope = button.closest("[data-jts-price-scope]");
+    if (!scope) { return; }
+
+    var currency = button.getAttribute("data-jts-currency");
+    if (currency === "KES") {
+      scope.setAttribute("data-requested-currency", "KES");
+      paintPriceScope(scope, "KES");
+      return;
+    }
+
+    var status = scope.querySelector("[data-jts-currency-status]");
+    scope.setAttribute("data-requested-currency", "USD");
+    if (status) { status.textContent = "Loading the latest exchange rate..."; }
+    loadUsdRate().then(function () {
+      if (scope.getAttribute("data-requested-currency") === "USD") {
+        paintPriceScope(scope, "USD");
+      }
+    }).catch(function (error) {
+      if (window.console) {
+        window.console.error("[JTS] USD conversion failed:", error.message);
+      }
+      if (scope.getAttribute("data-requested-currency") !== "USD") { return; }
+      paintPriceScope(scope, "KES");
+      if (status) {
+        status.textContent = "USD conversion is unavailable right now; prices remain in KSh.";
+      }
+    });
+  });
+
+  function renderDetailPrice(record) {
+    var price = destinationPrice(record);
+    var scope = document.querySelector("main[data-jts-price-scope]");
+    if (!scope) { return; }
+    var currency = scope.getAttribute("data-current-currency") || "KES";
+    if (currency === "USD" && !usdPerKes) { currency = "KES"; }
+
+    var controls = scope.querySelector("[data-jts-currency-controls]");
+    var values = scope.querySelectorAll("[data-jts-price-value]");
+    Array.prototype.forEach.call(values, function (el) {
+      if (!price) {
+        el.textContent = "Contact us for a tailored itinerary";
+        el.removeAttribute("data-price-kes");
+      } else {
+        el.setAttribute("data-price-kes", String(price));
+        el.textContent = (el.getAttribute("data-price-prefix") || "") +
+          formatPrice(price, currency) + (el.getAttribute("data-price-suffix") || "");
+      }
+    });
+    if (controls) { controls.hidden = !price; }
+    if (price) {
+      scope.setAttribute("data-requested-currency", currency);
+      paintPriceScope(scope, currency);
+    }
+  }
+
   /* The clock in the package footer, lifted from the template markup. */
   var CLOCK_SVG =
     '<svg width="16" height="16" viewbox="0 0 16 16" fill="none" ' +
@@ -134,57 +286,41 @@
         '</a>';
     },
 
-    /* Modern destination card with pricing details - matches premium redesign */
-    /* Last updated: 2024-12-07 - Price display fix v3 */
+    /* Modern destination card with destination-scoped currency conversion. */
     "destination-card-modern": function (d) {
-      // Extract price - check multiple possible fields
-      var priceNum = 0;
-      if (d.fromPriceKes && !isNaN(Number(d.fromPriceKes))) {
-        priceNum = Number(d.fromPriceKes);
-      }
-      
-      console.log('Destination:', d.name, '| fromPriceKes:', d.fromPriceKes, '| priceNum:', priceNum);
-      
-      var priceKes = '';
-      var priceUsd = '';
-      if (priceNum && priceNum > 0) {
-        priceKes = 'KSh ' + priceNum.toLocaleString();
-        priceUsd = 'USD ' + Math.round(priceNum / 130).toLocaleString();
-      }
-      
+      var priceNum = destinationPrice(d);
       var url = d.url || ('destination-details.html?destination=' + d.id);
-      
-      var priceHtml = '';
-      if (priceKes && priceUsd) {
-        priceHtml = '<div style="background: #f8f6f0; padding: 16px; border-radius: 8px; margin-bottom: 16px;">' +
-          '<div style="margin-bottom: 8px;">' +
-            '<span style="display: block; color: #5a4b3c; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 4px;">Starting from</span>' +
-            '<span class="jts-price-kes" style="display: block; color: #2d5016; font-size: 1.75rem; font-weight: 700; line-height: 1.2;">' + esc(priceKes) + '</span>' +
-          '</div>' +
-          '<div class="jts-price-usd-container">' +
-            '<span style="display: block; color: #5a4b3c; font-size: 0.75rem;">Approximately</span>' +
-            '<span class="jts-price-usd" style="display: block; color: #d4af37; font-size: 1.25rem; font-weight: 600;">' + esc(priceUsd) + '</span>' +
-          '</div>' +
-        '</div>';
-      } else {
-        priceHtml = '<div style="background: #f8f6f0; padding: 16px; border-radius: 8px; margin-bottom: 16px;">' +
-          '<span style="color: #5a4b3c;">Price on request</span>' +
-        '</div>';
-      }
-      
+      var priceHtml = priceNum
+        ? '<div class="jts-dest-card__pricing">' +
+            '<span class="jts-dest-card__price-label">Starting from</span>' +
+            '<strong class="jts-dest-card__price-amount" data-jts-price-value ' +
+              'data-price-kes="' + priceNum + '">KSh ' +
+              esc(priceNum.toLocaleString("en-US")) + '</strong>' +
+            '<span class="jts-dest-card__price-unit">per person</span>' +
+            '<div class="jts-currency-toggle">' +
+              '<button type="button" class="jts-currency-btn active" data-jts-currency="KES" ' +
+                'aria-pressed="true">KSh</button>' +
+              '<button type="button" class="jts-currency-btn" data-jts-currency="USD" ' +
+                'aria-pressed="false">USD</button>' +
+            '</div>' +
+            '<small class="jts-currency-status" data-jts-currency-status aria-live="polite">' +
+              'USD conversion uses the latest available exchange rate.</small>' +
+          '</div>'
+        : '<p class="jts-dest-card__price-unavailable">Ask us to plan a tailored itinerary.</p>';
+
       return '' +
-        '<div class="jts-dest-card-premium" style="display: flex; flex-direction: column; height: 100%; border-radius: 12px; overflow: hidden; transition: all 0.3s; box-shadow: 0 4px 20px rgba(0,0,0,0.1);">' +
-          '<div class="jts-dest-card-premium__img" style="position: relative; overflow: hidden;">' +
-            '<img src="' + esc(d.image) + '" alt="' + esc(d.name) + '" style="width: 100%; height: 280px; object-fit: cover;">' +
+        '<div class="jts-dest-card-premium" data-jts-price-scope>' +
+          '<div class="jts-dest-card-premium__img">' +
+            '<img src="' + esc(d.image) + '" alt="' + esc(d.name) + '" loading="lazy">' +
           '</div>' +
-          '<div class="jts-dest-card-premium__content" style="padding: 24px; background: white; flex: 1; display: flex; flex-direction: column;">' +
-            '<h3 style="color: #2d5016; font-size: 1.5rem; font-weight: 700; margin: 0 0 8px 0;">' + esc(d.name) + '</h3>' +
-            '<p style="color: #5a4b3c; margin: 0 0 16px 0; font-size: 0.95rem;">' + esc(d.strapline) + '</p>' +
-            '<div style="margin-bottom: auto;">' +
-              (d.durationText ? '<p style="color: #5a4b3c; font-size: 0.875rem; margin-bottom: 16px;"><i class="far fa-clock"></i> ' + esc(d.durationText) + '</p>' : '') +
+          '<div class="jts-dest-card-premium__content">' +
+            '<h3>' + esc(d.name) + '</h3>' +
+            '<p class="jts-dest-card__strapline">' + esc(d.strapline) + '</p>' +
+            '<div class="jts-dest-card__meta">' +
+              (d.durationText ? '<p class="jts-dest-card__duration"><i class="fa-regular fa-clock"></i> ' + esc(d.durationText) + '</p>' : '') +
               priceHtml +
             '</div>' +
-            '<a href="' + esc(url) + '" style="display: block; text-align: center; padding: 14px 24px; background: #2d5016; color: white; border-radius: 50px; text-decoration: none; font-weight: 600; transition: all 0.3s;" onmouseover="this.style.background=\'#d4af37\'; this.style.color=\'#2d5016\';" onmouseout="this.style.background=\'#2d5016\'; this.style.color=\'white\';">Explore Destination</a>' +
+            '<a href="' + esc(url) + '" class="jts-dest-card__link">Explore destination</a>' +
           '</div>' +
         '</div>';
     },
@@ -820,6 +956,7 @@
     renderDocument(root);
     renderLists(root);
     renderValues(root);
+    if (JTS.record) { renderDetailPrice(JTS.record); }
   };
 
   /* Render now, while main.js is still waiting its turn. */

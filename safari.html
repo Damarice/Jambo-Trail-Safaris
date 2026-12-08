@@ -133,7 +133,7 @@
               <i class="fal fa-bars"></i>
             </button>
             <div class="logo d-none d-lg-block">
-              <a href="index.html"><img src="assets/img/logo-light.png" alt="Jambo Trail Safaris" class="logo"></a>
+              <a href="index.html"><img src="assets/img/logo.png" alt="Jambo Trail Safaris" class="logo"></a>
             </div>
           </div>
           <div class="col-xl-auto col-lg-auto col-sm-3 d-none d-sm-block">
@@ -168,7 +168,7 @@
             </ul>
             </nav>
             <div class="logo d-lg-none">
-              <a href="index.html"><img src="assets/img/logo-light.png" alt="Jambo Trail Safaris" class="logo"></a>
+              <a href="index.html"><img src="assets/img/logo.png" alt="Jambo Trail Safaris" class="logo"></a>
             </div>
           </div>
           <div class="col-xl-3 col-md-auto col-auto">
@@ -188,7 +188,7 @@
                 </a>
               </div>
               <div class="logo d-sm-none">
-                <a href="index.html"><img src="assets/img/logo-light.png" alt="Jambo Trail Safaris" class="logo"></a>
+                <a href="index.html"><img src="assets/img/logo.png" alt="Jambo Trail Safaris" class="logo"></a>
               </div>
             </div>
           </div>
@@ -198,7 +198,7 @@
     <!-- =================
     	Main Section Wrapper
   	================= -->
-    <main class="main" data-jts-doc="packages destinations">
+    <main class="main" data-jts-doc="packages destinations" data-jts-price-scope>
       <!--================= Header Area =================-->
       <header class="vs-header layout1 jts-nav-transparent">
         <div class="sticky-wrapper position-relative">
@@ -241,7 +241,7 @@
             <div class="row justify-content-between align-items-center">
               <div class="col-xl-3 col-lg-auto">
                 <div class="header-logo d-flex justify-content-between align-items-center">
-                  <a href="index.html"><img src="assets/img/logo-light.png" alt="Jambo Trail Safaris" class="logo"></a>
+                  <a href="index.html"><img src="assets/img/logo.png" alt="Jambo Trail Safaris" class="logo"></a>
                   <div class="d-flex align-items-center gap-3">
                     <button class="wc-link2 searchBoxTggler d-lg-none">
                       <svg xmlns="http://www.w3.org/2000/svg" width="21" height="20" viewBox="0 0 21 20" fill="none">
@@ -306,30 +306,6 @@
       </header>
       <!--================= Header Area end =================-->
 
-      <!--================= Breadcrumb Area start =================-->
-      <section class="vs-breadcrumb" data-bg-src="./assets/img/bg/breadcrumb-bg.jpg">
-        <img src="assets/img/icons/cloud.png" alt="vs-breadcrumb-icon" class="vs-breadcrumb-icon-1 animate-parachute">
-        <img src="assets/img/icons/ballon-sclation.png" alt="vs-breadcrumb-icon" class="vs-breadcrumb-icon-2 animate-parachute">
-        <div class="container">
-          <div class="row text-center">
-            <div class="col-12">
-              <div class="breadcrumb-content">
-                <h1 class="breadcrumb-title" data-jts-field="heroTitle">Maasai Mara Safari</h1>
-              </div>
-              <div class="breadcrumb-menu">
-                <ul class="custom-ul">
-                  <li>
-                    <a href="index.html">Home</a>
-                  </li>
-                  <li>Package Details</li>
-                </ul>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-      <!--================= Breadcrumb Area end =================-->
-
       <!--================= Detail Hero =================-->
       <div class="jts-detail-hero" data-jts-when="image">
         <img class="jts-detail-hero__img"
@@ -337,7 +313,8 @@
              src="assets/img/jts/wildebeest-migration.jpg"
              alt="Destination hero">
         <div class="jts-detail-hero__overlay">
-          <span class="jts-price-badge" id="jts-hero-price">Starting from KSh —</span>
+          <span class="jts-price-badge" id="jts-hero-price" data-jts-price-value
+                data-price-prefix="Starting from " data-price-suffix=" per person"></span>
           <h1 data-jts-field="detail.heroTitle">Destination</h1>
           <div class="jts-stat-pills" id="jts-stat-pills">
             <!-- Filled by inline script below -->
@@ -400,8 +377,18 @@
             <!-- Sidebar -->
             <div class="col-lg-4">
               <aside class="jts-sidebar-quote" id="jts-sidebar">
-                <div class="jts-sidebar-quote__price" id="jts-sidebar-price">KSh —</div>
+                <div class="jts-sidebar-quote__price" id="jts-sidebar-price"
+                     data-jts-price-value data-price-prefix=""></div>
                 <div class="jts-sidebar-quote__label">Starting price per person</div>
+                <div class="jts-currency-toggle jts-currency-toggle--detail"
+                     data-jts-currency-controls>
+                  <button type="button" class="jts-currency-btn active" data-jts-currency="KES"
+                          aria-pressed="true">KSh</button>
+                  <button type="button" class="jts-currency-btn" data-jts-currency="USD"
+                          aria-pressed="false">USD</button>
+                </div>
+                <small class="jts-currency-status" data-jts-currency-status aria-live="polite">
+                  USD conversion uses the latest available exchange rate.</small>
                 <a id="jts-wa-btn"
                    href="https://wa.me/254711163396?text=Hi%2C+I%27d+like+to+enquire+about+this+destination"
                    class="jts-sidebar-quote__wa"
@@ -425,20 +412,6 @@
       </div>
       <!--================= Detail Body end =================-->
 
-      <!--================= WhatsApp CTA Strip =================-->
-      <div class="jts-wa-strip">
-        <div class="container">
-          <h2>Ready to explore?</h2>
-          <p>Chat with our team on WhatsApp and we will build your itinerary today.</p>
-          <a href="https://wa.me/254711163396?text=Hi%2C+I%27d+like+to+plan+a+safari"
-             class="jts-wa-strip__btn"
-             target="_blank" rel="noopener">
-            <i class="fa-brands fa-whatsapp"></i> Book on WhatsApp
-          </a>
-        </div>
-      </div>
-      <!--================= WhatsApp CTA Strip end =================-->
-
       <!-- Inline script: hydrate hero price badge, stat pills, sidebar and inclusions from JTS.record -->
       <script>
       (function () {
@@ -449,33 +422,6 @@
         ready(function () {
           var r = window.JTS && window.JTS.record;
           if (!r) { return; }
-
-          /* -- hero price badge -- */
-          var badge = document.getElementById('jts-hero-price');
-          if (badge) {
-            var fromPrice = r.price || (r.fromPriceKes);
-            /* if loaded as a destination, look for the first linked package price */
-            if (!fromPrice && window.JTS.collection === 'destinations') {
-              var pkgs = (window.JTS.data.packages || []).filter(function (p) {
-                return p.destinationId === r.id;
-              });
-              if (pkgs.length) {
-                fromPrice = pkgs.reduce(function (min, p) {
-                  return p.price < min ? p.price : min;
-                }, pkgs[0].price);
-              }
-              if (!fromPrice) { fromPrice = r.fromPriceKes; }
-            }
-            if (fromPrice) {
-              badge.textContent = 'Starting from KSh ' + Number(fromPrice).toLocaleString('en-KE') + ' per person';
-            }
-          }
-
-          /* -- sidebar price -- */
-          var sbPrice = document.getElementById('jts-sidebar-price');
-          if (sbPrice && badge) {
-            sbPrice.textContent = badge.textContent.replace('Starting from ', '');
-          }
 
           /* -- WhatsApp button: include destination name -- */
           var waBtn = document.getElementById('jts-wa-btn');
@@ -835,48 +781,6 @@
     <!--End of Tawk.to Script-->
 
   
-    <!-- Floating contact cluster -->
-    <div class="jts-fab-cluster">
-      <a href="https://wa.me/254711163396" class="jts-fab jts-fab--whatsapp" target="_blank" rel="noopener" aria-label="WhatsApp us">
-        <i class="fa-brands fa-whatsapp"></i>
-      </a>
-      <a href="tel:+254711163396" class="jts-fab jts-fab--call" aria-label="Call us">
-        <i class="fa-solid fa-phone"></i>
-      </a>
-      <a href="mailto:info@jambotrailsafaris.com" class="jts-fab jts-fab--email" aria-label="Email us">
-        <i class="fa-regular fa-envelope"></i>
-      </a>
-      <button type="button" class="jts-fab jts-fab--chat" id="open-tawk-chat" aria-label="Chat with us">
-        <i class="fa-regular fa-comment-dots"></i>
-      </button>
-    </div>
-
-    <!-- Tawk.to live chat widget -->
-    <!--Start of Tawk.to Script-->
-    <script type="text/javascript">
-    var Tawk_API=Tawk_API||{}, Tawk_LoadStart=new Date();
-    (function(){
-    var s1=document.createElement("script"),s0=document.getElementsByTagName("script")[0];
-    s1.async=true;
-    s1.src='https://embed.tawk.to/6755d6d4af5bfec1dbe0510c/1ieet9hta';
-    s1.charset='UTF-8';
-    s1.setAttribute('crossorigin','*');
-    s0.parentNode.insertBefore(s1,s0);
-    })();
     
-    // Open chat when FAB chat button is clicked
-    document.addEventListener('DOMContentLoaded', function() {
-      const chatBtn = document.getElementById('open-tawk-chat');
-      if (chatBtn) {
-        chatBtn.addEventListener('click', function() {
-          if (typeof Tawk_API !== 'undefined' && Tawk_API.maximize) {
-            Tawk_API.maximize();
-          }
-        });
-      }
-    });
-    </script>
-    <!--End of Tawk.to Script-->
-
   </body>
 </html>
