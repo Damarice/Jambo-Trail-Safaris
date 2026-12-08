@@ -316,15 +316,19 @@
           <span class="jts-price-badge" id="jts-hero-price" data-jts-price-value
                 data-price-prefix="Starting from " data-price-suffix=" per person"></span>
           <h1 data-jts-field="detail.heroTitle">Destination</h1>
+          <p class="jts-detail-hero__tagline" data-jts-field="strapline"></p>
           <div class="jts-stat-pills" id="jts-stat-pills">
             <!-- Filled by inline script below -->
           </div>
+          <a class="jts-detail-hero__cta" href="#destination-content">
+            Explore this destination <i class="fa-solid fa-arrow-down"></i>
+          </a>
         </div>
       </div>
       <!--================= Detail Hero end =================-->
 
       <!--================= Detail Body =================-->
-      <div class="jts-detail-wrap">
+      <div class="jts-detail-wrap" id="destination-content">
         <div class="container">
           <div class="row gx-4 gy-5">
 
@@ -335,7 +339,7 @@
               <section class="mb-5" data-jts-when="detail.overview">
                 <h2 class="jts-section-heading">Overview</h2>
                 <div data-jts-each="detail.overview.paragraphs" data-jts-card="paragraph"></div>
-                <ul class="jts-inclusions__list mt-3" data-jts-each="detail.overview.highlights" data-jts-card="bullet"></ul>
+                <ul class="jts-inclusions__list jts-destination-highlights mt-3" data-jts-each="detail.overview.highlights" data-jts-card="bullet"></ul>
               </section>
 
               <!-- Itinerary accordion -->
@@ -436,7 +440,8 @@
           var facts = r.detail && r.detail.facts;
           if (pillsEl && facts && facts.length) {
             /* pick up to 4 key facts for the hero pills */
-            var pillFacts = facts.slice(0, 4);
+            var pillLimit = window.JTS.collection === 'destinations' ? 3 : 4;
+            var pillFacts = facts.slice(0, pillLimit);
             var iconMap = {
               'Best Season': 'fa-solid fa-sun',
               'Getting there': 'fa-solid fa-route',

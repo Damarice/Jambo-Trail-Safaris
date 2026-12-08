@@ -775,10 +775,10 @@
   };
 
   /* Build the accordion markup shared by the itinerary and the trip FAQs. */
-  function accordionItem(prefix, heading, body, i, container) {
+  function accordionItem(prefix, heading, body, i, container, firstOpen) {
     var id = prefix + "-" + (i + 1);
     var parent = container.id || prefix;
-    var open = i === 0;
+    var open = typeof firstOpen === "undefined" ? i === 0 : firstOpen && i === 0;
     return '' +
       '<div class="accordion-item">' +
         '<h6 class="accordion-header">' +
@@ -822,7 +822,10 @@
     },
 
     "detail-faq": function (f, i, container) {
-      return accordionItem("trip-faq", esc(f.question), f.answer, i, container);
+      return accordionItem(
+        "trip-faq", esc(f.question), f.answer, i, container,
+        !container.classList.contains("jts-destination-faq")
+      );
     },
 
     /* A journal article. Takes the whole block list rather than one block,
@@ -886,6 +889,11 @@
     var record = JTS.current(collection);
     if (!record) { return; }
 
+    var isDestination = JTS.collection === "destinations";
+    if (document.body) {
+      document.body.classList.toggle("jts-destination-detail", isDestination);
+    }
+
     JTS.record = record;
 
     /* Show or hide whole blocks depending on what the record carries. */
@@ -898,6 +906,25 @@
         if (negate ? has : !has) { el.parentNode.removeChild(el); }
       }
     );
+
+    if (isDestination) {
+      var faqList = scope.querySelector("#jtsFaq");
+      var faqSection = faqList && faqList.closest("section");
+      if (faqSection && !faqSection.closest(".jts-destination-faq-row")) {
+        var detailRow = faqSection.closest(".row");
+        if (detailRow && detailRow.parentNode) {
+          var faqRow = document.createElement("div");
+          var faqColumn = document.createElement("div");
+          faqRow.className = "row mt-2 jts-destination-faq-row";
+          faqRow.setAttribute("data-jts-when", "detail.faqs");
+          faqColumn.className = "col-12";
+          faqSection.classList.add("jts-destination-faq-panel");
+          faqColumn.appendChild(faqSection);
+          faqRow.appendChild(faqColumn);
+          detailRow.parentNode.insertBefore(faqRow, detailRow.nextSibling);
+        }
+      }
+    }
 
     Array.prototype.forEach.call(
       scope.querySelectorAll("[data-jts-field]"),
@@ -938,8 +965,25 @@
     Array.prototype.forEach.call(
       scope.querySelectorAll("[data-jts-each]"),
       function (el) {
-        var list = fromRecord(record, el.getAttribute("data-jts-each"));
+        var path = el.getAttribute("data-jts-each");
+        var list = fromRecord(record, path);
         var template = DOC_TEMPLATES[el.getAttribute("data-jts-card")];
+        if (isDestination && path === "detail.overview.paragraphs" && list && list.length) {
+          var words = String(list[0]).trim().split(/\s+/);
+          if (words.length > 44) {
+            var excerpt = words.slice(0, 44).join(" ");
+            var sentenceEnd = Math.max(
+              excerpt.lastIndexOf("."),
+              excerpt.lastIndexOf("!"),
+              excerpt.lastIndexOf("?")
+            );
+            list = [sentenceEnd >= 0 ? excerpt.slice(0, sentenceEnd + 1) : excerpt + "..."];
+          }
+        } else if (isDestination && path === "detail.overview.highlights" && list) {
+          list = list.slice(0, 3);
+        } else if (isDestination && path === "detail.faqs") {
+          el.classList.add("jts-destination-faq");
+        }
         if (!list || !list.length || !template) { return; }
         el.innerHTML = template.list
           ? template(list, 0, el)
