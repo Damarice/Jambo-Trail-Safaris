@@ -7109,3 +7109,46 @@ img {
     font-size: 1rem;
   }
 }
+
+/* ==========================================================================
+   Destination Card Pricing - Dual Currency Display
+   ========================================================================== */
+
+.jts-dest-card__price-amounts {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 8px 0;
+}
+
+.jts-dest-card__price-amount {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--primary-green, #2d5016);
+}
+
+.jts-dest-card__price-separator {
+  color: var(--accent-gold, #d4af37);
+  font-size: 1rem;
+  font-weight: 400;
+}
+
+.jts-price-kes {
+  color: var(--primary-green, #2d5016);
+}
+
+.jts-price-usd {
+  color: var(--text-secondary, #5a4b3c);
+  font-size: 1.125rem;
+}
+
+@media (max-width: 768px) {
+  .jts-dest-card__price-amount {
+    font-size: 1.125rem;
+  }
+  
+  .jts-price-usd {
+    font-size: 1rem;
+  }
+}

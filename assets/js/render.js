@@ -137,7 +137,8 @@
     /* Modern destination card with pricing details - matches premium redesign */
     "destination-card-modern": function (d) {
       var priceNum = d.fromPriceKes ? Number(d.fromPriceKes) : 0;
-      var priceFormatted = priceNum ? 'KSh ' + priceNum.toLocaleString() : '';
+      var priceKes = priceNum ? 'KSh ' + priceNum.toLocaleString() : '';
+      var priceUsd = priceNum ? 'USD ' + Math.round(priceNum / 130).toLocaleString() : '';
       var url = d.url || ('destination-details.html?destination=' + d.id);
       return '' +
         '<div class="jts-dest-card">' +
@@ -150,10 +151,14 @@
               '<h3 class="jts-dest-card__title">' + esc(d.name) + '</h3>' +
               '<p class="jts-dest-card__strapline">' + esc(d.strapline) + '</p>' +
             '</div>' +
-            (priceFormatted ? 
+            (priceKes ? 
               '<div class="jts-dest-card__price">' +
                 '<span class="jts-dest-card__price-label">From</span>' +
-                '<span class="jts-dest-card__price-amount">' + esc(priceFormatted) + '</span>' +
+                '<div class="jts-dest-card__price-amounts">' +
+                  '<span class="jts-dest-card__price-amount jts-price-kes">' + esc(priceKes) + '</span>' +
+                  '<span class="jts-dest-card__price-separator">/</span>' +
+                  '<span class="jts-dest-card__price-amount jts-price-usd">' + esc(priceUsd) + '</span>' +
+                '</div>' +
                 '<span class="jts-dest-card__price-unit">per person</span>' +
               '</div>' : '') +
             (d.durationText ? 

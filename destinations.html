@@ -353,7 +353,7 @@
         <div class="container">
 
           <!-- Page intro -->
-          <div class="row justify-content-center mb-5">
+          <div class="row justify-content-center mb-4">
             <div class="col-lg-10 text-center">
               <span class="sec-subtitle">where we go</span>
               <h1 class="sec-title mt-2 mb-3">Safari Destinations in Kenya</h1>
@@ -363,6 +363,23 @@
                 to relaxing on the white sands of Diani Beach. All prices shown are starting rates per person — 
                 your exact quote will be confirmed before booking.
               </p>
+            </div>
+          </div>
+
+          <!-- Currency Toggle -->
+          <div class="row justify-content-center mb-4">
+            <div class="col-auto">
+              <div class="jts-currency-toggle" style="background: white; padding: 8px; border-radius: 50px; display: inline-flex; gap: 4px; box-shadow: 0 2px 10px rgba(0,0,0,0.1);">
+                <button class="jts-currency-btn active" data-currency="both" style="padding: 10px 20px; border: none; border-radius: 50px; background: var(--primary-green, #2d5016); color: white; cursor: pointer; font-weight: 600; transition: all 0.3s;">
+                  Both
+                </button>
+                <button class="jts-currency-btn" data-currency="kes" style="padding: 10px 20px; border: none; border-radius: 50px; background: transparent; color: var(--primary-green, #2d5016); cursor: pointer; font-weight: 600; transition: all 0.3s;">
+                  KES Only
+                </button>
+                <button class="jts-currency-btn" data-currency="usd" style="padding: 10px 20px; border: none; border-radius: 50px; background: transparent; color: var(--primary-green, #2d5016); cursor: pointer; font-weight: 600; transition: all 0.3s;">
+                  USD Only
+                </button>
+              </div>
             </div>
           </div>
 
@@ -649,6 +666,48 @@
     <script src="assets/js/content-cache.js"></script>
     <script src="assets/js/render.js"></script>
     <script src="assets/js/main.js"></script>
+    
+    <!-- Currency Toggle Script -->
+    <script>
+      document.addEventListener('DOMContentLoaded', function() {
+        var currencyBtns = document.querySelectorAll('.jts-currency-btn');
+        
+        currencyBtns.forEach(function(btn) {
+          btn.addEventListener('click', function() {
+            var selectedCurrency = this.getAttribute('data-currency');
+            
+            // Update active button
+            currencyBtns.forEach(function(b) {
+              b.classList.remove('active');
+              b.style.background = 'transparent';
+              b.style.color = 'var(--primary-green, #2d5016)';
+            });
+            this.classList.add('active');
+            this.style.background = 'var(--primary-green, #2d5016)';
+            this.style.color = 'white';
+            
+            // Show/hide prices
+            var kesPrices = document.querySelectorAll('.jts-price-kes');
+            var usdPrices = document.querySelectorAll('.jts-price-usd');
+            var separators = document.querySelectorAll('.jts-dest-card__price-separator');
+            
+            if (selectedCurrency === 'both') {
+              kesPrices.forEach(function(el) { el.style.display = 'inline'; });
+              usdPrices.forEach(function(el) { el.style.display = 'inline'; });
+              separators.forEach(function(el) { el.style.display = 'inline'; });
+            } else if (selectedCurrency === 'kes') {
+              kesPrices.forEach(function(el) { el.style.display = 'inline'; });
+              usdPrices.forEach(function(el) { el.style.display = 'none'; });
+              separators.forEach(function(el) { el.style.display = 'none'; });
+            } else if (selectedCurrency === 'usd') {
+              kesPrices.forEach(function(el) { el.style.display = 'none'; });
+              usdPrices.forEach(function(el) { el.style.display = 'inline'; });
+              separators.forEach(function(el) { el.style.display = 'none'; });
+            }
+          });
+        });
+      });
+    </script>
   
     <!-- Floating contact cluster -->
     <div class="jts-fab-cluster">
