@@ -8030,8 +8030,7 @@ textarea:focus-visible {
   box-shadow: 30px 0 0 var(--color-bg-dark);
 }
 
-.jts-floating-whatsapp,
-.jts-fab--chat {
+.jts-floating-whatsapp {
   display: none !important;
 }
 
@@ -8041,11 +8040,18 @@ iframe[title="Chat attention grabber"] {
 
 @media (max-width: 991.98px) {
   .jts-fab-cluster {
-    display: none !important;
+    display: flex !important;
+    right: 1rem;
+    bottom: 1.5rem;
   }
 
   .jts-mobile-cta {
-    padding-right: 84px;
+    display: none !important;
+  }
+
+  .scrollToTop {
+    left: 1rem;
+    right: auto;
   }
 }
 

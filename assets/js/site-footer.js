@@ -1,6 +1,18 @@
 (function (document) {
   "use strict";
 
+  window.Tawk_API = window.Tawk_API || {};
+  window.Tawk_API.onLoad = function () {
+    if (typeof window.Tawk_API.hideWidget === "function") {
+      window.Tawk_API.hideWidget();
+    }
+  };
+  window.Tawk_API.onChatMinimized = function () {
+    if (typeof window.Tawk_API.hideWidget === "function") {
+      window.Tawk_API.hideWidget();
+    }
+  };
+
   function labelTawkFrame(node) {
     if (node.nodeType !== 1) {
       return;
@@ -31,6 +43,24 @@
     subtree: true
   });
   document.querySelectorAll('iframe[title="Chat widget"]').forEach(labelTawkFrame);
+
+  function labelChatButtons() {
+    document.querySelectorAll("#open-tawk-chat").forEach(function (button) {
+      button.title = "Talk to us";
+      button.setAttribute("aria-label", "Talk to us");
+    });
+  }
+  labelChatButtons();
+  document.addEventListener("DOMContentLoaded", labelChatButtons, { once: true });
+  document.addEventListener("click", function (event) {
+    if (!(event.target instanceof Element) || !event.target.closest("#open-tawk-chat")) {
+      return;
+    }
+
+    if (typeof window.Tawk_API.showWidget === "function") {
+      window.Tawk_API.showWidget();
+    }
+  }, true);
 
   var mount = document.querySelector("[data-jts-site-footer]");
   if (!mount) {
