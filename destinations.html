@@ -686,24 +686,27 @@
             this.style.background = 'var(--primary-green, #2d5016)';
             this.style.color = 'white';
             
-            // Show/hide prices
+            // Show/hide prices based on selection
             var kesPrices = document.querySelectorAll('.jts-price-kes');
             var usdPrices = document.querySelectorAll('.jts-price-usd');
-            var separators = document.querySelectorAll('.jts-dest-card__price-separator');
             
-            if (selectedCurrency === 'both') {
-              kesPrices.forEach(function(el) { el.style.display = 'inline'; });
-              usdPrices.forEach(function(el) { el.style.display = 'inline'; });
-              separators.forEach(function(el) { el.style.display = 'inline'; });
-            } else if (selectedCurrency === 'kes') {
-              kesPrices.forEach(function(el) { el.style.display = 'inline'; });
-              usdPrices.forEach(function(el) { el.style.display = 'none'; });
-              separators.forEach(function(el) { el.style.display = 'none'; });
-            } else if (selectedCurrency === 'usd') {
-              kesPrices.forEach(function(el) { el.style.display = 'none'; });
-              usdPrices.forEach(function(el) { el.style.display = 'inline'; });
-              separators.forEach(function(el) { el.style.display = 'none'; });
-            }
+            kesPrices.forEach(function(el) {
+              var parent = el.closest('div');
+              if (selectedCurrency === 'both' || selectedCurrency === 'kes') {
+                parent.style.display = 'flex';
+              } else {
+                parent.style.display = 'none';
+              }
+            });
+            
+            usdPrices.forEach(function(el) {
+              var parent = el.closest('div');
+              if (selectedCurrency === 'both' || selectedCurrency === 'usd') {
+                parent.style.display = 'flex';
+              } else {
+                parent.style.display = 'none';
+              }
+            });
           });
         });
       });

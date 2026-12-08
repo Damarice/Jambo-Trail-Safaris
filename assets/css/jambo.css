@@ -7114,41 +7114,54 @@ img {
    Destination Card Pricing - Dual Currency Display
    ========================================================================== */
 
-.jts-dest-card__price-amounts {
+.jts-dest-card-premium {
   display: flex;
-  align-items: center;
-  gap: 8px;
-  flex-wrap: wrap;
-  margin: 8px 0;
+  flex-direction: column;
+  height: 100%;
+  border-radius: 12px;
+  overflow: hidden;
+  transition: transform 0.3s, box-shadow 0.3s;
 }
 
-.jts-dest-card__price-amount {
-  font-size: 1.25rem;
-  font-weight: 700;
-  color: var(--primary-green, #2d5016);
+.jts-dest-card-premium:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 30px rgba(0,0,0,0.15) !important;
 }
 
-.jts-dest-card__price-separator {
-  color: var(--accent-gold, #d4af37);
-  font-size: 1rem;
-  font-weight: 400;
+.jts-dest-card-premium__img {
+  position: relative;
+  overflow: hidden;
 }
 
-.jts-price-kes {
-  color: var(--primary-green, #2d5016);
+.jts-dest-card-premium__img img {
+  transition: transform 0.5s;
 }
 
+.jts-dest-card-premium:hover .jts-dest-card-premium__img img {
+  transform: scale(1.05);
+}
+
+.jts-dest-card-premium__content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.jts-price-kes,
 .jts-price-usd {
-  color: var(--text-secondary, #5a4b3c);
-  font-size: 1.125rem;
+  transition: opacity 0.3s;
 }
 
 @media (max-width: 768px) {
-  .jts-dest-card__price-amount {
-    font-size: 1.125rem;
+  .jts-dest-card-premium__content h3 {
+    font-size: 1.25rem !important;
+  }
+  
+  .jts-price-kes {
+    font-size: 1.25rem !important;
   }
   
   .jts-price-usd {
-    font-size: 1rem;
+    font-size: 1rem !important;
   }
 }
