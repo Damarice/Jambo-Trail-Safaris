@@ -3474,7 +3474,7 @@ label,
 /* === Problem 1-A: Slim contact bar ===
    Replaces the removed .header-top-wrap diagonal band.
    Forest green background, slim ~36px height, text and icons ivory/white.
-   Hidden on mobile below md (keeps header uncluttered on small screens). */
+   Stays visible on mobile, where contact links and socials stack neatly. */
 
 .jts-top-bar {
   background-color: var(--color-primary);       /* #1E4D2B */
@@ -3487,7 +3487,18 @@ label,
 }
 
 @media (max-width: 767px) {
-  .jts-top-bar { display: none; }              /* hidden below md */
+  .jts-top-bar .d-flex {
+    flex-direction: column;
+    align-items: flex-start !important;
+    gap: 6px;
+  }
+  .jts-top-bar__contact {
+    flex-wrap: wrap;
+    gap: 6px 12px;
+  }
+  .jts-top-bar__contact a {
+    overflow-wrap: anywhere;
+  }
 }
 
 .jts-top-bar__contact,
@@ -7339,5 +7350,28 @@ img {
   }
   .jts-dest-card__pricing {
     width: 100%;
+  }
+}
+
+/* Shared header surface for every public page. */
+.jts-top-bar {
+  display: block !important;
+}
+
+.vs-header,
+.vs-header.layout1,
+.vs-header.layout2,
+.vs-header .header-bottom,
+#navbars {
+  background-color: #fff !important;
+}
+
+#navbars {
+  box-shadow: 0 2px 16px rgba(0, 0, 0, 0.1) !important;
+}
+
+@media (max-width: 767px) {
+  .jts-top-bar .d-flex {
+    padding: 2px 0;
   }
 }
