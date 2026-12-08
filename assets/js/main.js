@@ -1574,7 +1574,7 @@ if (
 
   /*----------- 00. Inspect Element Disable ----------*/
   document.onkeydown = function (e) {
-    if (event.keyCode == 123) {
+    if (e.keyCode == 123) {
       return false;
     }
     if (e.ctrlKey && e.shiftKey && e.keyCode == 'I'.charCodeAt(0)) {
@@ -1589,7 +1589,7 @@ if (
     if (e.ctrlKey && e.keyCode == 'U'.charCodeAt(0)) {
       return false;
     }
-  }
+  };
 
 // ===== JAMBO ANIMATIONS BLOCK =====
 (function() {
@@ -1869,6 +1869,10 @@ if (
   ];
 
   var singleSelectors = [
+    'main > section:not(.hero-layout1):not(.vs-breadcrumb):not(.jts-breadcrumb-hero)',
+    'main .jts-detail-wrap .col-lg-8 > section',
+    '.vs-breadcrumb > .container',
+    '.jts-breadcrumb-hero > .container',
     '.sec-title',
     '.sec-subtitle',
     '.fade-anim',

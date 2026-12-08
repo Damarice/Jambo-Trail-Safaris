@@ -7751,3 +7751,200 @@ img {
     grid-template-columns: 1fr;
   }
 }
+
+/* --------------------------------------------------------------------------
+   Site-wide polish: consistent hero imagery, typography, and interaction
+   -------------------------------------------------------------------------- */
+:root {
+  --jts-hero-title-size: clamp(2rem, 4.8vw, 4rem);
+}
+
+.hero-layout1 {
+  background: url("../img/jts/wildebeest-migration.jpg") center / cover no-repeat;
+}
+
+.vs-breadcrumb,
+.jts-breadcrumb-hero {
+  display: flex;
+  min-height: clamp(260px, 29vw, 360px);
+  align-items: center;
+  justify-content: center;
+  padding: clamp(64px, 8vw, 100px) 0;
+  background: url("../img/jts/acacia-park.jpg") center / cover no-repeat;
+  isolation: isolate;
+}
+
+.vs-breadcrumb::before,
+.jts-breadcrumb-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: linear-gradient(110deg, rgba(13, 28, 18, .78), rgba(22, 39, 23, .38));
+  pointer-events: none;
+}
+
+.vs-breadcrumb > .container,
+.jts-breadcrumb-hero > .container {
+  position: relative;
+  z-index: 1;
+}
+
+.jts-detail-hero {
+  background: url("../img/jts/acacia-park.jpg") center / cover no-repeat;
+}
+
+.hero-layout1 .jts-hero-slide__content h1,
+.hero-layout1 .jts-hero-slide__content .sec-title,
+.vs-breadcrumb .breadcrumb-title,
+.jts-breadcrumb-hero h1,
+.jts-detail-page .jts-detail-hero h1 {
+  font-family: var(--font-heading);
+  font-size: var(--jts-hero-title-size) !important;
+  font-weight: var(--fw-heading-bold);
+  letter-spacing: -.025em;
+  line-height: 1.08;
+  text-wrap: balance;
+}
+
+.vs-breadcrumb .breadcrumb-title,
+.jts-breadcrumb-hero h1,
+.jts-detail-page .jts-detail-hero h1,
+.hero-layout1 .jts-hero-slide__content h1,
+.hero-layout1 .jts-hero-slide__content .sec-title {
+  color: #fff;
+}
+
+.vs-breadcrumb .breadcrumb-menu,
+.vs-breadcrumb .breadcrumb-menu a,
+.jts-breadcrumb-hero .breadcrumb,
+.jts-breadcrumb-hero .breadcrumb a {
+  color: rgba(255, 255, 255, .9);
+}
+
+.hero-swiper .jts-hero-slide__bg {
+  transition: transform 9s cubic-bezier(.2, .65, .3, 1);
+}
+
+.hero-swiper .swiper-slide-active .jts-hero-slide__bg {
+  transform: scale(1.045);
+}
+
+main h2,
+main .section-title,
+main .jts-section-heading {
+  font-family: var(--font-heading);
+  line-height: var(--lh-heading);
+}
+
+a:focus-visible,
+button:focus-visible,
+[role="button"]:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid var(--color-accent-bright);
+  outline-offset: 3px;
+}
+
+.vs-btn,
+.btn,
+.jts-sidebar-quote__wa,
+.jts-sidebar-quote__enquire,
+.jts-hero-prev,
+.jts-hero-next {
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .jts-dest-card,
+  .jts-dest-card-premium,
+  .tour-package-box,
+  .destination-box-2,
+  .vs-blog-box,
+  .jts-gallery-item,
+  .guide-box {
+    transition: transform var(--transition-base), box-shadow var(--transition-base);
+  }
+
+  .jts-dest-card:focus-within,
+  .jts-dest-card:hover,
+  .jts-dest-card-premium:focus-within,
+  .jts-dest-card-premium:hover,
+  .tour-package-box:hover,
+  .tour-package-box:focus-within,
+  .destination-box-2:hover,
+  .destination-box-2:focus-within,
+  .vs-blog-box:hover,
+  .vs-blog-box:focus-within,
+  .jts-gallery-item:hover,
+  .jts-gallery-item:focus-within,
+  .guide-box:hover,
+  .guide-box:focus-within {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-card-hover);
+  }
+
+  .jts-dest-card__img img,
+  .jts-dest-card-premium__img img,
+  .tour-package-box .tour-package-thumb img,
+  .destination-box-2 img,
+  .vs-blog-box img,
+  .jts-gallery-item img,
+  .guide-box .guide-thumb img {
+    transition: transform var(--transition-slow);
+  }
+
+  .jts-dest-card:hover .jts-dest-card__img img,
+  .jts-dest-card:focus-within .jts-dest-card__img img,
+  .jts-dest-card-premium:hover .jts-dest-card-premium__img img,
+  .jts-dest-card-premium:focus-within .jts-dest-card-premium__img img,
+  .tour-package-box:hover .tour-package-thumb img,
+  .tour-package-box:focus-within .tour-package-thumb img,
+  .destination-box-2:hover img,
+  .destination-box-2:focus-within img,
+  .vs-blog-box:hover img,
+  .vs-blog-box:focus-within img,
+  .jts-gallery-item:hover img,
+  .jts-gallery-item:focus-within img,
+  .guide-box:hover .guide-thumb img,
+  .guide-box:focus-within .guide-thumb img {
+    transform: scale(1.035);
+  }
+
+  .vs-btn:hover,
+  .btn:hover,
+  .jts-sidebar-quote__wa:hover,
+  .jts-sidebar-quote__enquire:hover,
+  .jts-hero-prev:hover,
+  .jts-hero-next:hover {
+    transform: translateY(-2px);
+  }
+}
+
+@media (max-width: 767.98px) {
+  :root {
+    --jts-hero-title-size: clamp(1.85rem, 8vw, 2.6rem);
+  }
+
+  .vs-breadcrumb,
+  .jts-breadcrumb-hero {
+    min-height: 250px;
+    padding: 60px 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+
+  .hero-swiper .jts-hero-slide__bg {
+    transform: none !important;
+  }
+}
